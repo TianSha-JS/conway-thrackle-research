@@ -1,0 +1,14 @@
+name = "thrackle"
+version = "0.1.0"
+defaultTargets = ["MathProof"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "MathProof"
+
+[[lean_exe]]
+name = "replay"
+root = "MathProof.Thrackle.Replay"

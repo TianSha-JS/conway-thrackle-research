@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the v0.1 snapshot and identify the case used. 引用时请注明 v0.1 及所用的算例。"
+title: "Conway Thrackle Research — Verification at 17 Vertices"
+type: software
+authors:
+  - name: "TianSha"
+version: "0.1.0"
+license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
+keywords:
+  - thrackles
+  - topological graph theory
+  - computer-assisted proofs
+  - LRAT
+  - Lean
+abstract: >-
+  Verification of the 49 reduced cases at 17 vertices, assuming the cited
+  16-vertex threshold as an external input. Includes CNF generators, semantic
+  audits, a Lean LRAT checker, historical digests, a complete example proof
+  and bilingual reproduction instructions. Source available under MITNC-1.0.

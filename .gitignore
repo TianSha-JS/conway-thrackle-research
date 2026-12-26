@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Local editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+# Standalone build products
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.exe
+*.dll
+*.so
+*.dylib
+# Local proofs, run output and temporary directories
+STOP
+.check17-*/
+/runs/
+/archive/
+/scratch/
+/experiments/
+*.log
+*.cnf
+*.lrat
+*.lrat.gz
+*.wires.json
+replay.txt
+# The four archived parts are tracked intentionally.
+!/certificates/d_6_6_6/proof.lrat.gz.part*

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+/certificates/*.json -text
+/certificates/d_6_6_6/*.part* binary
+*.svg text eol=lf
+# Preserve the byte-exact sources of the two archived checker modules.
+/lean/MathProof/Thrackle/Replay.lean -text
+/lean/MathProof/Thrackle/Stream.lean -text
