@@ -1,4 +1,4 @@
-"""Cooperative cancellation for the portable 17-vertex verification tools."""
+"""Cooperative cancellation for the portable thrackle verification tools."""
 
 from pathlib import Path
 

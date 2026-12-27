@@ -23,6 +23,9 @@ Thumbs.db
 # Local proofs, run output and temporary directories
 STOP
 .check17-*/
+.check18-*/
+/lean/lake-manifest.json
+/proof-cache/
 /runs/
 /archive/
 /scratch/
@@ -33,5 +36,5 @@ STOP
 *.lrat.gz
 *.wires.json
 replay.txt
-# The four archived parts are tracked intentionally.
-!/certificates/d_6_6_6/proof.lrat.gz.part*
+# Two example proofs in numbered parts.
+!/certificates/*/proof.lrat.gz.part*

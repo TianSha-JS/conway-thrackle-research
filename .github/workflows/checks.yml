@@ -7,7 +7,7 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify the 17-vertex census and proof parts
+      - name: Check the census through order 18 and the proof parts
         run: python -B -m verification
-      - name: Audit a 17-vertex formula and check its archived proof digest
+      - name: Check both archived streams and audit selected formulas
         run: |
-          python -B -m verification audit --case d_6_6_6
-          python -B -m verification unpack
+          python -B -m verification unpack --case w_6_13 d_6_6_6
+          python -B -m verification audit --case d_6_6_6 w_6_13 t_2_8_9 t_3_3_13 d_6_10_3 d_8_10_1
       - name: Run regression and packaging tests
         run: python -B -m unittest discover -v

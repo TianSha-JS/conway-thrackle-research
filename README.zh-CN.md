@@ -1,89 +1,60 @@
-# 康威缠绕图猜想 · 17 点验证
+# 康威缠绕图猜想 · 至多 18 点的验证
 
-[English](README.md) · **简体中文**　|　[验证结果](RESULTS.zh-CN.md) · [49 项逐案表](certificates/CASES.md) · [数学论证](proofs/README.zh-CN.md) · [复现指南](verification/README.zh-CN.md)
+[English](README.md) · **简体中文**　|　[结果和核验范围](RESULTS.zh-CN.md) · [54 项清单](certificates/CASES18.md) · [数学论证](proofs/eighteen.zh-CN.md) · [复现指南](verification/README.zh-CN.md)
 
-**TianSha**　·　**v0.1**　·　[源码可用 · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.2**　·　[源码可用 · MITNC-1.0](LICENSE)
 
-在平面上画一个有限简单图，边可以弯曲，要求每两条边恰好相遇一次。相邻边只在公共端点相遇，其他边恰好横穿一次。康威猜想这样的图总有 $m\le n$，其中 $m$ 是边数，$n$ 是顶点数。
+在平面上画一个有限简单图，要求每两条边恰好相遇一次。相邻边只在公共端点相遇，其他边恰好横穿一次。康威猜想这样的图总有 $m\le n$，即边数不超过顶点数。
 
-**本版只处理 17 个顶点。** 引用 [Filković 的 16 点结论](https://arxiv.org/abs/2612.01414)，再结合这里的数学归约、编码审计与 49 份历史证明回放，可得至多 17 点时 $m\le n$。一般猜想仍未解决。
+本版整理了**至多 18 个顶点**的计算机辅助论证，保留 v0.1 的 [17 点验证](proofs/README.zh-CN.md)。原研究使用文献中的小规模结论和三项倍增排除。v0.2 还提供一条独立计算路径，可以从小到大生成和检查全部证明。一般猜想仍未解决。
 
-![三种候选图的连接关系，每张图有 17 个点和 18 条边](proofs/cores.svg)
+## 只下载仓库就能复现吗？
 
-图中展示的是抽象连接关系。大圆点表示分支点。三类图各举一例，下方数字是该类在清单中所占的项数。这些示意图没有按缠绕规则绘制。
+**仓库提供从头计算所需的全部研究输入，无需向作者索取证明文件。** 独立路线已实测至 14 点，完整 291 项重算仍待验收。 请完整下载并解压仓库，保留两个示例的全部 14 个分卷。另需安装 Python 3.12、[Lean 4.36.0 和 Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) 以及可输出文本 LRAT 的 [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical/releases/tag/rel-2.1.2)。无需安装 Python 第三方库。已装好工具链后，核验过程不下载研究数据。
 
-## 这个版本提供什么
+在仓库根目录运行。下面四个命令可分别使用。
 
-| 层次 | 覆盖范围 | 能在本仓库检查什么 |
+| 想做什么 | 命令 | 成功标志 |
 |---|---|---|
-| 候选与输入 | 6 个共点双圈、19 个哑铃图、24 个三路图 | 从图重建全部 49 份公式，逐条审查子句 |
-| 原研究记录 | 49 项均有接受记录，共 129,914,097 个 LRAT 动作 | [原清单](certificates/L17.json)、[复核记录摘录](certificates/receipts.json)和 SHA-256 |
-| 随附证明 | [D(6,6,6)](certificates/d_6_6_6/README.md) | 从 17 点图到空子句，完整回放 967,806 个动作 |
-| 全部回放 | 49 份原证明展开后共 43,925,136,494 字节 | 另备其余证明流，或用 CaDiCaL 从头生成、再由 Lean 检查 |
+| 核对清单、历史记录和分卷，只需 Python | `python -B -m verification` | `INDEX PASS` |
+| 编译检查器，回放随附的 18 点 [W(6,13)](certificates/w_6_13/README.md)，无需求解器 | `python -B reproduce.py --sample` | `REPLAY PASS  1 proof  2538184 checked actions` |
+| 按原研究重算 100 项，引用[文献中的 H16 与 W22](REFERENCES.zh-CN.md) | `python -B reproduce.py --original` | `ORIGINAL COMPUTATIONS PASS  49 + 51 proofs` |
+| **从头验证至多 18 点** | `python -B reproduce.py --through 18` | **`THROUGH 18 PASS  291 proofs`** |
 
-**只下载本版并安装公开工具，就可以复现全部 49 项计算。** 下方的快速入门检查随附的一案。完整复现请使用后文的 `solve --all`。
+最后一条命令按序独立生成公式，核对摘要和几何条件，运行求解器，最后逐份用 Lean 编译的程序检查证明。只在全部通过后打印总成功标志。新证明的动作数可以与历史记录不同。数学归约仍需人工审阅。
 
-## 从这里开始
-
-在独立副本根目录使用 Python 3.12，标准库即可。第一条检查清单和文件完整性，第二条审查一个实际的 17 点输入。
+如果计划分多次运行，可从第一次起使用以下命令。再次运行会重新审计输入和回放缓存中的证明，节省已完成项目的求解时间。
 
 ~~~sh
-python -B -m verification
-python -B -m verification audit --case d_6_6_6
+python -B reproduce.py --through 18 --cache proof-cache
 ~~~
 
-安装 [Lean 4.36.0 和 Lake](lean/README.md) 后，用下列命令自动拼接随附的四个文件，核对原证明摘要，再回放整份证明。无需安装求解器。
+**本版实测范围。** [打包核验记录](RESULTS.zh-CN.md)单列了已运行的输入审计、样例回放与小规模重算。尚未在本次打包中从头求解全部 291 项。下表中的新输入不能当作已经验收的新证明。
 
-~~~sh
-python -B -m verification replay
-~~~
+## 为什么是 291 项？
 
-预期最后一行为 `REPLAY PASS  1 proof  967806 checked actions`。更多命令见[单案、全部输入和全部证明的复现指南](verification/README.zh-CN.md)。
-
-## 没有另外 48 份原证明，能否独立复现？
-
-**可以。** 下载完整的 v0.1，保留随附的四个分卷，安装公开工具后即可从头生成并检查全部 49 份新证明。无需向作者索取文件。若要逐字节回放原档案中的证明，`replay --all` 则需要另外 48 份原件。
-
-从仓库根目录开始。使用 Python 3.12、[Lean 4.36.0 与 Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) 和 [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical/releases/tag/rel-2.1.2)。确保终端能找到 `python`、`lake` 和 `cadical`，求解器须支持 `--lrat --no-binary`。
-
-~~~sh
-cd lean
-lake build
-lake env lean Check.lean
-lake build replay
-cd ..
-python -B -m verification solve --all
-~~~
-
-前几步构建并检查 [Lean 清单和回放器](lean/README.md)。最后一条命令逐案重建公式，与原清单比对 SHA-256，审查子句，再调用 CaDiCaL 求解和 Lean 回放。命令均正常退出且末行出现 `SOLVE PASS  49 proofs` 才算全部通过。新证明的字节和动作数可以不同。
-
-这里独立复现的是 **17 点这一层的计算**。至多 16 点仍引用 [Filković 定理 1.1](https://arxiv.org/abs/2612.01414)，从图到公式的[数学归约](proofs/README.zh-CN.md)仍需人工审阅。
-
-## 要多久，需要什么电脑？
-
-**同级机器建议预留一天。** 参考机器为 Windows 11 64 位，AMD Ryzen 9 9950X3D（16 核 32 线程）、32 GB 内存、NVMe 固态硬盘。v0.1 按顺序一次处理一案，主要看单核性能，无需独立显卡。
-
-| 步骤 | 49 项合计 | 数据来源 |
+| 范围 | 算例 | 逐层计算的依据 |
 |---|---:|---|
-| 重建公式和审计子句 | 约 8 分钟 | v0.1 本地分两批实测 |
-| CaDiCaL 重新求解 | 约 19 小时 10 分钟 | 49 份原始求解日志的实际用时之和 |
-| Lean 回放证明 | 约 42 分钟 | [49 项历史回放时间](certificates/receipts.json)之和 |
-| **顺序完成整层** | **约 20 小时** | 以上分项估算，不含安装和首次编译 |
+| [至多 16 点](certificates/through16.json) | 188 | 逐阶取核，使用四边必要条件。至多四点没有候选核心 |
+| [17 点](certificates/CASES.md) | 49 | 五项缩短使用已检查的至多 15 点结论 |
+| [18 点](certificates/CASES18.md) | 54 | 6 个共点双圈、21 个哑铃、27 个三路图。八项剪接使用已检查的至多 16 点结论 |
 
-这次打包没有把 `solve --all` 从头连续跑完。原求解日志来自不同批次，单案求解用时约 4.5 至 77 分钟。处理器、同时运行的任务、求解器构建和参数都会影响耗时。
+只计算 18 点这一层可运行 `python -B -m verification solve --all`。这会重新求解全部 54 项，其中八项以至多 16 点结论为前提。要连同所有小规模前提一起计算，请用上面的 `--through 18`。
 
-- 建议使用**现代 64 位四核或以上处理器、16 GB 内存和固态硬盘**。这是留有余量的建议，未测最低配置。
-- 装好工具后，建议再留 **10 GB 磁盘空间**。程序默认每案完成即清理临时文件。历史最大单份证明约 2.66 GB。若在完整命令后加 `--out runs/full` 保留全部结果，建议留 60 GB 以上，历史证明展开合计约 43.9 GB。
-- 要**在自己的电脑上估时**，可先运行 `python -B -m verification solve --case t_1_6_11`。该案的历史求解和回放合计约 18 分钟，接近中位数。若本机用时 27 分钟，可粗估整层约需 30 小时。单案估算仅供安排时间。
+原来的 [54 项清单](certificates/L18.json)中，46 项直接排除、5 项剪接排除、3 项引用文献。51 项历史证明共 303,115,933 个 LRAT 动作。v0.2 保留这份清单，另为三项引用补充[可求解的独立输入](certificates/additional18.json)。本仓库随附两份完整证明，其余项目可重新生成。逐字节核对其他历史原件仍需另备原档案。
 
-## 怎样审阅
+## 时间和配置
 
-1. 读[数学论证](proofs/README.zh-CN.md)，检查为什么只剩 49 项，以及每个图为什么只需一个旋转代表。
-2. 对照[算法入口](algorithms/README.md)和[逐案表](certificates/CASES.md)，查看 37 项四边审计、12 项分离条件审计，以及其中依赖较小阶数的五项。
-3. 查看 [Lean 包](lean/README.md)中清单定理与检查器可靠性定理的前提。拓扑归约、物理输入和编译执行仍需单独审阅。[文献与依赖](REFERENCES.zh-CN.md)
+**建议先用 `python -B reproduce.py --through 10` 试跑 28 项。** 完整计算按多天安排。参考机器运行 64 位 Windows 11，AMD Ryzen 9 9950X3D（16 核 32 线程），32 GB 内存，NVMe 固态硬盘。默认逐案处理，主要使用单核，无需独立显卡。
+
+- 18 点的 51 项历史记录合计求解约 **98 小时**，证明回放约 **2 小时 36 分**。单案求解约 20 分钟至 6 小时 32 分。
+- 再加 17 点原研究约 20 小时，这两部分按顺序合计约 **5 天**。完整运行另需 188 项低阶计算、3 项新增计算、编译及输入审计。上述数字来自不同批次，不能保证新机器的耗时。
+- 建议现代 64 位处理器、16 GB 或更多内存、固态硬盘。默认完成一项就清理其临时输入和证明，建议装好工具后先留 30 GB 以上空闲空间。使用 `--cache` 会持续增加占用，建议预留 150 GB 以上并监控。仅原 18 点的 51 份压缩证明合计已达 49.73 GB。这些是规划建议，未测最低配置或峰值上限。
+
+详见[安装、分层复现、缓存及排错](verification/README.zh-CN.md)和 [Lean 核验边界](lean/README.md)。
 
 ## 署名与许可
 
-请引用 **TianSha，Conway Thrackle Research — Verification at 17 Vertices，v0.1，2026**，并注明算例编号。[CITATION.cff](CITATION.cff) 使用对应版本号 0.1.0。研究整理、编程和文字工作使用了 AI 辅助，包括 Codex。本版未经同行评议，不主张优先权。
+引用时请注明 **TianSha, Conway Thrackle Research — Verification through 18 Vertices, v0.2, 2026** 及所用算例。[CITATION.cff](CITATION.cff) 使用版本号 0.2.0。研究整理、编程和文字工作使用了 AI 辅助，包括 Codex。结果未经同行评议，不主张优先权。[文献和依赖](REFERENCES.zh-CN.md)
 
-自有代码、文稿及数据采用 [MITNC-1.0（No Claude）](LICENSE)，使用[上游 1.0 模板](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)，仅替换版权署名。该许可排除特定主体，按 [OSI 定义第 5 条](https://opensource.org/osd) 标为**源码可用**。第 2(c) 条允许独立第三方为自身非 Anthropic 目的选择工具。实际条款以英文许可全文为准。
+自有代码、文稿及数据沿用 [MITNC-1.0（No Claude）](LICENSE)。因其中的使用者限制，本仓库标为源码可用。条款以英文许可全文为准。

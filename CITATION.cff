@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite the v0.1 snapshot and identify the case used. 引用时请注明 v0.1 及所用的算例。"
-title: "Conway Thrackle Research — Verification at 17 Vertices"
+message: "Please cite the v0.2 snapshot and identify the cases used. 引用时请注明 v0.2 及所用的算例。"
+title: "Conway Thrackle Research — Verification through 18 Vertices"
 type: software
 authors:
   - name: "TianSha"
-version: "0.1.0"
+version: "0.2.0"
+repository-code: "https://github.com/TianSha-JS/conway-thrackle-research"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
   - thrackles
@@ -13,7 +14,8 @@ keywords:
   - LRAT
   - Lean
 abstract: >-
-  Verification of the 49 reduced cases at 17 vertices, assuming the cited
-  16-vertex threshold as an external input. Includes CNF generators, semantic
-  audits, a Lean LRAT checker, historical digests, a complete example proof
-  and bilingual reproduction instructions. Source available under MITNC-1.0.
+  Computer-assisted argument through 18 vertices with 54 order-18 cases.
+  Includes the historical record, an independent computation route for 291
+  inputs through order 18, two complete proof examples, a Lean LRAT checker
+  and bilingual documentation. See RESULTS.md for the checks performed.
+  Source available under MITNC-1.0.

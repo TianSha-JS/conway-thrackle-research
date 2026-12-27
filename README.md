@@ -1,89 +1,60 @@
-# Conway Thrackle Research · Verification at 17 Vertices
+# Conway's thrackle conjecture · Verification through 18 vertices
 
-**English** · [简体中文](README.zh-CN.md)　|　[Results](RESULTS.md) · [49 cases](certificates/CASES.md) · [Mathematical argument](proofs/README.md) · [Reproduction guide](verification/README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Results and scope](RESULTS.md) · [54 cases](certificates/CASES18.md) · [Argument](proofs/eighteen.md) · [Reproduction guide](verification/README.md)
 
-**TianSha** · **v0.1** · [Source available · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.2**　·　[Source available · MITNC-1.0](LICENSE)
 
-A thrackle is a drawing of a finite simple graph in the plane where every two edges meet exactly once. Adjacent edges meet only at their common endpoint. Every other pair crosses properly once. Edges may curve. Conway conjectured that the number of edges $m$ never exceeds the number of vertices $n$.
+In a plane thrackle, every two edges meet exactly once. Adjacent edges meet only at their common vertex. Independent edges cross properly once. Conway conjectured that every finite simple graph with such a drawing has $m\le n$ edges on $n$ vertices.
 
-**This version covers the 17-vertex level only.** Combining [Filković's 16-vertex result](https://arxiv.org/abs/2612.01414) with the reduction, encoding audits and 49 historical proof replays gives $m\le n$ through 17 vertices. The unrestricted conjecture remains open in this work.
+This release presents a computer-assisted argument **through 18 vertices**, including the [17-vertex work](proofs/README.md) from v0.1. The original argument uses a smaller-order bound from the literature and three doubling reductions. There is also a standalone route that can generate and check proofs in increasing order of graph size. The general conjecture remains open.
 
-![Three reduced candidate graphs, each with 17 vertices and 18 edges](proofs/cores.svg)
+## Can I reproduce this from the repository?
 
-These are connectivity diagrams. Larger dots mark branch vertices. Each panel shows one example and the number of cases in its family. The diagrams do not satisfy the thrackle drawing rules.
+**The repository supplies every input for a fresh run. No private proofs are needed.** The independent route has been tested through 14 vertices. The complete 291-proof run remains to be confirmed. Download and extract the entire repository, keeping all 14 parts of both examples. Install Python 3.12, [Lean 4.36.0 with Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical/releases/tag/rel-2.1.2) with text LRAT support. Python uses the standard library. Once the toolchain is installed, verification downloads no research data.
 
-## What is included
+Run any of these commands from the repository root.
 
-| Layer | Scope | What can be checked |
+| Goal | Command | Success marker |
 |---|---|---|
-| Census and formulas | 6 wedges, 19 dumbbells, 24 theta graphs | Regenerate all 49 inputs from the graphs and audit the clauses |
-| Historical evidence | 49 accepted runs, 129,914,097 LRAT actions | [Original ledger](certificates/L17.json), [receipt extracts](certificates/receipts.json) and SHA-256 digests |
-| Bundled proof | [D(6,6,6)](certificates/d_6_6_6/README.md) | Replay 967,806 actions from a 17-vertex graph to a checked empty clause |
-| Complete replay | 43,925,136,494 bytes of uncompressed archival proofs | Supply the other proof streams or regenerate them with CaDiCaL and check them with Lean |
+| Check lists, historical receipts and parts with Python alone | `python -B -m verification` | `INDEX PASS` |
+| Build the checker and replay the bundled 18-vertex [W(6,13)](certificates/w_6_13/README.md) without a solver | `python -B reproduce.py --sample` | `REPLAY PASS  1 proof  2538184 checked actions` |
+| Recompute the original 100 cases with [H16 and W22](REFERENCES.md) as external results | `python -B reproduce.py --original` | `ORIGINAL COMPUTATIONS PASS  49 + 51 proofs` |
+| **Compute every order through 18 from scratch** | `python -B reproduce.py --through 18` | **`THROUGH 18 PASS  291 proofs`** |
 
-**You can reproduce all 49 cases from this download and public tools.** The quick start checks the bundled example. For a complete run, follow the instructions below for `solve --all`.
+The full run rebuilds each formula, checks its digest and geometric constraints, invokes the solver and replays every proof in a separate executable built from Lean sources. It reports overall success only after all cases pass. Fresh action counts can differ from historical counts. The mathematical reduction still requires human review.
 
-## Quick start
-
-In a standalone copy, run the following commands from the repository root with Python 3.12. The standard library suffices. The first command checks the census and file integrity. The second audits a real 17-vertex input.
+For runs split across sessions, use the following command from the start. Subsequent runs audit the inputs again and replay cached proofs, saving solver time on completed cases.
 
 ~~~sh
-python -B -m verification
-python -B -m verification audit --case d_6_6_6
+python -B reproduce.py --through 18 --cache proof-cache
 ~~~
 
-With [Lean 4.36.0 and Lake](lean/README.md) available, the following command automatically joins the four parts, verifies the proof digest and replays the entire bundled proof. No SAT solver is required.
+**What was actually run.** The [packaging checks](RESULTS.md) distinguish input audits, example replays and smaller fresh runs. The entire 291-case solve has not been run during packaging. New input records alone do not establish new refutations.
 
-~~~sh
-python -B -m verification replay
-~~~
+## Why 291 cases?
 
-The final line should read `REPLAY PASS  1 proof  967806 checked actions`. See the [reproduction guide](verification/README.md) for individual cases, all inputs and the full proof set.
-
-## Can I reproduce all 49 cases without the other 48 original proofs?
-
-**Yes.** Download the complete v0.1 repository, keep all four bundled parts, and install the public tools below. You can generate and verify 49 fresh proofs without requesting files from the author. Replaying the exact historical bytes with `replay --all` requires the other 48 original streams.
-
-Start in the repository root with Python 3.12, [Lean 4.36.0 and Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical/releases/tag/rel-2.1.2). Make sure `python`, `lake` and `cadical` are on your executable search path. The solver needs `--lrat --no-binary` support.
-
-~~~sh
-cd lean
-lake build
-lake env lean Check.lean
-lake build replay
-cd ..
-python -B -m verification solve --all
-~~~
-
-The first steps build and inspect the [Lean roster and checker](lean/README.md). For every case, the last command regenerates the formula, matches its SHA-256 to the ledger, audits the clauses, runs CaDiCaL and verifies the new proof with Lean. Require successful exits and a final line containing `SOLVE PASS  49 proofs`. Fresh proof bytes and action counts may differ from the archive.
-
-This reproduces the **17-vertex computation**. The result through 16 vertices still comes from [Filković, Theorem 1.1](https://arxiv.org/abs/2612.01414). The [mathematical reduction](proofs/README.md) from drawings to formulas still needs human review.
-
-## Runtime and hardware
-
-**Allow a day on a comparable computer.** The reference machine runs 64-bit Windows 11 with an AMD Ryzen 9 9950X3D (16 cores, 32 threads), 32 GB of RAM and an NVMe SSD. v0.1 processes one case at a time, so single-core performance matters. No dedicated GPU is needed.
-
-| Stage | Total for 49 cases | Basis |
+| Range | Cases | Independent computation |
 |---|---:|---|
-| Regenerate and audit formulas | About 8 min | Two measured batches with v0.1 |
-| Solve with CaDiCaL | About 19 h 10 min | Sum of elapsed times in the 49 original solver logs |
-| Replay proofs with Lean | About 42 min | Sum of [49 archived replay times](certificates/receipts.json) |
-| **Full sequential run** | **About 20 h** | Sum of stages, excluding installation and initial compilation |
+| [Through 16](certificates/through16.json) | 188 | Enumerate cores at every order using four-edge conditions. There are no candidates through four vertices. |
+| [17 vertices](certificates/CASES.md) | 49 | Five shortening cases use the bound already checked through 15. |
+| [18 vertices](certificates/CASES18.md) | 54 | 6 wedges, 21 dumbbells and 27 theta graphs. Eight splice cases use the bound already checked through 16. |
 
-The estimate combines separate runs. A continuous `solve --all` run was not timed during packaging. Individual historical solves took about 4.5 to 77 minutes. CPU speed, concurrent workloads, solver builds and options can change the total.
+For the 18-vertex layer alone, run `python -B -m verification solve --all`. It computes all 54 cases, eight of which assume the bound through 16. Use `--through 18` above to include all smaller orders.
 
-- A **modern 64-bit processor with four or more cores, 16 GB of RAM and an SSD** should give useful headroom. Minimum requirements have not been measured.
-- Allow **10 GB of free space** after installing the tools. Temporary files are cleared after each case by default. The largest historical proof was about 2.66 GB. To retain everything, append `--out runs/full` to the full command and allow at least 60 GB free. Historical proofs alone occupied about 43.9 GB uncompressed.
-- To **estimate the runtime on your computer**, try `python -B -m verification solve --case t_1_6_11` first. Its historical solve and replay took about 18 minutes, close to the median. A 27-minute run on your computer suggests roughly 30 hours for the full set. Treat a one-case projection as a planning aid.
+The [historical 54-case ledger](certificates/L18.json) contains 46 direct cases, 5 splice cases and 3 literature reductions. The 51 historical proofs account for 303,115,933 LRAT actions. v0.2 preserves that ledger and adds [three solver inputs](certificates/additional18.json) for the cited cases. The repository includes two complete example proofs. You can regenerate the others. Byte-for-byte replay of further historical proofs requires those original streams.
 
-## Review path
+## Time and hardware
 
-1. Read the [mathematical argument](proofs/README.md) for the 49 cases and the single rotation representative per graph.
-2. Compare the [code map](algorithms/README.md) and [case table](certificates/CASES.md). There are 37 four-edge audits and 12 separation audits. Five of the latter need a smaller-order result.
-3. Inspect the [Lean package](lean/README.md) for census and checker soundness theorems. The topology, physical inputs and compiled execution need separate review. See [references](REFERENCES.md).
+**Try `python -B reproduce.py --through 10` first for a 28-case test.** Allow multiple days for the full run. The reference system used 64-bit Windows 11, an AMD Ryzen 9 9950X3D (16 cores, 32 threads), 32 GB of RAM and NVMe storage. The default run processes one case at a time, mainly using a single CPU core. A GPU is unnecessary.
 
-## Credit and terms
+- The 51 recorded order-18 jobs took about **98 hours** of solving and **2 h 36 min** of replay in aggregate. Individual solves took about 20 minutes to 6 h 32 min.
+- Including about 20 hours from the 17-vertex work gives roughly **five days** for those two historical portions in sequence. Add the 188 lower-order jobs, the 3 new jobs, builds and input audits. These are sums from separate batches. Times on a new machine can differ substantially.
+- A modern 64-bit CPU, 16 GB or more RAM and an SSD are recommended. Start with at least 30 GB free after tool installation for default sequential runs. Temporary inputs and proofs are removed after each case. With `--cache`, plan for at least 150 GB and monitor growth. The 51 historical order-18 proofs alone total 49.73 GB compressed. These allowances are estimates, without a tested minimum or peak-space guarantee.
 
-Cite **TianSha, Conway Thrackle Research — Verification at 17 Vertices, v0.1, 2026** and identify the case used. [CITATION.cff](CITATION.cff) uses the corresponding package version 0.1.0. Research preparation, coding and writing used AI assistance, including Codex. This version has not been peer-reviewed and makes no priority claim.
+See the [setup, individual runs, caching and troubleshooting guide](verification/README.md) and [Lean trust boundary](lean/README.md).
 
-Original code, writing and data are provided under [MITNC-1.0 (No Claude)](LICENSE) using the [upstream 1.0 template](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE) with the copyright holder replaced. Its exclusion of specific parties places this project in the **source-available** category under [section 5 of the Open Source Definition](https://opensource.org/osd). Section 2(c) allows independent users to choose tools for their own non-Anthropic purposes. The full English license governs.
+## Citation and license
+
+Please cite **TianSha, Conway Thrackle Research — Verification through 18 Vertices, v0.2, 2026** and identify the case used. [CITATION.cff](CITATION.cff) records version 0.2.0. AI tools including Codex assisted with research organization, programming and writing. This work has not been peer reviewed. No priority claim is made. [References and dependencies](REFERENCES.md)
+
+Original code, text and data retain the [MITNC-1.0 (No Claude) license](LICENSE). The restrictions on users make this a source-available distribution. The full English license governs.

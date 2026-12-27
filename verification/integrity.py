@@ -1,12 +1,18 @@
-"""Check archive receipts and the bundled 17-vertex proof parts."""
+"""Check archive receipts and both bundled example proofs."""
 from hashlib import sha256
 import json
 import re
 
+from .levels import SAMPLE18
 from .ledgers import ROOT, SAMPLE, STRENGTHENED, require
 
 CERT = ROOT / "certificates"
 PARTS = tuple(CERT / SAMPLE / f"proof.lrat.gz.part{i:02d}" for i in range(1, 5))
+
+PARTS18 = tuple(CERT / SAMPLE18 / f"proof.lrat.gz.part{i:02d}" for i in range(1, 11))
+EXAMPLES = {SAMPLE: PARTS, SAMPLE18: PARTS18}
+JSON_FILES = ("L17.json", "receipts.json", "L18.json", "receipts18.json",
+              "additional18.json", "through16.json")
 
 
 def check_receipts(table):
@@ -25,30 +31,37 @@ def check_receipts(table):
     print("RECEIPTS PASS  49 matching historical reviews")
 
 
-def check_manifest():
+def check_manifest(table18=None):
     expected = {p.relative_to(ROOT).as_posix(): p for p in
-                (*PARTS, CERT / "L17.json", CERT / "receipts.json")}
+                (*PARTS, *PARTS18, *(CERT / name for name in JSON_FILES))}
     entries = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-    whole = sha256()
+    whole = {name: sha256() for name in EXAMPLES}
+    order = []
     seen = set()
     for line in entries:
         value, name = line.split("  ", 1)
         require(name in expected and name not in seen, f"unexpected file {name}")
         require(re.fullmatch("[0-9a-f]{64}", value), f"invalid hash {name}")
         file = expected[name]
+        order.append(file)
         digest = sha256()
         with file.open("rb") as reader:
             for block in iter(lambda: reader.read(1024 * 1024), b""):
                 digest.update(block)
-                if file in PARTS:
-                    whole.update(block)
+                for case, chunks in EXAMPLES.items():
+                    if file in chunks:
+                        whole[case].update(block)
         require(digest.hexdigest() == value, f"file changed: {name}")
         seen.add(name)
     require(seen == expected.keys(), "incomplete manifest")
-    return whole.hexdigest()
+    for case, chunks in EXAMPLES.items():
+        require(tuple(p for p in order if p in chunks) == chunks, f"{case}: wrong part order")
+    if table18 is not None:
+        require(whole[SAMPLE18].hexdigest() == table18[SAMPLE18]["gz"], "18 sample mismatch")
+    return whole[SAMPLE].hexdigest()
 
 
-def check_package(table):
+def check_package(table, table18):
     check_receipts(table)
-    require(check_manifest() == table[SAMPLE]["gz"], "bundled gzip mismatch")
-    print("FILES PASS  2 JSON files and 4 ordered parts of the original gzip")
+    require(check_manifest(table18) == table[SAMPLE]["gz"], "bundled gzip mismatch")
+    print("FILES PASS  6 input indexes/receipts and 14 proof parts (2 examples)")

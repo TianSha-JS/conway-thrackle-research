@@ -1,1 +1,1 @@
-"""Independent checks and proof replay for the 17-vertex census."""
+"""Portable input audits and LRAT replay through 18 vertices."""

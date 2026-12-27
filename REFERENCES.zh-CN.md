@@ -1,9 +1,10 @@
-# 17 点验证的文献与依赖
+# 至多 18 点验证的文献与依赖
 
-[首页](README.zh-CN.md) · [English](REFERENCES.md) · [数学论证](proofs/README.zh-CN.md)
+[首页](README.zh-CN.md) · [English](REFERENCES.md) · [18 点论证](proofs/eighteen.zh-CN.md) · [17 点论证](proofs/README.zh-CN.md)
 
 - Ivan Filković，[康威缠绕图猜想的 5n/4 上界](https://arxiv.org/abs/2612.01414)，arXiv:2612.01414，2026 年。定理 1.1 是至多 16 点的外部前提，包含五个算例所需的 15 点情形。画法约定和奇偶性另见定义 2.1 与引理 3.3。[作者的实现](https://github.com/trivial-si/ctc/tree/80fed7267f0df626ac98b610164c63117e195310) 可用于比较图的标号。
+- Ivan Filković，[arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1)，2026 年。历史清单的 W22 三项引用定理 1.1(b) 和引理 4.2、4.3。各次倍增的具体参数列在[18 点论证第 4 节](proofs/eighteen.zh-CN.md)。
 - Grace Misereh 与 Yuri Nikolayevsky，[含标准星形圈的缠绕图](https://dmtcs.episciences.org/articles/4534/download#page=4)，第 2.1 节引理 1。这里仅引用三边路缩短的背景，[数学论证第 3 节](proofs/README.zh-CN.md) 直接说明本版用到的特例。
 - 原证明使用 [CaDiCaL](https://github.com/arminbiere/cadical) 输出文本 LRAT。检查器使用 [Lean 4](https://github.com/leanprover/lean4) 标准库。本版未打包求解器二进制和外部源码树。
 
-本页只列 v0.1 需要的来源，不主张每个算例都是首次由本项目排除。
+以上两项外部计算结论用于解释原研究。运行 `reproduce.py --through 18` 时，程序为这些情况直接生成公式和证明，不读取他人的证书。本项目不主张优先权。

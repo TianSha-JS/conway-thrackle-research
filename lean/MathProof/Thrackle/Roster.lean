@@ -125,4 +125,70 @@ theorem cover17 (P : Core → Nat → Prop) (check : ∀ z ∈ roster17, P z.1 z
   rw [← census17.1]
   exact List.mem_map.mpr ⟨g,complete 17 g h size,rfl⟩
 
+def roster18 : List (Core × Nat) := [
+  (⟨.theta, 1, 2, 16⟩, 1),
+  (⟨.theta, 1, 4, 14⟩, 1),
+  (⟨.theta, 1, 5, 13⟩, 0),
+  (⟨.theta, 1, 6, 12⟩, 1),
+  (⟨.theta, 1, 7, 11⟩, 0),
+  (⟨.theta, 1, 8, 10⟩, 1),
+  (⟨.theta, 1, 9, 9⟩, 0),
+  (⟨.theta, 2, 3, 14⟩, 1),
+  (⟨.theta, 2, 4, 13⟩, 1),
+  (⟨.theta, 2, 5, 12⟩, 1),
+  (⟨.theta, 2, 6, 11⟩, 1),
+  (⟨.theta, 2, 7, 10⟩, 1),
+  (⟨.theta, 2, 8, 9⟩, 1),
+  (⟨.theta, 3, 3, 13⟩, 0),
+  (⟨.theta, 3, 4, 12⟩, 1),
+  (⟨.theta, 3, 5, 11⟩, 0),
+  (⟨.rings, 3, 6, 10⟩, 0),
+  (⟨.theta, 3, 6, 10⟩, 1),
+  (⟨.theta, 3, 7, 9⟩, 0),
+  (⟨.rings, 3, 8, 8⟩, 0),
+  (⟨.theta, 3, 8, 8⟩, 1),
+  (⟨.rings, 3, 10, 6⟩, 0),
+  (⟨.rings, 3, 12, 4⟩, 0),
+  (⟨.rings, 3, 14, 2⟩, 0),
+  (⟨.rings, 3, 16, 0⟩, 0),
+  (⟨.theta, 4, 4, 11⟩, 1),
+  (⟨.theta, 4, 5, 10⟩, 1),
+  (⟨.theta, 4, 6, 9⟩, 1),
+  (⟨.theta, 4, 7, 8⟩, 1),
+  (⟨.theta, 5, 5, 9⟩, 0),
+  (⟨.rings, 5, 6, 8⟩, 0),
+  (⟨.theta, 5, 6, 8⟩, 1),
+  (⟨.theta, 5, 7, 7⟩, 0),
+  (⟨.rings, 5, 8, 6⟩, 0),
+  (⟨.rings, 5, 10, 4⟩, 0),
+  (⟨.rings, 5, 12, 2⟩, 0),
+  (⟨.rings, 5, 14, 0⟩, 0),
+  (⟨.rings, 6, 6, 7⟩, 0),
+  (⟨.theta, 6, 6, 7⟩, 1),
+  (⟨.rings, 6, 7, 6⟩, 0),
+  (⟨.rings, 6, 8, 5⟩, 0),
+  (⟨.rings, 6, 9, 4⟩, 0),
+  (⟨.rings, 6, 10, 3⟩, 0),
+  (⟨.rings, 6, 11, 2⟩, 0),
+  (⟨.rings, 6, 12, 1⟩, 0),
+  (⟨.rings, 6, 13, 0⟩, 0),
+  (⟨.rings, 7, 8, 4⟩, 0),
+  (⟨.rings, 7, 10, 2⟩, 0),
+  (⟨.rings, 7, 12, 0⟩, 0),
+  (⟨.rings, 8, 8, 3⟩, 0),
+  (⟨.rings, 8, 9, 2⟩, 0),
+  (⟨.rings, 8, 10, 1⟩, 0),
+  (⟨.rings, 8, 11, 0⟩, 0),
+  (⟨.rings, 9, 10, 0⟩, 0)]
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 6000000 in
+theorem census18 : tagged 18 = roster18 ∧ (roster18).length = 54 := by decide +kernel
+
+theorem cover18 (P : Core → Nat → Prop) (check : ∀ z ∈ roster18, P z.1 z.2)
+    (g : Core) (h : permits g = true) (size : g.p+g.q+g.l = 19) : P g (orbit g) := by
+  apply check (g, orbit g)
+  rw [← census18.1]
+  exact List.mem_map.mpr ⟨g,complete 18 g h size,rfl⟩
+
 end ThrackleRoster

@@ -1,0 +1,29 @@
+[
+  {
+    "case": "t_3_3_13",
+    "n": 18,
+    "orbit": 0,
+    "mode": "erase",
+    "alt": true,
+    "clauses": 569740,
+    "cnf": "67a62d2676df2a0497f4802a34dfb350120ff4ca0b569404dab24a6cb473885b"
+  },
+  {
+    "case": "d_6_10_3",
+    "n": 18,
+    "orbit": 0,
+    "mode": "erase",
+    "alt": true,
+    "clauses": 569307,
+    "cnf": "fd93e609ec5e85cf98b64b0aa1318a6892dbfbeac293040a361742fd019ccf93"
+  },
+  {
+    "case": "d_8_10_1",
+    "n": 18,
+    "orbit": 0,
+    "mode": "erase",
+    "alt": true,
+    "clauses": 569042,
+    "cnf": "e7de015313ceea3cb825a3404850b9026f5e3b0b24a1c6359dd528dd97a0fbea"
+  }
+]

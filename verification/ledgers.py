@@ -22,8 +22,8 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def lean_list(text):
-    start = "def roster17 : List (Core × Nat) := [\n"
+def lean_list(text, n=17):
+    start = f"def roster{n} : List (Core × Nat) := [\n"
     require(text.count(start) == 1, "missing or ambiguous Lean roster")
     records = text.split(start)[1].split("]\n", 1)[0].split(",\n")
     table = {}

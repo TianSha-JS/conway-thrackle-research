@@ -7,13 +7,15 @@ import shutil
 import subprocess
 
 from algorithms.guards import ready
-from .integrity import PARTS
-from .ledgers import ROOT, SAMPLE, require
+from .integrity import EXAMPLES
+from .ledgers import ROOT, require
 
 
 def sources(row, archive):
     """Accept a flat archive or the two original archival layouts, read-only."""
     name = row["case"]
+    if "lrat" not in row:
+        raise FileNotFoundError(f"{name}: no historical proof for this recipe. Use solve.")
     if archive is not None:
         for filename in (name + ".lrat.gz", name + ".lrat"):
             path = archive / filename
@@ -23,8 +25,8 @@ def sources(row, archive):
         native = (native / "proof.lrat.gz" if "gz" in row else native.with_suffix(".lrat"))
         if native.is_file():
             return [native]
-    if name == SAMPLE:
-        return list(PARTS)
+    if name in EXAMPLES:
+        return list(EXAMPLES[name])
     raise FileNotFoundError(f"{name}: supply --archive with {name}.lrat[.gz] or use solve")
 
 
@@ -49,23 +51,27 @@ def unpack(row, directory, archive):
             ready()
             tail = block[-1:]
             size += len(block)
-            require(size <= row["bytes"], "oversized LRAT stream")
+            if "bytes" in row:
+                require(size <= row["bytes"], "oversized LRAT stream")
             count += block.count(b"\n")
             digest.update(block)
             dst.write(block)
-    require(size == row["bytes"] and digest.hexdigest() == row["lrat"], "wrong LRAT bytes")
+    require(size == row.get("bytes", size) and digest.hexdigest() == row["lrat"], "wrong LRAT bytes")
     count += int(tail != b"\n")
     require(count == row["steps"], "wrong action count")
     print(f"ARCHIVE PASS  {row['case']}  {size} bytes  {count} actions", flush=True)
     return output
 
 
-def solve(solver, formula):
+def solve(solver, formula, seed=0):
     """Only exit status 20 is a candidate. The separate replay is mandatory."""
     proof = formula.with_name("proof.lrat")
     require(not proof.exists(), "proof output already exists")
     ready()
-    args = [solver, "--lrat", "--no-binary", str(formula), str(proof)]
+    args = [solver, "--lrat", "--no-binary"]
+    if seed:
+        args.append(f"--seed={seed}")
+    args.extend((str(formula), str(proof)))
     with formula.with_name("solver.log").open("xb") as log:
         result = subprocess.run(args, stdout=log, stderr=subprocess.STDOUT, check=False)
     require(result.returncode == 20 and proof.is_file(),
@@ -96,6 +102,7 @@ def replay(row, formula, proof, checker=None, *, historical=True):
         require(sha256(src.read()).hexdigest() == row["cnf"], "formula changed before replay")
     result = subprocess.run(cmd + [str(formula.resolve()), str(proof.resolve())],
                             cwd=ROOT / "lean", stdout=subprocess.PIPE, check=True)
+    require(sha256(formula.read_bytes()).hexdigest() == row["cnf"], "formula changed during replay")
     report = result.stdout.decode("utf-8", errors="replace")
     print(report, end="", flush=True)
     count = acceptance(report, row["clauses"], row["steps"] if historical else None)

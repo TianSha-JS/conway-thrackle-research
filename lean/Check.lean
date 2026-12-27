@@ -20,3 +20,14 @@ set_option pp.proofs false
 #print axioms ThrackleRoster.exactCensus
 #print axioms ThrackleRoster.census17
 #print axioms ThrackleRoster.cover17
+#print ThrackleRoster.roster18
+#print ThrackleRoster.census18
+#print ThrackleRoster.cover18
+#print axioms ThrackleRoster.census18
+#print axioms ThrackleRoster.cover18
+#print ThrackleBipartiteXVIII.census
+#print ThrackleBipartiteXVIII.reduce
+#print ThrackleBipartiteXVIII.cover
+#print axioms ThrackleBipartiteXVIII.census
+#print axioms ThrackleBipartiteXVIII.reduce
+#print axioms ThrackleBipartiteXVIII.cover

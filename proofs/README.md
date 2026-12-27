@@ -4,7 +4,7 @@
 
 **Claim.** A finite simple graph on at most 17 vertices with a plane thrackle drawing has $m\le n$.
 
-**External input H16.** Use [Filković, Theorem 1.1](https://arxiv.org/abs/2612.01414) for at most 16 vertices. H15 below is its restriction to 15 vertices. The finite calculation in this version addresses exactly 17 vertices.
+**Historical input H16.** Use [Filković, Theorem 1.1](https://arxiv.org/abs/2612.01414) for at most 16 vertices. H15 below is its restriction to 15 vertices. This chapter treats exactly 17 vertices. The [v0.2 induction](eighteen.md) also provides a solver route through all earlier orders.
 
 ## 1. Why there are three families
 

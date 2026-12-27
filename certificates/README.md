@@ -1,6 +1,6 @@
 # Evidence files · 证据文件
 
-[Case index / 逐案表](CASES.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
+[17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
 
 [L17.json](L17.json) preserves the original 49-row ledger byte for byte. [receipts.json](receipts.json) extracts the action counts, clause counts, encoding choices, digests and acceptance status from the historical reports without distributing machine paths. [D(6,6,6)](d_6_6_6/README.md) contains a full proof. The other 48 proof streams are not included.
 
@@ -21,6 +21,20 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 
 37 项 `full` 中有四项加强版，摘录里标为 `full-alt`。其余 12 项包括七个 `rich`、三个 `sparse`，以及 `all612` 和 `rich810` 各一个。最后两个是保存为纯文本的早期算例。
 
-[SHA256SUMS](../SHA256SUMS) covers the two ledgers and four proof parts. It detects changes relative to this copy. It is not an external signature. The source labels are useful for matching an archive and do not imply those folders are distributed.
+## Order 18 and the induction · 18 点与逐层归纳
 
-[SHA256SUMS](../SHA256SUMS) 覆盖两份清单和四个分卷，可检查相对本版的变化，不提供外部签名。原目录标识用于配对档案，对应目录没有打包。
+[L18.json](L18.json) preserves the historical roster. Its 51 records with local proofs can be joined to [receipts18.json](receipts18.json) by case ID. The remaining three carry the mode `W22` and two cycle lengths. [additional18.json](additional18.json) supplies fresh solver recipes for those same three IDs. [through16.json](through16.json) gives all 188 lower-order inputs. These two new files contain input digests only. See [W(6,13)](w_6_13/README.md) for the additional bundled proof.
+
+[L18.json](L18.json) 原样保留历史清单。51 项本地证明对应 [receipts18.json](receipts18.json)，按编号关联。其余三项记为 `W22` 和倍增所得的两个圈长。[additional18.json](additional18.json) 为相同三个编号补充新输入。[through16.json](through16.json) 列出至多 16 点的 188 个输入。这两份新清单只记录输入信息。新增的完整随附证明见 [W(6,13)](w_6_13/README.md)。
+
+| Field 字段 | Order 18 · 18 点的含义 |
+|---|---|
+| `mode`, `alt` | Full or splice encoding, strengthened prefix selector · 普通或带剪接，是否加强前缀 |
+| `lobes` | Even cycle lengths after doubling · 倍增后的偶圈长度 |
+| `folder`, `review` | Relative archival labels, unused by fresh solves · 归档标识，从头计算不读取 |
+| `gzip`, `wires`, `verified` | Hashes of gzip proof, input definitions and original acceptance record · 压缩证明、变量表和原核验记录摘要 |
+| `seed`, `solver_seconds`, `replay_ms` | Historical seed (0 for default), solver seconds and checker milliseconds · 历史种子（0 代表默认）、求解秒数与回放毫秒数 |
+
+[SHA256SUMS](../SHA256SUMS) checks six JSON files and 14 ordered parts. It provides integrity checking relative to this package. It carries no external signature.
+
+[SHA256SUMS](../SHA256SUMS) 覆盖六个 JSON 文件与 14 个分卷，用于核对本版内部一致性，不含外部签名。

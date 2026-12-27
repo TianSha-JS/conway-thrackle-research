@@ -89,7 +89,7 @@ class ArchiveTests(unittest.TestCase):
     def test_archive_missing(self):
         with self.assertRaises(FileNotFoundError):
             sources(records()["w_6_12"], None)
-        with patch.object(sys, "argv", ["verification", "replay", "--all"]), \
+        with patch.object(sys, "argv", ["verification", "replay", "--level", "17", "--all"]), \
                 patch("verification.__main__.check_package"), \
                 patch("verification.__main__.generate") as generate, \
                 redirect_stderr(io.StringIO()) as err, redirect_stdout(io.StringIO()):
@@ -141,9 +141,9 @@ class DistributionTests(unittest.TestCase):
         lean = ROOT / "lean"
         cfg = tomllib.loads((lean / "lakefile.toml").read_text(encoding="utf-8"))
         self.assertEqual(cfg["lean_exe"][0]["root"], "MathProof.Thrackle.Replay")
-        self.assertEqual(cfg["version"], "0.1.0")
+        self.assertEqual(cfg["version"], "0.2.0")
         sources = list((lean / "MathProof").glob("Thrackle/*.lean"))
-        self.assertEqual({p.stem for p in sources}, {"Roster", "Stream", "Replay"})
+        self.assertEqual({p.stem for p in sources}, {"Roster", "Stream", "Replay", "Bipartite"})
         for src in sources + [lean / "MathProof.lean", lean / "Check.lean"]:
             content = src.read_text(encoding="utf-8")
             self.assertNotRegex(content, r"(?m)^\s*(axiom|sorry|admit)\b")
@@ -162,7 +162,7 @@ class DistributionTests(unittest.TestCase):
         md_files = list(ROOT.glob("*.md"))
         for folder in ("algorithms", "certificates", "proofs", "verification", "lean"):
             md_files.extend((ROOT / folder).glob("*.md"))
-        md_files.extend((ROOT / "certificates" / SAMPLE).glob("*.md"))
+        md_files.extend((ROOT / "certificates").glob("*/*.md"))
         for md in md_files:
             text = md.read_text(encoding="utf-8")
             for url in re.findall(r"\]\(([^\s()]+)\)", text):
