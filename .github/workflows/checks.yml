@@ -15,7 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check the census through order 18 and the proof parts
+      - name: Reconstruct all 16 bipartite cores and diagrams at order 19
+        run: python -B -S reproduce.py --classify19 --out runs/census19
+      - name: Audit the two optional order-19 inputs
+        run: python -B -m verification audit --case d_8_10_2 t_2_6_12
+      - name: Check the complete census and legacy proof parts
         run: python -B -m verification
       - name: Check both archived streams and audit selected formulas
         run: |

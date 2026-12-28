@@ -1,4 +1,70 @@
-# v0.2 复现指南
+# v0.3 复现指南
+
+[首页](../README.zh-CN.md) · [English](README.md) · [核验记录](../RESULTS.zh-CN.md) · [19 点论证](../proofs/nineteen.zh-CN.md) · [16 项清单](../certificates/CASES19.md)
+
+## 从零复现 19 点二分核心分类
+
+下载完整仓库，解压后进入包含 `reproduce.py` 的目录。准备 Python 3.12，保留断言，不使用 `-O` 或 `-OO`。若系统命令是 `python3`，下文相应替换。不需要安装任何 Python 包。第一条命令只读，第二条另存一份完整输出，二选一即可。
+
+~~~sh
+python -B reproduce.py --classify19
+python -B -S reproduce.py --classify19 --out runs/census19
+~~~
+
+`-S` 跳过 Python 的 site 初始化，便于验证只用标准库。默认无参数也运行第一条。程序从整数长度生成候选，不把仓库中的答案作为枚举输入。它将结果与随附的图、表、JSON 和 Lean 清单对照。看到以下末行且退出码为零，分类即完成。
+
+~~~text
+CLASSIFICATION 19 PASS  64 candidates  16 bipartite  W=3 D=6 Theta=7
+~~~
+
+导出目录必须尚不存在，程序不会覆盖旧结果。新目录里有以下 20 个文件。
+
+| 相对路径 | 用途 |
+|---|---|
+| `certificates/L19b.json` | 逐图检查边、分支点次序、二分组、圈长和 W22 目标 |
+| `certificates/CASES19.md` | 查阅 16 项的参数、编号和证据，并跳转至单图 |
+| `diagrams/19/index.html` | 离线筛选图册，点击卡片查看二分组和圈长 |
+| `diagrams/19/index.svg` 及 16 张单图 | 总览和带 0 至 18 顶点编号的矢量图 |
+
+遇到 `published output differs` 或校验失败时，先核对文件是否完整、是否改过清单或图。请保留差异，使用解压后的干净副本对照。`--through 19` 不可用。逐层证明的上限仍为 18。
+
+## 可选核验
+
+**Lean 参数证明**。按下文第 1 节安装 Lean 4.36.0 和 Lake。在根目录运行
+
+~~~sh
+python -B reproduce.py --classify19 --lean
+~~~
+
+正常退出并出现 `LEAN CLASSIFICATION 19 PASS` 才代表编译核对成功。单独出现 `CLASSIFICATION 19 PASS` 只说明 Python 核对通过。[几何推导](../proofs/nineteen.zh-CN.md)及 W22 引理仍需人工审阅。
+
+**D06 和 T02 的公式审计**。只用 Python 即可重建两份公式并逐项核对必要条件的编码。期望看到 `AUDIT PASS  2 cases`。这一步不产生证明。
+
+~~~sh
+python -B -m verification audit --case d_8_10_2 t_2_6_12
+~~~
+
+**D06 和 T02 的独立求解**。按下文第 1、2 节准备 Lean 和 CaDiCaL 2.1.2。缓存可选。空缓存时无需任何私有文件。
+
+~~~sh
+python -B reproduce.py --cross19 --cache proof-cache
+~~~
+
+成功标记为 `CROSS-CHECK 19 PASS  2 proofs within the W22 subset`。程序会先检查整个仓库，再逐项重建公式、审计、求解并回放证明。新证明的动作数可以和历史数字不同。若仅想用自己持有的原件复核历史记录，请将 `d_8_10_2.lrat.gz` 和 `t_2_6_12.lrat.gz` 放入 `archive/`，另用 `python -B -m verification replay --case d_8_10_2 t_2_6_12 --archive archive`。这两个原件未随附。上述核验全部独立于 16 项分类。
+
+## 时间和配置
+
+普通电脑配 Python 即可复现分类。参考机为 64 位 Windows 11、Ryzen 9 9950X3D（16 核 32 线程）、32 GB 内存、NVMe 固态硬盘。分类连同导出实测约 0.1 秒。两个旧版证明样例占下载体积的大部分。分类无需独立显卡或大内存。
+
+以下仅涉及长时间求解。按顺序逐项运行，主要用单核。历史用时只作规划参考。
+
+- **19 点两项**。原求解分别约 2 小时 32 分、8 小时 36 分，合计约 11 小时 8 分。此次另外从原件回放，两次检查器用时合计约 6 分钟，未计输入审计与解压。
+- **至多 18 点**。18 点的 51 项历史求解约 98 小时，回放约 2 小时 36 分。17 点约 20 小时。这两层合计约 5 天。独立逐层路线还需 188 个低阶输入、3 个补充输入、编译和审计。
+- **资源建议**。长计算建议使用现代 64 位处理器、至少 16 GB 内存和 SSD。装好工具后先留 30 GB 以上空闲空间。若缓存整个至多 18 点的证明，建议预留 150 GB 以上并监控。这些是建议值，未测最低配置或占用上限。
+
+---
+
+# 至多 18 点复现指南（保留 v0.2 路线）
 
 [首页](../README.zh-CN.md) · [English](README.md) · [核验记录](../RESULTS.zh-CN.md) · [数学论证](../proofs/eighteen.zh-CN.md) · [54 项清单](../certificates/CASES18.md)
 
@@ -88,4 +154,4 @@ python -B -m verification replay --historical --archive archive
 
 在仓库根目录放置名为 `STOP` 的文件会让程序在下一次检查时退出。正在运行的外部程序可能先执行完毕。移走该文件后重用原缓存即可。不要将其他版本的检查器或任意来源的可执行文件作为本版检查器。
 
-如果摘要不匹配，应先从干净的副本核对分卷、JSON 和换行。若求解器返回 10、未生成证明或检查器拒绝，请保存出错算例、版本、命令和输出，用新的 `--out` 单独诊断。失败没有排除该算例，逻辑模型也不能直接当成几何反例。参见[核验边界](../lean/README.md)和[时间及配置](../README.zh-CN.md)。
+如果摘要不匹配，应先从干净的副本核对分卷、JSON 和换行。若求解器返回 10、未生成证明或检查器拒绝，请保存出错算例、版本、命令和输出，用新的 `--out` 单独诊断。失败没有排除该算例，逻辑模型也不能直接当成几何反例。参见[核验边界](../lean/README.md)和上文的时间和配置。

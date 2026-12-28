@@ -1,0 +1,42 @@
+[
+  {
+    "case": "d_8_10_2",
+    "n": 19,
+    "orbit": 0,
+    "mode": "full",
+    "alt": true,
+    "cnf": "cead4c3cd20346a0d63e3b9e0c7a77fea53d2259a072fe372355f513d7b12607",
+    "variables": 135427,
+    "clauses": 716858,
+    "lrat": "8e65810d88f64369af2e65c4e5169e8845feb7debda5f13454f229fa0ca5c9fa",
+    "gz": "d18bfea30d67a65d1a7bdcf2cb448523616e65ae1258560e6128928eab68b167",
+    "compressed_bytes": 1397834691,
+    "steps": 7040239,
+    "replay_ms": 272403,
+    "solver_seconds": 9138,
+    "seed": 0,
+    "solver": "CaDiCaL 2.1.2",
+    "replay": "LRAT ACCEPTED",
+    "source": "n19/d_8_10_2_limit1"
+  },
+  {
+    "case": "t_2_6_12",
+    "n": 19,
+    "orbit": 1,
+    "mode": "full",
+    "alt": true,
+    "cnf": "c140e0e28549c6d4c67f85080eed8d3b41456315c7d4602ecc09b4e0a049d50f",
+    "variables": 135507,
+    "clauses": 717200,
+    "lrat": "1b5c7fc759d0151299721ba407a34814d04a5bfe80f10abbcdd40957d85754e0",
+    "gz": "509619c598f9f9afaf1d90a5ae983fd068acd4a91a9c6344d6974f4029df4f7f",
+    "compressed_bytes": 2966480120,
+    "steps": 12794220,
+    "replay_ms": 640442,
+    "solver_seconds": 30948,
+    "seed": 2412261,
+    "solver": "CaDiCaL 2.1.2",
+    "replay": "LRAT ACCEPTED",
+    "source": "rrun24/n19/t_2_6_12_limit1"
+  }
+]

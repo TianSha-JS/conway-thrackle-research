@@ -1,21 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite the v0.2 snapshot and identify the cases used. 引用时请注明 v0.2 及所用的算例。"
-title: "Conway Thrackle Research — Verification through 18 Vertices"
+message: "Please cite v0.3 and identify the cases used. 引用时请注明 v0.3 和所用的构型。"
+title: "Conway Thrackle Research — Classification of 19-Vertex Bipartite Cores"
 type: software
 authors:
   - name: "TianSha"
-version: "0.2.0"
+version: "0.3.0"
 repository-code: "https://github.com/TianSha-JS/conway-thrackle-research"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
   - thrackles
   - topological graph theory
+  - bipartite graphs
   - computer-assisted proofs
   - LRAT
   - Lean
 abstract: >-
-  Computer-assisted argument through 18 vertices with 54 order-18 cases.
-  Includes the historical record, an independent computation route for 291
-  inputs through order 18, two complete proof examples, a Lean LRAT checker
-  and bilingual documentation. See RESULTS.md for the checks performed.
-  Source available under MITNC-1.0.
+  Reconstruct the 16 bipartite candidate cores at order 19 with the Python
+  standard library. Includes a bilingual argument, a diagram for each graph,
+  a Lean parameter proof, eight conditional literature reductions and two
+  overlapping local cross-checks. Earlier materials through order 18 are
+  retained. Source available under MITNC-1.0.

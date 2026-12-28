@@ -1,8 +1,34 @@
-# Scope and checks performed · v0.2
+# Classification and checks at order 19 · v0.3
+
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Reproduction guide](verification/README.md)
+
+## Checks on 28 December 2026
+
+- **Classification.** Two enumerations agreed on the 64 parent candidates. Chain reconstruction, cyclic orders and graph two-coloring agreed with a separate enumeration of even partitions of 20. The [16 cores](certificates/CASES19.md) consist of 3 wedges, 6 dumbbells and 7 theta graphs. Every core has 19 vertices, 20 edges and parts of sizes 9 and 10.
+- **Diagrams and data.** Regenerated 20 files covering the JSON, table, overview, 16 numbered SVGs and offline gallery. The SVG checks read back segment endpoints, vertex colors and cyclic orders at the branch vertices. Classification including export took about 0.1 seconds on the reference PC.
+- **Formal checks.** The [standalone Lean 4.36.0 project](lean/README.md) compiled and checked the parameter characterization, complete list, distinctness and W22 arithmetic. All 48 Python tests passed. Some tests inject corrupt inputs or simulate failures. The test count is independent of the proof count.
+
+## Replay of two archived proofs
+
+Rebuilt the strengthened four-edge inputs from the [historical receipts](certificates/receipts19.json), checked their digests and audited the serialized clauses. Verified both the compressed and decompressed proof hashes against the archives and replayed each proof with the Lean checker compiled from this source. Both passed.
+
+| Core | Clauses | LRAT actions including deletions | Checker time in this run | Historical solver time |
+|---|---:|---:|---:|---:|
+| [D06 · D(8,10,2)](diagrams/19/d_8_10_2.svg) | 716,858 | 7,040,239 | 112.619 s | 9,138 s |
+| [T02 · Θ(2,6,12)](diagrams/19/t_2_6_12.svg) | 717,200 | 12,794,220 | 248.130 s | 30,948 s |
+| **Total** | **1,434,058** | **19,834,459** | **360.749 s** | **40,086 s** |
+
+This run regenerated the inputs and replayed existing proofs. It did not repeat the two long solver runs. The two order-19 archives occupy about 4.36 GB compressed and are omitted. Classification reads neither archive. The optional `--cross19` route can generate new proofs, which may have different action counts.
+
+**Scope.** Eight cases reduce to the [external even-wedge theorem and doubling lemmas](REFERENCES.md). These include both cases above. No certificates from the external paper were replayed here. The other eight cases are listed without an exclusion in this version. The [argument](proofs/nineteen.md) discusses the geometric reduction and encoding assumptions. The classification requires none of the exclusions.
+
+---
+
+# Appendix · Checks through order 18 recorded for v0.2
 
 [Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/eighteen.md) · [Reproduction guide](verification/README.md)
 
-The statement under study is that **a finite simple plane thrackle with at most 18 vertices has at most as many edges as vertices**. The historical computer-assisted argument invokes two external results. This version also supplies a computation that can check the premises directly. That second route has not been run to completion here.
+The statement under study is that **a finite simple plane thrackle with at most 18 vertices has at most as many edges as vertices**. The historical computer-assisted argument invokes two external results. Version 0.2 also supplies a computation that can check the premises directly. That second route has not been run to completion here.
 
 ## How the historical argument covers order 18
 

@@ -1,60 +1,65 @@
-# Conway's thrackle conjecture · Verification through 18 vertices
+# Conway's thrackle conjecture · Classifying 19-vertex bipartite cores
 
-**English** · [简体中文](README.zh-CN.md)　|　[Results and scope](RESULTS.md) · [54 cases](certificates/CASES18.md) · [Argument](proofs/eighteen.md) · [Reproduction guide](verification/README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[16 cases](certificates/CASES19.md) · [Argument](proofs/nineteen.md) · [Reproduction](verification/README.md) · [Results](RESULTS.md)
 
-**TianSha**　·　**v0.2**　·　[Source available · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.3**　·　[Source available · MITNC-1.0](LICENSE)
 
-In a plane thrackle, every two edges meet exactly once. Adjacent edges meet only at their common vertex. Independent edges cross properly once. Conway conjectured that every finite simple graph with such a drawing has $m\le n$ edges on $n$ vertices.
+If every two edges of a graph drawn in the plane meet exactly once, can it have more edges than vertices? Conway conjectured that it cannot. Given the bound through 18 vertices, a 19-vertex bipartite counterexample must contain a core with 19 vertices and 20 edges.
 
-This release presents a computer-assisted argument **through 18 vertices**, including the [17-vertex work](proofs/README.md) from v0.1. The original argument uses a smaller-order bound from the literature and three doubling reductions. There is also a standalone route that can generate and check proofs in increasing order of graph size. The general conjecture remains open.
+This release gives the **complete candidate list** for those cores. Of 64 general candidates, exactly **16** admit a two-coloring of the vertices with differently colored ends on every edge. Cases are classified by adjacency and the permitted cyclic orders at branch vertices.
 
-## Can I reproduce this from the repository?
+| Family | Candidates | W22 literature reductions | Additional local LRAT checks within W22 |
+|---|---:|---:|---:|
+| W · Wedge | 3 | 3 | 0 |
+| D · Dumbbell | 6 | 2 | 1 |
+| Θ · Theta graph | 7 | 3 | 1 |
+| **Total** | **16** | **8** | **2** |
 
-**The repository supplies every input for a fresh run. No private proofs are needed.** The independent route has been tested through 14 vertices. The complete 291-proof run remains to be confirmed. Download and extract the entire repository, keeping all 14 parts of both examples. Install Python 3.12, [Lean 4.36.0 with Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical/releases/tag/rel-2.1.2) with text LRAT support. Python uses the standard library. Once the toolchain is installed, verification downloads no research data.
+**Counting candidates and excluding drawings are separate steps.** The two local checks overlap the eight literature reductions. This release lists the other eight without excluding them. It does not establish the conjecture for all 19-vertex bipartite graphs.
 
-Run any of these commands from the repository root.
+## Reproduce the classification
 
-| Goal | Command | Success marker |
-|---|---|---|
-| Check lists, historical receipts and parts with Python alone | `python -B -m verification` | `INDEX PASS` |
-| Build the checker and replay the bundled 18-vertex [W(6,13)](certificates/w_6_13/README.md) without a solver | `python -B reproduce.py --sample` | `REPLAY PASS  1 proof  2538184 checked actions` |
-| Recompute the original 100 cases with [H16 and W22](REFERENCES.md) as external results | `python -B reproduce.py --original` | `ORIGINAL COMPUTATIONS PASS  49 + 51 proofs` |
-| **Compute every order through 18 from scratch** | `python -B reproduce.py --through 18` | **`THROUGH 18 PASS  291 proofs`** |
-
-The full run rebuilds each formula, checks its digest and geometric constraints, invokes the solver and replays every proof in a separate executable built from Lean sources. It reports overall success only after all cases pass. Fresh action counts can differ from historical counts. The mathematical reduction still requires human review.
-
-For runs split across sessions, use the following command from the start. Subsequent runs audit the inputs again and replay cached proofs, saving solver time on completed cases.
+Download and extract the full repository. Run the following from its root with **Python 3.12**. The classifier uses only the standard library. It needs no network, third-party packages, Lean installation, SAT solver or additional proof files.
 
 ~~~sh
-python -B reproduce.py --through 18 --cache proof-cache
+python -B reproduce.py --classify19
 ~~~
 
-**What was actually run.** The [packaging checks](RESULTS.md) distinguish input audits, example replays and smaller fresh runs. The entire 291-case solve has not been run during packaging. New input records alone do not establish new refutations.
+The run took about 0.1 seconds including export on the reference PC. Allow a few seconds on an ordinary computer. Expect a zero exit code and this final line.
 
-## Why 291 cases?
+~~~text
+CLASSIFICATION 19 PASS  64 candidates  16 bipartite  W=3 D=6 Theta=7
+~~~
 
-| Range | Cases | Independent computation |
-|---|---:|---|
-| [Through 16](certificates/through16.json) | 188 | Enumerate cores at every order using four-edge conditions. There are no candidates through four vertices. |
-| [17 vertices](certificates/CASES.md) | 49 | Five shortening cases use the bound already checked through 15. |
-| [18 vertices](certificates/CASES18.md) | 54 | 6 wedges, 21 dumbbells and 27 theta graphs. Eight splice cases use the bound already checked through 16. |
+The program reconstructs candidates, checks adjacency by two-coloring and reverse chain walks, and compares them with an independent enumeration of even partitions. It then checks the [JSON census](certificates/L19b.json), every diagram, the case table and the roster in the Lean source. Reading the source is separate from the optional kernel check.
 
-For the 18-vertex layer alone, run `python -B -m verification solve --all`. It computes all 54 cases, eight of which assume the bound through 16. Use `--through 18` above to include all smaller orders.
+| Goal | Command from the repository root |
+|---|---|
+| Export the rebuilt tables, diagrams and offline gallery to a new directory | `python -B reproduce.py --classify19 --out runs/census19` |
+| Additionally check the roster and parameter theorems in Lean 4.36.0 | `python -B reproduce.py --classify19 --lean` |
+| Rebuild and audit both cross-check formulas using only Python | `python -B -m verification audit --case d_8_10_2 t_2_6_12` |
+| Optional long run with CaDiCaL and Lean to generate and check two fresh proofs | `python -B reproduce.py --cross19 --cache proof-cache` |
 
-The [historical 54-case ledger](certificates/L18.json) contains 46 direct cases, 5 splice cases and 3 literature reductions. The 51 historical proofs account for 303,115,933 LRAT actions. v0.2 preserves that ledger and adds [three solver inputs](certificates/additional18.json) for the cited cases. The repository includes two complete example proofs. You can regenerate the others. Byte-for-byte replay of further historical proofs requires those original streams.
+Running `python -B reproduce.py` without arguments now defaults to the quick classification. Use `--through 18` explicitly for the earlier full computation. See the [reproduction guide](verification/README.md) for requirements, timings and troubleshooting.
 
-## Time and hardware
+## Atlas of all 16 cases
 
-**Try `python -B reproduce.py --through 10` first for a 28-case test.** Allow multiple days for the full run. The reference system used 64-bit Windows 11, an AMD Ryzen 9 9950X3D (16 cores, 32 threads), 32 GB of RAM and NVMe storage. The default run processes one case at a time, mainly using a single CPU core. A GPU is unnecessary.
+[Numbered SVGs](certificates/CASES19.md) · [Overview](diagrams/19/index.svg) · [Offline gallery](diagrams/19/index.html)
 
-- The 51 recorded order-18 jobs took about **98 hours** of solving and **2 h 36 min** of replay in aggregate. Individual solves took about 20 minutes to 6 h 32 min.
-- Including about 20 hours from the 17-vertex work gives roughly **five days** for those two historical portions in sequence. Add the 188 lower-order jobs, the 3 new jobs, builds and input audits. These are sums from separate batches. Times on a new machine can differ substantially.
-- A modern 64-bit CPU, 16 GB or more RAM and an SSD are recommended. Start with at least 30 GB free after tool installation for default sequential runs. Temporary inputs and proofs are removed after each case. With `--cache`, plan for at least 150 GB and monitor growth. The 51 historical order-18 proofs alone total 49.73 GB compressed. These allowances are estimates, without a tested minimum or peak-space guarantee.
+Open `diagrams/19/index.html` locally to filter by family or evidence and expand a card for its vertex sets and cycle lengths. Teal and amber denote parts A and B. Rings mark degree-three and degree-four vertices. One segment represents one edge. **The figures show adjacency and rotation only. They do not depict thrackle drawings.**
 
-See the [setup, individual runs, caching and troubleshooting guide](verification/README.md) and [Lean trust boundary](lean/README.md).
+![Three wedges, six dumbbells and seven theta graphs on 19 vertices](diagrams/19/index.svg)
+
+In [T02 · Θ(2,6,12)](diagrams/19/t_2_6_12.svg), for example, the middle, upper and lower paths have 2, 6 and 12 edges. There are $1+5+11=17$ internal vertices plus the two poles. This example has both a W22 reduction and a local computation. [Why the list has exactly 16 entries](proofs/nineteen.md)
+
+## Evidence, assumptions and earlier versions
+
+- **v0.3** counts the 16 candidates without using W22 to exclude any. The eight literature reductions use the [even-wedge result and doubling lemmas](REFERENCES.md). The two local computations can be regenerated separately. See [scope and tests](RESULTS.md).
+- **v0.2** retains the [order-18 argument](proofs/eighteen.md), [54 cases](certificates/CASES18.md) and [complete W(6,13) example](certificates/w_6_13/README.md).
+- **v0.1** retains the [order-17 argument](proofs/README.md), [49 cases](certificates/CASES.md) and [complete D(6,6,6) example](certificates/d_6_6_6/README.md). These two older multipart examples account for most of the download.
 
 ## Citation and license
 
-Please cite **TianSha, Conway Thrackle Research — Verification through 18 Vertices, v0.2, 2026** and identify the case used. [CITATION.cff](CITATION.cff) records version 0.2.0. AI tools including Codex assisted with research organization, programming and writing. This work has not been peer reviewed. No priority claim is made. [References and dependencies](REFERENCES.md)
+Please cite **TianSha, Conway Thrackle Research — Classification of 19-Vertex Bipartite Cores, v0.3, 2026** and identify the case IDs used. [CITATION.cff](CITATION.cff) records version 0.3.0. AI tools including Codex assisted with research organization, programming and writing. This work has not been peer reviewed. No priority claim is made.
 
-Original code, text and data retain the [MITNC-1.0 (No Claude) license](LICENSE). The restrictions on users make this a source-available distribution. The full English license governs.
+Original code, text and data retain the [MITNC-1.0 (No Claude) license](LICENSE). Its restrictions on users make this a source-available distribution. The full English license governs.

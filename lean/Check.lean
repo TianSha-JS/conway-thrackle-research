@@ -31,3 +31,11 @@ set_option pp.proofs false
 #print axioms ThrackleBipartiteXVIII.census
 #print axioms ThrackleBipartiteXVIII.reduce
 #print axioms ThrackleBipartiteXVIII.cover
+#print ThrackleNineteen.inventory19
+#print ThrackleNineteen.member19
+#print ThrackleNineteen.split19
+#print ThrackleNineteen.afterW22
+#print axioms ThrackleNineteen.inventory19
+#print axioms ThrackleNineteen.member19
+#print axioms ThrackleNineteen.split19
+#print axioms ThrackleNineteen.afterW22

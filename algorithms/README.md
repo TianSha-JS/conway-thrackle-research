@@ -1,10 +1,23 @@
-# From graph to clauses · 从图到子句
+# Bipartite classification and formula generation · 二分分类与公式生成
 
-[Argument](../proofs/README.md) · [数学论证](../proofs/README.zh-CN.md) · [Entry point / 入口](../verification/formula.py)
+[Order 19](../proofs/nineteen.md) · [19 点论证](../proofs/nineteen.zh-CN.md) · [Classifier / 分类核验](../verification/classification.py) · [CNF / 公式](../verification/formula.py)
 
-These modules are the portable parts of the generators through 18 vertices and auditors. Imports and entry points have been adapted. The historical formula digest is checked after serialization. No solver is imported by the encoding routines.
+For order 19, [bipartite19](bipartite19.py) compares integer partitions with two-coloring and reconstruction of the generated graphs. [atlas19](atlas19.py) draws the edges and vertex classes. [gallery19](gallery19.py) embeds the figures in a standalone HTML file. The 16 cases can be generated in memory without reading any published result.
 
-这里保留至多 18 点的公式生成与审计所需的模块，调整了导入路径和入口。生成的实际字节要与原清单摘要一致。编码模块不调用求解器。
+19 点部分用 [bipartite19](bipartite19.py) 比对整数分拆、二着色和逆向核图。[atlas19](atlas19.py) 按边表和二分组绘图。[gallery19](gallery19.py) 将图嵌入独立的 HTML 图册。可以完全不读取已发布的答案，在内存中生成 16 项。
+
+~~~python
+from algorithms.bipartite19 import classify
+rows = classify()
+assert len(rows) == 16
+assert sum(row["w22"] for row in rows) == 8
+~~~
+
+## Formula generation · 公式生成
+
+These modules are the portable parts of the generators through 18 vertices and their auditors, also used for D06 and T02 at order 19. Imports and entry points have been adapted. The historical formula digest is checked after serialization. No solver is imported by the encoding routines.
+
+这里保留至多 18 点及 19 点 D06、T02 的公式生成与审计所需的模块，调整了导入路径和入口。生成的实际字节要与原清单摘要一致。编码模块不调用求解器。
 
 | Module 模块 | Role 作用 |
 |---|---|

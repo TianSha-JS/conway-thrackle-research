@@ -1,4 +1,4 @@
-"""Regenerate, audit and independently refute the cores through order 18."""
+"""Audit the order-19 classification and manage the selected LRAT checks."""
 import argparse
 from contextlib import contextmanager
 import gzip
@@ -7,6 +7,8 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from algorithms.guards import ready
+from .classification import verify as classify19
+from .cross19 import cross_records
 from .formula import generate
 from .integrity import check_package
 from .ledgers import SAMPLE, check_census, require
@@ -110,7 +112,8 @@ def main():
     if args.checker and not args.checker.is_file():
         parser.error("checker executable missing")
     ready()
-    levels = {16: check_lower(), 17: check_census(), 18: check18()}
+    classify19()
+    levels = {16: check_lower(), 17: check_census(), 18: check18(), 19: cross_records()}
     check_package(levels[17], levels[18])
     if args.action == "census":
         print("INDEX PASS  no solving or LRAT replay")
@@ -134,6 +137,8 @@ def main():
             parser.error("CaDiCaL missing. Put cadical on PATH or specify --solver PATH.")
     if args.action in ("replay", "solve") and not args.checker and not shutil.which("lake"):
         parser.error("Lake missing. Build lean/ or specify --checker PATH.")
+    if any(row["n"] == 19 for row in selected):
+        print("Order 19: optional local cross-checks only. No new exclusions beyond W22.")
     actions = 0
     for pos, row in enumerate(selected, 1):
         ready()

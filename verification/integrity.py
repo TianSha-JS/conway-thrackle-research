@@ -12,7 +12,7 @@ PARTS = tuple(CERT / SAMPLE / f"proof.lrat.gz.part{i:02d}" for i in range(1, 5))
 PARTS18 = tuple(CERT / SAMPLE18 / f"proof.lrat.gz.part{i:02d}" for i in range(1, 11))
 EXAMPLES = {SAMPLE: PARTS, SAMPLE18: PARTS18}
 JSON_FILES = ("L17.json", "receipts.json", "L18.json", "receipts18.json",
-              "additional18.json", "through16.json")
+              "additional18.json", "through16.json", "L19b.json", "receipts19.json")
 
 
 def check_receipts(table):
@@ -64,4 +64,4 @@ def check_manifest(table18=None):
 def check_package(table, table18):
     check_receipts(table)
     require(check_manifest(table18) == table[SAMPLE]["gz"], "bundled gzip mismatch")
-    print("FILES PASS  6 input indexes/receipts and 14 proof parts (2 examples)")
+    print("FILES PASS  8 input indexes/receipts and 14 proof parts (2 examples)")

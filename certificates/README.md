@@ -1,6 +1,14 @@
 # Evidence files · 证据文件
 
-[17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
+[19](CASES19.md) · [17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
+
+## Order 19 · 19 点
+
+[L19b.json](L19b.json) records the 16 bipartite candidates. Edge indices are zero-based. The keys of `rotations` are branch vertex IDs and the corresponding lists are edge IDs in counterclockwise order. `parts` starts with the class containing vertex 0. `wedge` gives the two target lengths, including targets above the W22 cutoff. [receipts19.json](receipts19.json) holds the extra computational records for D06 and T02. Both lie inside the eight W22 rows. The two proof streams can be regenerated with `--cross19`.
+
+[L19b.json](L19b.json) 保存 16 个二分候选。边从零编号。`rotations` 的键是分支点编号，值是按逆时针排列的边号。`parts` 第一组含顶点 0。`wedge` 给出两个目标圈长，包括超过 W22 上限的情况。[receipts19.json](receipts19.json) 只列出 D06、T02 的额外计算记录。两项均在八项 W22 之内。可用 `--cross19` 重新生成两份证明。
+
+## Order 17 · 17 点
 
 [L17.json](L17.json) preserves the original 49-row ledger byte for byte. [receipts.json](receipts.json) extracts the action counts, clause counts, encoding choices, digests and acceptance status from the historical reports without distributing machine paths. [D(6,6,6)](d_6_6_6/README.md) contains a full proof. The other 48 proof streams are not included.
 
@@ -35,6 +43,6 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 | `gzip`, `wires`, `verified` | Hashes of gzip proof, input definitions and original acceptance record · 压缩证明、变量表和原核验记录摘要 |
 | `seed`, `solver_seconds`, `replay_ms` | Historical seed (0 for default), solver seconds and checker milliseconds · 历史种子（0 代表默认）、求解秒数与回放毫秒数 |
 
-[SHA256SUMS](../SHA256SUMS) checks six JSON files and 14 ordered parts. It provides integrity checking relative to this package. It carries no external signature.
+[SHA256SUMS](../SHA256SUMS) checks eight JSON files and 14 ordered parts. It provides integrity checking relative to this package. It carries no external signature.
 
-[SHA256SUMS](../SHA256SUMS) 覆盖六个 JSON 文件与 14 个分卷，用于核对本版内部一致性，不含外部签名。
+[SHA256SUMS](../SHA256SUMS) 覆盖八个 JSON 文件与 14 个分卷，用于核对本版内部一致性，不含外部签名。

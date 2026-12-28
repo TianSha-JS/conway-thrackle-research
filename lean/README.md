@@ -17,11 +17,18 @@ python -B -m verification replay
 
 | Source 源码 | What it checks 核对范围 |
 |---|---|
+| [Nineteen.lean](MathProof/Thrackle/Nineteen.lean) | `inventory19` checks the 64 → 16 → 3 + 6 + 7 counts and distinctness. `member19` characterizes membership. `split19` checks the eight W22 targets. `afterW22` takes their exclusion as an explicit hypothesis. · 计数、去重、参数等价和八项目标的数值条件。最后一个定理显式假设这八项已排除。 |
 | [Roster.lean](MathProof/Thrackle/Roster.lean) | `exactCensus` describes allowed lengths. `census17` and `census18` check the two lists. `cover17` and `cover18` assume the per-case results. · 参数刻画、49 和 54 项清单及条件覆盖定理。逐案结论是输入前提。 |
 | [Bipartite.lean](MathProof/Thrackle/Bipartite.lean) | `census`, `reduce`, `cover` check the 14 bipartite parameters and three doubling targets. · 18 点二分子表及三项倍增的算术条件。 |
 | [Stream.lean](MathProof/Thrackle/Stream.lean) | `step_sound` and `check_sound` justify the LRAT transition and acceptance for lists of actions. · 检查状态转移，证明接受动作表意味着公式不可满足。 |
 | [Replay.lean](MathProof/Thrackle/Replay.lean) | Round-trips canonical DIMACS and streams one text LRAT action per line. · 逐字节比对规范 DIMACS，每行解析一个文本 LRAT 动作。 |
 | [Check.lean](Check.lean) | Prints the selected statements and dependencies on axioms. · 输出所选定理及公理依赖。 |
+
+## Order 19 · 19 点
+
+Run `python -B reproduce.py --classify19 --lean` in the root. The classification build does not run a solver. In the 4.36.0 build `inventory19` reports no axioms. `member19` and `afterW22` use `propext` and `Quot.sound`. The dependencies for `split19` additionally include `Classical.choice`. The theorems concern the discrete parameters. See [the argument](../proofs/nineteen.md) for the geometric steps.
+
+在根目录运行 `python -B reproduce.py --classify19 --lean`。此步不调用求解器。4.36.0 编译中，`inventory19` 无公理依赖。`member19`、`afterW22` 依赖 `propext` 和 `Quot.sound`。`split19` 另有 `Classical.choice`。这些定理针对离散参数。几何步骤见[数学论证](../proofs/nineteen.zh-CN.md)。
 
 ## Trust boundary · 可信范围
 
