@@ -1,6 +1,12 @@
-# 19 点分类及至多 18 点验证的文献与依赖
+# 四种 19 点哑铃图及早期结果的文献与依赖
 
 [首页](README.zh-CN.md) · [English](REFERENCES.md) · [19 点论证](proofs/nineteen.zh-CN.md) · [18 点论证](proofs/eighteen.zh-CN.md) · [17 点论证](proofs/README.zh-CN.md)
+
+## v0.4 的四个哑铃图
+
+[本版论证](proofs/dumbbells.zh-CN.md)逐项核对缩短后的图。17 点只需随附的[四份直接证明](certificates/DUMBBELLS19.md)，其余缩短均产生四圈。D01、D02、D03、D05 不依赖至多 17 点的完整结论或 W22。合计覆盖 12 项时，其中八项仍使用 W22。
+
+## 早期结果与工具
 
 - Ivan Filković，[康威缠绕图猜想的 5n/4 上界](https://arxiv.org/abs/2612.01414)，arXiv:2612.01414，2026 年。定理 1.1 是至多 16 点的外部前提，包含五个算例所需的 15 点情形。画法约定和奇偶性另见定义 2.1 与引理 3.3。[作者的实现](https://github.com/trivial-si/ctc/tree/80fed7267f0df626ac98b610164c63117e195310) 可用于比较图的标号。
 - Ivan Filković，[arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1)，2026 年。W22 使用定理 1.1(b) 和引理 4.2、4.3。[19 点论证第 4 节](proofs/nineteen.zh-CN.md)说明八项如何归约，[逐案表](certificates/CASES19.md)列出圈长。[18 点论证第 4 节](proofs/eighteen.zh-CN.md)给出原有三项的参数。单独列出 16 项候选无需接受 W22 的排除结论。

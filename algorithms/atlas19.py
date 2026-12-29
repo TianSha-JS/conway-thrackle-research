@@ -1,5 +1,6 @@
 """Deterministic SVG diagrams. Every drawn segment is one edge from Case.make()."""
 from html import escape
+from .dumbbells19 import TARGETS
 from math import cos, pi, sin
 
 INK = "#102f46"
@@ -99,6 +100,8 @@ def graph(row, numbered, transform):
 
 def head(row, x, y, mult, cross):
     badge = "W22 + LRAT" if row["case"] in cross else ("W22" if row["w22"] else "")
+    if row["case"] in TARGETS:
+        badge = "LRAT  v0.4"
     out = [text(x, y, row["id"], int(19*mult), BLUE, weight=700),
            text(x + int(64*mult), y, label(row), int(26*mult), weight=700)]
     if badge:
@@ -122,7 +125,7 @@ def detail(row, cross):
 def overview(rows, cross):
     body = ['<rect width="1100" height="114" fill="#102f46"/>',
             text(39, 52, "BIPARTITE   /   19", 30, "#ffffff", weight=700),
-            text(40, 86, "|V| = 19     |E| = 20     ·     16 cores", 19, "#c4e0e6"),
+            text(40, 86, "|V| = 19     |E| = 20     ·     16 cores    ·    v0.4", 19, "#c4e0e6"),
             text(1060, 68, "3 W    +    6 D    +    7 Θ", 29, "#ffffff", "end", 600)]
     for i, row in enumerate(rows):
         x, y = 24 + i % 2 * 536, 138 + i // 2 * 259

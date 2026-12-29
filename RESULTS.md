@@ -1,14 +1,62 @@
-# Classification and checks at order 19 · v0.3
+# Verification of four 19-vertex dumbbells · v0.4
+
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/dumbbells.md) · [Reproduction guide](verification/README.md) · [Eight proofs](certificates/DUMBBELLS19.md)
+
+## Full replay on 29 December 2026
+
+The following command ran in a separate copy without previous builds, a solver cache or an external proof directory. The tools were Python 3.12 and Lean 4.36.0.
+
+~~~sh
+python -B reproduce.py --dumbbells19
+~~~
+
+The process exited with code zero. All eight inputs passed the byte-for-byte check and all eight LRAT derivations were accepted. These two checkpoints appeared in the output.
+
+~~~text
+SUPPORT PASS  4 proofs  8814117 checked actions
+DUMBBELLS 19 PASS  4 support + 4 target proofs  19582879 checked actions
+~~~
+
+| Case | Clauses | LRAT actions including deletions | Checker time |
+|---|---:|---:|---:|
+| [S01 · D(6,6,6)](certificates/d_6_6_6/README.md) | 350,433 | 967,806 | 7.342 s |
+| [S02 · D(6,8,4)](certificates/d_6_8_4/README.md) | 1,008,136 | 2,672,361 | 31.131 s |
+| [S03 · D(6,10,2)](certificates/d_6_10_2/README.md) | 1,014,690 | 2,610,734 | 31.324 s |
+| [S04 · D(8,8,2)](certificates/d_8_8_2/README.md) | 1,001,968 | 2,563,216 | 35.961 s |
+| **Four order-17 prerequisites** | **3,375,227** | **8,814,117** | **105.758 s** |
+| [D01 · D(6,6,8)](certificates/d_6_6_8/README.md) | 717,486 | 2,684,129 | 27.504 s |
+| [D02 · D(6,8,6)](certificates/d_6_8_6/README.md) | 717,561 | 2,695,379 | 23.254 s |
+| [D03 · D(6,10,4)](certificates/d_6_10_4/README.md) | 717,643 | 2,630,343 | 25.583 s |
+| [D05 · D(8,8,4)](certificates/d_8_8_4/README.md) | 717,578 | 2,758,911 | 28.792 s |
+| **Four order-19 targets** | **2,870,268** | **10,768,762** | **105.133 s** |
+| **Total** | **6,245,495** | **19,582,879** | **210.891 s** |
+
+**Total elapsed time was 295.23 seconds, about 4 min 55 s.** This includes the initial build, classification, integrity checks, formula generation and audits, decompression and replay. It excludes downloading, extracting the repository and installing the tools. The table shows time reported by the checker alone. The reference PC used Windows 11, a Ryzen 9 9950X3D (16 cores, 32 threads), 32 GB RAM and NVMe storage. Shared limits were 50% CPU and 15,258 MiB of committed memory. Peak committed memory for this process group was about 1.49 GB. Time and memory use vary by machine.
+
+The eight proofs occupy 2,672,722,262 bytes in 110 parts and expand to 7,022,730,632 bytes. The W(6,13) example from v0.2 is retained. The integrity check covers all ten JSON files and 120 parts in [SHA256SUMS](SHA256SUMS). This command skipped replay of W(6,13).
+
+## Evidence and scope
+
+- Of the [56 checked splice positions](certificates/windows19.json), 16 produce a 4-cycle and 40 produce the four order-17 prerequisites with multiplicities 12, 24, 2 and 2. Each prerequisite has a direct proof independent of smaller cases.
+- Each target passed checks of the four-edge prefix, wire map, 966 splice clauses and final formula after symmetry selection. The audits of 128, 2, 2 and 512 sign assignments found 36, 1, 1 and 136 representatives respectively. See the historical hashes for the [targets](certificates/dumbbells19.json) and [prerequisites](certificates/L17.json).
+- The [Lean project](lean/README.md) compiled and all 61 Python regression tests passed, including missing files, tampering and simulated failures. These tests are separate from the proof count.
+- This run checked the bundled proofs step by step. The eight SAT searches were not repeated. The [geometric derivation of the formulas](proofs/dumbbells.md) needs human review. The four order-19 conclusions themselves are independent of W22. Together with the eight W22 cases they cover 12 candidates. This version leaves T04, T05, T06 and T07 without an exclusion.
+
+---
+
+Earlier records follow. Counts of exports, tests and bundled archives refer to those versions. With the new splice table v0.4 exports 21 files and includes four original order-17 proofs.
+
+## Classification and checks at order 19 · v0.3
 
 [Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Reproduction guide](verification/README.md)
 
-## Checks on 28 December 2026
+### Checks on 28 December 2026
 
 - **Classification.** Two enumerations agreed on the 64 parent candidates. Chain reconstruction, cyclic orders and graph two-coloring agreed with a separate enumeration of even partitions of 20. The [16 cores](certificates/CASES19.md) consist of 3 wedges, 6 dumbbells and 7 theta graphs. Every core has 19 vertices, 20 edges and parts of sizes 9 and 10.
 - **Diagrams and data.** Regenerated 20 files covering the JSON, table, overview, 16 numbered SVGs and offline gallery. The SVG checks read back segment endpoints, vertex colors and cyclic orders at the branch vertices. Classification including export took about 0.1 seconds on the reference PC.
 - **Formal checks.** The [standalone Lean 4.36.0 project](lean/README.md) compiled and checked the parameter characterization, complete list, distinctness and W22 arithmetic. All 48 Python tests passed. Some tests inject corrupt inputs or simulate failures. The test count is independent of the proof count.
 
-## Replay of two archived proofs
+### Replay of two archived proofs
 
 Rebuilt the strengthened four-edge inputs from the [historical receipts](certificates/receipts19.json), checked their digests and audited the serialized clauses. Verified both the compressed and decompressed proof hashes against the archives and replayed each proof with the Lean checker compiled from this source. Both passed.
 
@@ -20,17 +68,17 @@ Rebuilt the strengthened four-edge inputs from the [historical receipts](certifi
 
 This run regenerated the inputs and replayed existing proofs. It did not repeat the two long solver runs. The two order-19 archives occupy about 4.36 GB compressed and are omitted. Classification reads neither archive. The optional `--cross19` route can generate new proofs, which may have different action counts.
 
-**Scope.** Eight cases reduce to the [external even-wedge theorem and doubling lemmas](REFERENCES.md). These include both cases above. No certificates from the external paper were replayed here. The other eight cases are listed without an exclusion in this version. The [argument](proofs/nineteen.md) discusses the geometric reduction and encoding assumptions. The classification requires none of the exclusions.
+**Scope.** Eight cases reduce to the [external even-wedge theorem and doubling lemmas](REFERENCES.md). These include both cases above. No certificates from the external paper were replayed here. In v0.3 the other eight cases were listed without an exclusion. The [argument](proofs/nineteen.md) discusses the geometric reduction and encoding assumptions. The classification requires none of the exclusions.
 
 ---
 
-# Appendix · Checks through order 18 recorded for v0.2
+## Appendix · Checks through order 18 recorded for v0.2
 
 [Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/eighteen.md) · [Reproduction guide](verification/README.md)
 
 The statement under study is that **a finite simple plane thrackle with at most 18 vertices has at most as many edges as vertices**. The historical computer-assisted argument invokes two external results. Version 0.2 also supplies a computation that can check the premises directly. That second route has not been run to completion here.
 
-## How the historical argument covers order 18
+### How the historical argument covers order 18
 
 Combine the [bound used for orders through 16](REFERENCES.md) with the [49 cases at order 17](certificates/CASES.md). A remaining counterexample through order 18 reduces to one of [54 cores](certificates/CASES18.md), comprising 6 wedges, 21 dumbbells and 27 theta graphs.
 
@@ -45,13 +93,13 @@ The 51 historical inputs comprise **28,287,542** clauses. Their replays record *
 
 Order 17 retains the v0.1 [ledger](certificates/L17.json) and [receipts](certificates/receipts.json) with 24,903,718 clauses and 129,914,097 historical actions. There are 37 four-edge cases and 12 separation cases. Five of the latter use the order-15 premise. The original [D(6,6,6)](certificates/d_6_6_6/README.md) is bundled. The remaining 48 can be recomputed.
 
-## Independent computation from the checkout
+### Independent computation from the checkout
 
 `python -B reproduce.py --through 18` processes [188 inputs through order 16](certificates/through16.json), 49 at order 17 and 54 at order 18. The three W22 cases `t_3_3_13`, `d_6_10_3` and `d_8_10_1` now have [separate splice inputs](certificates/additional18.json). This makes **29,995,631** clauses at order 18 across 46 direct and 8 splice cases. There are no historical action counts for the three new inputs.
 
 Report full independent computational acceptance only after `THROUGH 18 PASS  291 proofs` and a successful exit. Fresh proofs can differ from the originals. The historical and independent routes handle the same three cases differently. Count those cases once.
 
-## Packaging checks on 27 December 2026
+### Packaging checks on 27 December 2026
 
 | Check actually performed in a separate copy | Result |
 |---|---|
@@ -65,6 +113,6 @@ Report full independent computational acceptance only after `THROUGH 18 PASS  29
 
 **Outstanding checks** include the full independent solve and replay of orders 15 through 18, solving and replaying the three new inputs and replaying every original archive again. Historical receipts, input digests, completed tests and pending computations are distinct. The timings describe the observed runs only.
 
-## What remains open to review
+### What remains open to review
 
 [Core reduction, rotations, splicing and geometric necessity](proofs/eighteen.md) are mathematical arguments. The Python enumeration and audits require code review. [Lean](lean/README.md) checks the parameter lists and soundness of the LRAT checker. Execution also relies on parsing, compilation and the runtime environment. The plane geometry has not been fully formalized in Lean. This result does not cover the general case above order 18.

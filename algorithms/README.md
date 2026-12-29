@@ -15,9 +15,9 @@ assert sum(row["w22"] for row in rows) == 8
 
 ## Formula generation · 公式生成
 
-These modules are the portable parts of the generators through 18 vertices and their auditors, also used for D06 and T02 at order 19. Imports and entry points have been adapted. The historical formula digest is checked after serialization. No solver is imported by the encoding routines.
+These modules are the portable parts of the generators through 18 vertices and their auditors, extended to D01, D02, D03 and D05 and the older D06 and T02 cross-checks at order 19. Imports and entry points have been adapted. The historical formula digest is checked after serialization. No solver is imported by the encoding routines.
 
-这里保留至多 18 点及 19 点 D06、T02 的公式生成与审计所需的模块，调整了导入路径和入口。生成的实际字节要与原清单摘要一致。编码模块不调用求解器。
+这里保留至多 18 点及 19 点 D01、D02、D03、D05 和旧交叉算例 D06、T02 的公式生成与审计所需的模块，调整了导入路径和入口。生成的实际字节要与原清单摘要一致。编码模块不调用求解器。
 
 | Module 模块 | Role 作用 |
 |---|---|
@@ -27,7 +27,9 @@ These modules are the portable parts of the generators through 18 vertices and t
 | [cut4](cut4.py) · [run_alt](run_alt.py) | Ordinary and strengthened four-edge blocks · 普通与加强四边式 |
 | [audit_cut4](audit_cut4.py) · [audit_four](audit_four.py) | Truth tables from a second implementation of spherical rotations · 独立计算球面轮换的真值表 |
 | [audit_cnf](audit_cnf.py) · [advanced](advanced.py) | Separation audit, sparse lists and independent shortening checks · 分离条件审计、稀疏列表和缩短子句复查 |
-| [splice](splice.py) | Cut constraints and independent retained-arm audit at order 18 · 18 点割条件及保留段审计 |
+| [splice](splice.py) | Cut constraints and independent retained-arm audit at orders 18 and 19 · 18 和 19 点割条件及保留段审计 |
+| [dumbbells19](dumbbells19.py) | Shorten each triple on the actual graph, reconstruct the cycles and link, then compare with length arithmetic · 在边表上逐段剪接，追踪短图的两个圈和连接路，并与长度计算比对 |
+| [symmetry19](symmetry19.py) | Build selector clauses and audit every orbit of the selected crossing signs under actual graph symmetries · 生成选择子句，从图的对称变换逐一核验交号轨道 |
 | [guards](guards.py) | Cooperative stop checkpoints · 协作停止检查点 |
 
 ~~~python

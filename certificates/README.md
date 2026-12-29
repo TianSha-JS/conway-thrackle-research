@@ -2,6 +2,14 @@
 
 [19](CASES19.md) · [17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
 
+## Four new dumbbells · 本版四个哑铃图
+
+[Eight proof streams / 八份证明](DUMBBELLS19.md) · [Inputs / 输入](dumbbells19.json) · [56 windows / 56 个剪接位置](windows19.json)
+
+The file `dumbbells19.json` pins each input and proof. `single` is the four-edge prefix, `wires` the variable map, `splice` the result of adding 966 clauses and `cnf` the final input after symmetry selection. `smaller=17` records the order used for shortening. All four actual dependencies have `smaller=0` in L17. Each window stores three zero-based edge IDs, the two removed vertices, the new edge, sorted cycle lengths followed by the link length, and the resulting case or C4.
+
+`dumbbells19.json` 保存各输入及证明的摘要。`single` 是四边式，`wires` 是变量表，`splice` 是增加 966 条剪接子句后的公式，`cnf` 是对称选择后的最终输入。`smaller=17` 表示缩短后有 17 点，实际用到的四个前提在 L17 中均为 `smaller=0`。每个剪接位置记录从零开始的三条边号、删除的两个顶点、新边、排序后的圈长与连接路长，以及目标算例或 C4。
+
 ## Order 19 · 19 点
 
 [L19b.json](L19b.json) records the 16 bipartite candidates. Edge indices are zero-based. The keys of `rotations` are branch vertex IDs and the corresponding lists are edge IDs in counterclockwise order. `parts` starts with the class containing vertex 0. `wedge` gives the two target lengths, including targets above the W22 cutoff. [receipts19.json](receipts19.json) holds the extra computational records for D06 and T02. Both lie inside the eight W22 rows. The two proof streams can be regenerated with `--cross19`.
@@ -10,9 +18,9 @@
 
 ## Order 17 · 17 点
 
-[L17.json](L17.json) preserves the original 49-row ledger byte for byte. [receipts.json](receipts.json) extracts the action counts, clause counts, encoding choices, digests and acceptance status from the historical reports without distributing machine paths. [D(6,6,6)](d_6_6_6/README.md) contains a full proof. The other 48 proof streams are not included.
+[L17.json](L17.json) preserves the original 49-row ledger byte for byte. [receipts.json](receipts.json) extracts the action counts, clause counts, encoding choices, digests and acceptance status from the historical reports without distributing machine paths. [D(6,6,6)](d_6_6_6/README.md) contains a full proof. Three additional direct proofs accompany v0.4. The remaining 45 streams are outside this release.
 
-[L17.json](L17.json) 原样保留 49 项清单。[receipts.json](receipts.json) 提取原报告中的动作数、子句数、编码、摘要及接受状态，去掉了机器路径。[D(6,6,6)](d_6_6_6/README.md) 附完整证明，其余 48 份没有打包。
+[L17.json](L17.json) 原样保留 49 项清单。[receipts.json](receipts.json) 提取原报告中的动作数、子句数、编码、摘要及接受状态，去掉了机器路径。[D(6,6,6)](d_6_6_6/README.md) 附完整证明，v0.4 另附三份直接证明，其余 45 份没有打包。
 
 | Field 字段 | Meaning 含义 |
 |---|---|
@@ -43,6 +51,6 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 | `gzip`, `wires`, `verified` | Hashes of gzip proof, input definitions and original acceptance record · 压缩证明、变量表和原核验记录摘要 |
 | `seed`, `solver_seconds`, `replay_ms` | Historical seed (0 for default), solver seconds and checker milliseconds · 历史种子（0 代表默认）、求解秒数与回放毫秒数 |
 
-[SHA256SUMS](../SHA256SUMS) checks eight JSON files and 14 ordered parts. It provides integrity checking relative to this package. It carries no external signature.
+[SHA256SUMS](../SHA256SUMS) checks ten JSON files and 120 ordered parts in nine streams. It provides integrity checking relative to this package. It carries no external signature.
 
-[SHA256SUMS](../SHA256SUMS) 覆盖八个 JSON 文件与 14 个分卷，用于核对本版内部一致性，不含外部签名。
+[SHA256SUMS](../SHA256SUMS) 覆盖十个 JSON 文件与九份证明的 120 个分卷，用于核对本版内部一致性，不含外部签名。

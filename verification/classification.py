@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 from algorithms.atlas19 import BLUE, GOLD, detail, label, overview
 from algorithms.bipartite19 import classify
+from algorithms.dumbbells19 import TARGETS, reductions
 from algorithms.guards import ready
 from algorithms.gallery19 import gallery
 from .cross19 import CROSS, cross_records
@@ -89,17 +90,16 @@ def case_table(rows):
         "[Atlas / 总图](../diagrams/19/index.svg) · [Offline gallery / 离线图册](../diagrams/19/index.html)"
         " · [JSON](L19b.json)",
         "",
-        "Select a graph for a numbered SVG. A and B are the two vertex classes. "
-        "Lengths count edges. The last column marks two additional computations inside the eight W22 rows.",
+        "Click any graph to see its numbered vertices. A and B count vertices in each class. "
+        "W22 covers eight cases. Two of these also have historical receipts. Four other cases have bundled proofs.",
         "",
-        "点击图名查看带顶点编号的单图。A、B 两组数是二分组的点数，长度按边计。"
-        "最右列标出的两项均已计入 W22 的八项。",
+        "点击图名查看带编号的单图。A、B 是两组顶点数。文献归约覆盖八项，其中两项另有核验摘录。"
+        "本版另附四个哑铃图及所需四个 17 点算例的完整证明。",
         "",
-        "W22 uses the cited even-wedge theorem, directly for W or after doubling for D and Θ. "
-        "A dash means this release supplies no exclusion for that row. The prospective lobe lengths are shown even above the cutoff.",
+        "Lengths count edges. Lobes are the prospective wedge lengths even beyond 22. "
+        "Four theta graphs have no exclusion here. [Splice windows / 剪接明细](windows19.json)",
         "",
-        "W22 表示引用偶长共点双圈定理，W 直接适用，D、Θ 先倍增。即使超过上限也列出目标圈长。"
-        "横线表示本版没有通过该栏方法排除该项。",
+        "长度按边计。圈长列包括超过 22 的目标。最后四个三路图在本版只列出，未排除。",
         "",
         "| ID | Graph / 图 | Case / 编号 | A · B | r | Lobes / 圈长 | Sum / 和 | W22 | LRAT |",
         "|:---|:---|:---|:---:|---:|:---:|---:|:---:|:---:|",
@@ -108,12 +108,12 @@ def case_table(rows):
         k = row["case"]
         a, b = map(len, row["parts"])
         x, y = row["wedge"]
+        proof = "Bundled / 随附" if k in TARGETS else ("Receipt / 摘录" if k in CROSS else "—")
         lines.append(f"| {row['id']} | [{label(row)}](../{DIAGRAMS}/{k}.svg) | `{k}` "
                      f"| {a} · {b} | {row['orbit']} | {x}, {y} | {x + y} | "
-                     f"{'W22' if row['w22'] else '—'} | {'LRAT' if k in CROSS else '—'} |")
-    lines += ["", "The two LRAT files can be regenerated with CaDiCaL. Only receipts are included for order 19. "
-              "See `proofs/nineteen.md` in the repository for the argument.",
-              "", "两份 LRAT 可用 CaDiCaL 重算。19 点部分只附历史核验摘录。几何前提见仓库中的 `proofs/nineteen.zh-CN.md`。"]
+                     f"{'W22' if row['w22'] else '—'} | {proof} |")
+    lines += ["", "Full run from the repository root / 在仓库根目录完整复核四项",
+              "", "~~~sh", "python -B reproduce.py --dumbbells19", "~~~"]
     return "\n".join(lines) + "\n"
 
 
@@ -121,6 +121,7 @@ def render(rows):
     data = {"order": 19, "edge_count": 20, "parent_count": 64, "count": len(rows),
             "cores": rows}
     files = {DATA: json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+             "certificates/windows19.json": json.dumps(reductions(), indent=2) + "\n",
              INDEX: case_table(rows), f"{DIAGRAMS}/index.svg": overview(rows, CROSS),
              f"{DIAGRAMS}/index.html": gallery(rows, CROSS)}
     for row in rows:
@@ -162,11 +163,11 @@ def verify(out=None, verbose=False):
     if verbose:
         for r in rows:
             x, y = r["wedge"]
-            route = "W22" if r["w22"] else "listed"
+            route = "W22" if r["w22"] else ("proof bundled" if r["case"] in TARGETS else "listed")
             extra = " + LRAT receipt" if r["case"] in CROSS else ""
             print(f"{r['id']}  {r['case']:14}  r={r['orbit']}  ({x:2},{y:2})  {route}{extra}")
         print("BFS + parity + chain reconstruction + even partitions + Lean source agree.")
         print("SVG PASS  16 numbered diagrams and 1 overview")
-        print("W22: 8 conditional reductions, including 2 local receipts. No proof replay here.")
+        print("8 W22 reductions (2 cross-checks), 4 bundled exclusions, 4 listed only. No replay here.")
     print("CLASSIFICATION 19 PASS  64 candidates  16 bipartite  W=3 D=6 Theta=7")
     return rows

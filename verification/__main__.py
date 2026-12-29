@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 
 from algorithms.guards import ready
 from .classification import verify as classify19
+from algorithms.dumbbells19 import SUPPORT, TARGETS
+from .dumbbells import dependencies
 from .cross19 import cross_records
 from .formula import generate
 from .integrity import check_package
@@ -29,6 +31,10 @@ def workspace(out, name):
 
 def choose(parser, args, levels):
     all_rows = {k: row for level in levels.values() for k, row in level.items()}
+    if args.dumbbells19:
+        if args.level:
+            parser.error("--dumbbells19 spans two orders. Omit --level.")
+        return [all_rows[name] for name in SUPPORT + TARGETS]
     if args.through is not None:
         if args.level or args.action not in ("solve", "generate", "audit"):
             parser.error("--through N is for solve, audit or generate without --level")
@@ -89,6 +95,8 @@ def main():
     parser.add_argument("--level", type=int, choices=[17, 18], help="one order, default 18")
     target = parser.add_mutually_exclusive_group()
     target.add_argument("--case", nargs="+", metavar="ID", help="case IDs, default w_6_13 at 18")
+    target.add_argument("--dumbbells19", action="store_true",
+                        help="four direct order-17 supports, then all four new dumbbells")
     target.add_argument("--all", action="store_true", help="all cases of this one order")
     target.add_argument("--historical", action="store_true", help="the 51 order-18 cases with local records")
     target.add_argument("--through", type=int, choices=range(5, 19), metavar="N",
@@ -99,7 +107,7 @@ def main():
     parser.add_argument("--checker", type=Path, help="compiled replay program, default: lake exe replay")
     parser.add_argument("--solver", help="CaDiCaL executable, default: cadical")
     args = parser.parse_args()
-    if args.action == "census" and any((args.case, args.all, args.historical, args.level, args.through, args.out)):
+    if args.action == "census" and any((args.case, args.all, args.historical, args.level, args.through, args.out, args.dumbbells19)):
         parser.error("census always checks the complete lists and does not write output")
     if (args.solver or args.cache) and args.action != "solve":
         parser.error("--solver and --cache require solve")
@@ -112,8 +120,9 @@ def main():
     if args.checker and not args.checker.is_file():
         parser.error("checker executable missing")
     ready()
-    classify19()
+    census = classify19()
     levels = {16: check_lower(), 17: check_census(), 18: check18(), 19: cross_records()}
+    levels[19].update(dependencies(census, levels[17]))
     check_package(levels[17], levels[18])
     if args.action == "census":
         print("INDEX PASS  no solving or LRAT replay")
@@ -137,9 +146,14 @@ def main():
             parser.error("CaDiCaL missing. Put cadical on PATH or specify --solver PATH.")
     if args.action in ("replay", "solve") and not args.checker and not shutil.which("lake"):
         parser.error("Lake missing. Build lean/ or specify --checker PATH.")
-    if any(row["n"] == 19 for row in selected):
+    if args.dumbbells19:
+        print("ORDER 19  checking four direct prerequisites before four new dumbbells")
+    elif any(row["mode"] == "bridge" for row in selected):
+        print("Individual inputs only. Use --dumbbells19 to check the order-17 prerequisites.")
+    elif any(row["n"] == 19 for row in selected):
         print("Order 19: optional local cross-checks only. No new exclusions beyond W22.")
     actions = 0
+    support_actions = 0
     for pos, row in enumerate(selected, 1):
         ready()
         name = row["case"]
@@ -154,9 +168,17 @@ def main():
                 actions += replay(row, formula, proof, args.checker)
             if args.action == "solve":
                 actions += fresh(row, args, formula)
+        if args.dumbbells19 and pos == len(SUPPORT) and args.action in ("replay", "solve"):
+            support_actions = actions
+            print(f"SUPPORT PASS  4 proofs  {actions} checked actions", flush=True)
     if args.action in ("replay", "solve"):
         noun = "proof" if len(selected) == 1 else "proofs"
-        if args.through:
+        if args.dumbbells19:
+            if args.action == "replay":
+                require((support_actions, actions - support_actions) == (8814117, 10768762),
+                        "wrong archived action totals")
+            print(f"DUMBBELLS 19 PASS  4 support + 4 target proofs  {actions} checked actions")
+        elif args.through:
             print(f"THROUGH {args.through} PASS  {len(selected)} {noun}  {actions} checked actions")
         else:
             if args.historical:

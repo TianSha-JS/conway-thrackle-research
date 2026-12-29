@@ -17,12 +17,19 @@ python -B -m verification replay
 
 | Source 源码 | What it checks 核对范围 |
 |---|---|
+| [Dumbbells.lean](MathProof/Thrackle/Dumbbells.lean) | `splitD` identifies four new dumbbells. `support` counts shortened graphs. `afterFour` assumes the eight W22 exclusions and the four new exclusions. · 检查四个新增哑铃图及缩短后各图的次数。覆盖定理显式假设八项 W22 和四个新增排除。 |
 | [Nineteen.lean](MathProof/Thrackle/Nineteen.lean) | `inventory19` checks the 64 → 16 → 3 + 6 + 7 counts and distinctness. `member19` characterizes membership. `split19` checks the eight W22 targets. `afterW22` takes their exclusion as an explicit hypothesis. · 计数、去重、参数等价和八项目标的数值条件。最后一个定理显式假设这八项已排除。 |
 | [Roster.lean](MathProof/Thrackle/Roster.lean) | `exactCensus` describes allowed lengths. `census17` and `census18` check the two lists. `cover17` and `cover18` assume the per-case results. · 参数刻画、49 和 54 项清单及条件覆盖定理。逐案结论是输入前提。 |
 | [Bipartite.lean](MathProof/Thrackle/Bipartite.lean) | `census`, `reduce`, `cover` check the 14 bipartite parameters and three doubling targets. · 18 点二分子表及三项倍增的算术条件。 |
 | [Stream.lean](MathProof/Thrackle/Stream.lean) | `step_sound` and `check_sound` justify the LRAT transition and acceptance for lists of actions. · 检查状态转移，证明接受动作表意味着公式不可满足。 |
 | [Replay.lean](MathProof/Thrackle/Replay.lean) | Round-trips canonical DIMACS and streams one text LRAT action per line. · 逐字节比对规范 DIMACS，每行解析一个文本 LRAT 动作。 |
 | [Check.lean](Check.lean) | Prints the selected statements and dependencies on axioms. · 输出所选定理及公理依赖。 |
+
+## Four dumbbells · 四个哑铃图
+
+Run `python -B reproduce.py --dumbbells19` from the repository root. The manual example above defaults to W(6,13). Lean 4.36.0 reports no axioms for `splitD`, uses `propext`, `Classical.choice` and `Quot.sound` for `support`, and uses `propext` and `Quot.sound` for `afterFour`. The 56 positions here are counted by chain length. [Python](../algorithms/dumbbells19.py) performs the corresponding edge replacements. The [argument](../proofs/dumbbells.md) connects these checks to drawings.
+
+在仓库根目录运行 `python -B reproduce.py --dumbbells19`。上方手工示例默认只回放 W(6,13)。Lean 4.36.0 报告 `splitD` 无公理依赖，`support` 依赖 `propext`、`Classical.choice` 和 `Quot.sound`，`afterFour` 依赖 `propext` 和 `Quot.sound`。Lean 按链长核对 56 个位置的计数，[Python](../algorithms/dumbbells19.py) 对应地在边表上逐一剪接。[数学论证](../proofs/dumbbells.zh-CN.md)解释这些步骤与真实画法的关系。
 
 ## Order 19 · 19 点
 

@@ -67,7 +67,7 @@ Use [Filković's W22 result and doubling lemmas](../REFERENCES.md). The target i
 * For D only $\ell=2$ qualifies, giving D04 and D06.
 * For Θ only $a=2$ qualifies, giving T01, T02 and T03.
 
-Eight cases meet the literature conditions. For the other eight this release supplies the classification only. **D06 and T02 already belong to those first eight.** There are local computations for these two original graphs independent of W22. Strengthened four-edge projections give necessary clauses. The audit checks the clauses written to disk, and a Lean-built executable checks an LRAT derivation of the empty clause. See [§3 of the order-18 argument](eighteen.md) and [checker notes](../lean/README.md). Checking numbers does not establish the geometric doubling lemmas. The census does not replay the cited author's certificates.
+Eight cases meet the literature conditions. Version 0.3 only listed the other eight. Version 0.4 [checks the four remaining dumbbells](dumbbells.md). **D06 and T02 already belong to those first eight.** There are local computations for these two original graphs independent of W22. Strengthened four-edge projections give necessary clauses. The audit checks the clauses written to disk, and a Lean-built executable checks an LRAT derivation of the empty clause. See [§3 of the order-18 argument](eighteen.md) and [checker notes](../lean/README.md). Checking numbers does not establish the geometric doubling lemmas. The census does not replay the cited author's certificates.
 
 ## 5. Scope of verification
 

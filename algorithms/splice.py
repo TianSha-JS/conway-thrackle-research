@@ -1,6 +1,6 @@
 """Three-edge reduction. The audit is independent of the builder.
 
-This step assumes the bound two vertices lower. See proofs/eighteen.md.
+At order 18 use H16. At order 19 check every shortened target explicitly.
 """
 from itertools import product
 import json
@@ -60,7 +60,9 @@ def _header(stream):
 def audit_splice(case, prefix, final):
     """Check the exact prefix, then the suffix using RETAINED intersections."""
     edges, _ = case.make()
-    assert case.n == 18 and len(edges) == 19
+    assert len(edges) == case.n + 1
+    assert case.n == 18 or (case.n == 19 and case.kind == "d")
+    triples = []
     assert case.kind in ("t", "d")
     if case.kind == "t":
         assert _bridge_free(edges)
@@ -100,6 +102,7 @@ def audit_splice(case, prefix, final):
                 continue
             assert len({x, y, *middle}) == 4
             windows += 1
+            triples.append([first, mid, last])
             flags = []
             for h, edge in enumerate(edges):
                 if h in (first, mid, last):
@@ -123,7 +126,7 @@ def audit_splice(case, prefix, final):
                         assignment[fresh] = guess
                         assert all(abs(j) in assignment for row in block for j in row)
                         assert all(any(map(sat, row)) for row in block) == (error == guess)
-            assert len(flags) == 16
+            assert len(flags) == case.n - 2
             if case.kind == "t":
                 for flag in flags:
                     assert sorted(clause()) == [k for k in flags if k != flag]
@@ -132,5 +135,11 @@ def audit_splice(case, prefix, final):
         assert windows > 0 and fresh == total and consumed == length - m and dst.read() == b""
         if case.kind == "t":
             assert (windows, consumed) == (13, 1040)
-        print(f"SPLICE PASS  {case.name}  windows={windows} extra={consumed} requires H16", flush=True)
+        premise = "H16"
+        if case.n == 19:
+            from .dumbbells19 import windows as shorten
+            assert triples == [w["triple"] for w in shorten(case)]
+            assert (windows, consumed, total - n) == (14, 966, 238)
+            premise = "C4 or one of the four order-17 support cases"
+        print(f"SPLICE PASS  {case.name}  windows={windows} extra={consumed} requires {premise}", flush=True)
         return windows, consumed

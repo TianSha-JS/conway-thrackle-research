@@ -7,7 +7,7 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,11 +17,15 @@ jobs:
           python-version: '3.12'
       - name: Reconstruct all 16 bipartite cores and diagrams at order 19
         run: python -B -S reproduce.py --classify19 --out runs/census19
+      - name: Rebuild and audit all four prerequisites and four new dumbbells
+        run: python -B -m verification audit --dumbbells19
+      - name: Check all eight compressed archives and uncompressed proof hashes
+        run: python -B -m verification unpack --dumbbells19
       - name: Audit the two optional order-19 inputs
         run: python -B -m verification audit --case d_8_10_2 t_2_6_12
       - name: Check the complete census and legacy proof parts
         run: python -B -m verification
-      - name: Check both archived streams and audit selected formulas
+      - name: Check the two original examples and audit selected formulas
         run: |
           python -B -m verification unpack --case w_6_13 d_6_6_6
           python -B -m verification audit --case d_6_6_6 w_6_13 t_2_8_9 t_3_3_13 d_6_10_3 d_8_10_1

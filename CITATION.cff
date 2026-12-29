@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite v0.3 and identify the cases used. 引用时请注明 v0.3 和所用的构型。"
-title: "Conway Thrackle Research — Classification of 19-Vertex Bipartite Cores"
+message: "Please cite v0.4 and identify the cases used. 引用时请注明 v0.4 和所用的构型。"
+title: "Conway Thrackle Research — Four 19-Vertex Dumbbells"
 type: software
 authors:
   - name: "TianSha"
-version: "0.3.0"
+version: "0.4.0"
 repository-code: "https://github.com/TianSha-JS/conway-thrackle-research"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
@@ -15,8 +15,9 @@ keywords:
   - LRAT
   - Lean
 abstract: >-
-  Reconstruct the 16 bipartite candidate cores at order 19 with the Python
-  standard library. Includes a bilingual argument, a diagram for each graph,
-  a Lean parameter proof, eight conditional literature reductions and two
-  overlapping local cross-checks. Earlier materials through order 18 are
-  retained. Source available under MITNC-1.0.
+  Check computer-assisted exclusions of four 19-vertex dumbbells. The
+  repository includes all four direct 17-vertex support proofs, all four
+  target proofs, a formula generator and auditors, and a Lean LRAT checker.
+  It retains the classification of 16 bipartite candidates, diagrams, and
+  earlier material through order 18. Bilingual English and Chinese guides.
+  Source available under MITNC-1.0.

@@ -12,6 +12,8 @@ from algorithms.local4 import add4
 from algorithms.run_alt import alt
 from algorithms.separate import Encoder
 from algorithms.splice import append_constraints, audit_splice
+from algorithms.dumbbells19 import TARGETS
+from algorithms.symmetry19 import selectors, audit_selector
 from hashlib import sha256
 from .ledgers import STRENGTHENED, require
 
@@ -22,7 +24,12 @@ def four_input(case, directory: Path, *, strengthened, splice, audit=True, expec
     require(__debug__, "assertions must be enabled")
     path = directory / "input.cnf"
     prefix = directory / "single.cnf" if splice else path
-    for p in (path, prefix, prefix.with_suffix(".wires.json")):
+    bridge = case.name in TARGETS and splice
+    if bridge:
+        require(strengthened and expected and expected["mode"] == "bridge", "wrong bridge recipe")
+    wires = prefix.with_suffix(".wires.json")
+    middle = directory / "splice.cnf" if bridge else path
+    for p in (path, prefix, wires, middle):
         require(not p.exists(), f"refusing to replace {p}")
     encoder = Encoder(*case.make())
     (alt if strengthened else cut4)(encoder, "full")
@@ -31,9 +38,17 @@ def four_input(case, directory: Path, *, strengthened, splice, audit=True, expec
                    "gates": encoder.C.instructions, "blocks": encoder.blocks},
                   out, separators=(",", ":"))
     if splice:
-        require(case.n == 18, "splicing only used at order 18")
-        encoder.C.save(prefix)
-        require(append_constraints(encoder, case) > 0, "missing windows")
+        require(case.n == 18 or bridge, "unsupported splice")
+        first_hash = encoder.C.save(prefix)
+        count = append_constraints(encoder, case)
+        require(count > 0, "missing windows")
+        if bridge:
+            require(count == expected["windows"] == 14, "window count")
+            require(first_hash == expected["single"], "wrong four-edge prefix")
+            require(sha256(wires.read_bytes()).hexdigest() == expected["wires"], "wrong wires")
+            require(encoder.C.save(middle) == expected["splice"], "wrong splice block")
+            encoder.C.clauses.extend(selectors(case, encoder.C.inputs))
+            require(encoder.C.n == expected["variables"], "wrong variable count")
     info = {"clauses": len(encoder.C.clauses), "cnf": encoder.C.save(path)}
     del encoder
     gc.collect()
@@ -45,7 +60,9 @@ def four_input(case, directory: Path, *, strengthened, splice, audit=True, expec
         ready()
         audit_four(case, prefix)
         if splice:
-            audit_splice(case, prefix, path)
+            audit_splice(case, prefix, middle)
+            if bridge:
+                audit_selector(case, wires, middle, path, expected)
         require(sha256(path.read_bytes()).hexdigest() == info["cnf"], "formula changed")
     return path, info
 
@@ -54,9 +71,10 @@ def generate(row, directory: Path, *, audit=True):
     ready()
     case = parse(row["case"])
     if case.n != 17:
-        require(row["n"] == case.n and row["mode"] in ("erase", "full"), "wrong formula")
+        require(row["n"] == case.n and row["mode"] in ("erase", "full", "bridge"), "wrong formula")
+        require((case.name in TARGETS) == (row["mode"] == "bridge"), "bridge recipe required")
         path, _ = four_input(case, directory, strengthened=row["alt"],
-                             splice=row["mode"] == "erase", audit=audit, expected=row)
+                             splice=row["mode"] in ("erase", "bridge"), audit=audit, expected=row)
         return path
     edges, rotations = case.make()
     mode = row["mode"]

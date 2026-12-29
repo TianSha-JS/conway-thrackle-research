@@ -39,3 +39,9 @@ set_option pp.proofs false
 #print axioms ThrackleNineteen.member19
 #print axioms ThrackleNineteen.split19
 #print axioms ThrackleNineteen.afterW22
+#print ThrackleDumbbells.splitD
+#print axioms ThrackleDumbbells.splitD
+#print ThrackleDumbbells.support
+#print axioms ThrackleDumbbells.support
+#print ThrackleDumbbells.afterFour
+#print axioms ThrackleDumbbells.afterFour

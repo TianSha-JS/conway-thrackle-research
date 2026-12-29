@@ -1,6 +1,63 @@
-# v0.3 复现指南
+# v0.4 复现指南
 
-[首页](../README.zh-CN.md) · [English](README.md) · [核验记录](../RESULTS.zh-CN.md) · [19 点论证](../proofs/nineteen.zh-CN.md) · [16 项清单](../certificates/CASES19.md)
+[首页](../README.zh-CN.md) · [English](README.md) · [核验记录](../RESULTS.zh-CN.md) · [四项论证](../proofs/dumbbells.zh-CN.md) · [八份证明](../certificates/DUMBBELLS19.md)
+
+## 完整核验 D01、D02、D03、D05
+
+1. 将整个仓库解压到可写目录。进入包含 `reproduce.py` 的根目录。保留 `certificates/` 内全部 120 个分卷以及 [SHA256SUMS](../SHA256SUMS)。本路线用其中 110 卷，另十卷是旧版 W(6,13) 示例，完整性检查也会读取。
+2. 安装 64 位 Python 3.12 与 [Lean 4.36.0（含 Lake）](https://github.com/leanprover/lean4/releases/tag/v4.36.0)。用 elan 时先运行 `elan toolchain install leanprover/lean4:v4.36.0`。工具链装好后可断网，程序不下载证明或依赖包。不要使用 `-O`、`-OO` 或 `PYTHONOPTIMIZE`。若命令为 `python3`，替换下文的 `python`。
+3. 检查版本并启动完整回放。若使用 WSL，全程在同一个 Linux 环境里运行。
+
+~~~sh
+python --version
+cd lean
+lake env lean --version
+cd ..
+python -B reproduce.py --dumbbells19
+~~~
+
+入口会从源码编译检查器，运行 [Check.lean](../lean/Check.lean)，重建 16 项分类及所有剪接位置，检查十份 JSON 和九条压缩证明流。接下来依次验证四个 17 点前提和四个 19 点目标的公式、证明摘要和 LRAT 推导。程序一次只展开一份证明，默认在算例结束后清理临时文件。
+
+| 检查点 | 读法 |
+|---|---|
+| `DEPENDENCIES PASS  56 windows  16 C4  40 direct order-17 targets` | 每个剪接位置都有对应的短图 |
+| `SUPPORT PASS  4 proofs  8814117 checked actions` | 四份直接前提均已通过 |
+| 每个目标各有 `SPLICE PASS` 和 `ORBIT PASS` | 已核对剪接子句及对称代表 |
+| 八次 `LRAT ACCEPTED` | 检查器逐份接受了证明 |
+
+仅在进程正常退出、退出码为零并看到下列末行后，才算整套计算核验通过。
+
+~~~text
+DUMBBELLS 19 PASS  4 support + 4 target proofs  19582879 checked actions
+~~~
+
+**需另行阅读的推理。** [数学论证](../proofs/dumbbells.zh-CN.md)解释四圈矛盾、真实画法为何给出满足赋值以及如何利用对称性。核验命令不需要 W22、至多 17 点总界、18 点结果、作者机器的目录或外部证书。关于程序和数学推理的分工，见 [Lean 说明](../lean/README.md)。
+
+### 用时、磁盘及故障定位
+
+[核验记录](../RESULTS.zh-CN.md)给出整套回放的实测时间。仓库约 2.92 GB，八份证明全部展开合计约 7.02 GB。默认逐项处理，在工具链之外建议预留 10 GB 空间，内存建议 8 至 16 GB。若要保留每道题的中间文件，建议预留 20 GB 以上。均为估计，未测最低要求。
+
+| 目的 | 在根目录运行 | 通过时的输出 |
+|---|---|---|
+| 检查下载与清单 | `python -B -m verification` | `INDEX PASS` |
+| 只展开并核对证明摘要和动作数 | `python -B -m verification unpack --dumbbells19` | `UNPACK PASS  8 cases` |
+| 只重建公式并审计实际子句 | `python -B -m verification audit --dumbbells19` | `AUDIT PASS  8 cases` |
+| 仅排查 D03 | `python -B -m verification replay --case d_6_10_4` | `REPLAY PASS  1 proof` |
+| 保留八份输入、证明和回放输出 | `python -B -m verification replay --dumbbells19 --out runs/inspect` | `DUMBBELLS 19 PASS` |
+
+前三项只需 Python，不回放推导。单独运行 `--case` 不会自动核验短图。使用 `--out` 时，各算例子目录必须尚不存在。顶层 `reproduce.py --dumbbells19` 无需附加 `--out`、`--lean`、`--cache` 或 `--solver`，也不接受这些参数。
+
+摘要错、缺卷或遇到 `published output differs` 时，保留失败信息，检查是否完整解压、是否存在换行转换或本地修改。不要改动摘要来绕过报错。若提示找不到 Lake，请先在 `lean/` 中确认工具链版本。若中途结束且无最终成功行，本次验证未完成。重新运行主命令会从头检查八份证明。
+
+### 可选的独立求解
+
+若要自行生成新的证明，另装支持文本 LRAT 的 CaDiCaL 2.1.2，安装方法见下文第 2 节。从空缓存开始运行
+
+~~~sh
+python -B reproduce.py --fresh-dumbbells19 --cache proof-cache
+~~~
+
+此命令重建相同的八个输入，求解并回放新证明。它仍检查仓库文件的完整性。成功时同样会显示 `DUMBBELLS 19 PASS`，新推导的动作数可能不同。历史上仅四个 19 点目标的求解就耗时约 3 小时 45 分钟，尚需加上四个前提的求解、审计及回放。以下 `--cross19` 只处理 W22 中的两个旧交叉算例。
 
 ## 从零复现 19 点二分核心分类
 
@@ -17,18 +74,19 @@ python -B -S reproduce.py --classify19 --out runs/census19
 CLASSIFICATION 19 PASS  64 candidates  16 bipartite  W=3 D=6 Theta=7
 ~~~
 
-导出目录必须尚不存在，程序不会覆盖旧结果。新目录里有以下 20 个文件。
+导出目录必须尚不存在，程序不会覆盖旧结果。新目录里有以下 21 个文件。
 
 | 相对路径 | 用途 |
 |---|---|
 | `certificates/L19b.json` | 逐图检查边、分支点次序、二分组、圈长和 W22 目标 |
+| `certificates/windows19.json` | 四个哑铃图的 56 个剪接位置及对应短图 |
 | `certificates/CASES19.md` | 查阅 16 项的参数、编号和证据，并跳转至单图 |
 | `diagrams/19/index.html` | 离线筛选图册，点击卡片查看二分组和圈长 |
 | `diagrams/19/index.svg` 及 16 张单图 | 总览和带 0 至 18 顶点编号的矢量图 |
 
 遇到 `published output differs` 或校验失败时，先核对文件是否完整、是否改过清单或图。请保留差异，使用解压后的干净副本对照。`--through 19` 不可用。逐层证明的上限仍为 18。
 
-## 可选核验
+## 分类与旧交叉算例的可选核验
 
 **Lean 参数证明**。按下文第 1 节安装 Lean 4.36.0 和 Lake。在根目录运行
 
@@ -52,13 +110,13 @@ python -B reproduce.py --cross19 --cache proof-cache
 
 成功标记为 `CROSS-CHECK 19 PASS  2 proofs within the W22 subset`。程序会先检查整个仓库，再逐项重建公式、审计、求解并回放证明。新证明的动作数可以和历史数字不同。若仅想用自己持有的原件复核历史记录，请将 `d_8_10_2.lrat.gz` 和 `t_2_6_12.lrat.gz` 放入 `archive/`，另用 `python -B -m verification replay --case d_8_10_2 t_2_6_12 --archive archive`。这两个原件未随附。上述核验全部独立于 16 项分类。
 
-## 时间和配置
+## 分类和旧路线的时间与配置
 
-普通电脑配 Python 即可复现分类。参考机为 64 位 Windows 11、Ryzen 9 9950X3D（16 核 32 线程）、32 GB 内存、NVMe 固态硬盘。分类连同导出实测约 0.1 秒。两个旧版证明样例占下载体积的大部分。分类无需独立显卡或大内存。
+普通电脑配 Python 即可复现分类。参考机为 64 位 Windows 11、Ryzen 9 9950X3D（16 核 32 线程）、32 GB 内存、NVMe 固态硬盘。分类连同导出实测约 0.1 秒。本版八份哑铃图证明占下载体积的大部分。分类无需独立显卡或大内存。
 
 以下仅涉及长时间求解。按顺序逐项运行，主要用单核。历史用时只作规划参考。
 
-- **19 点两项**。原求解分别约 2 小时 32 分、8 小时 36 分，合计约 11 小时 8 分。此次另外从原件回放，两次检查器用时合计约 6 分钟，未计输入审计与解压。
+- **v0.3 的 D06 和 T02**。原求解分别约 2 小时 32 分、8 小时 36 分，合计约 11 小时 8 分。v0.3 另从原件回放，两次检查器用时合计约 6 分钟，未计输入审计与解压。
 - **至多 18 点**。18 点的 51 项历史求解约 98 小时，回放约 2 小时 36 分。17 点约 20 小时。这两层合计约 5 天。独立逐层路线还需 188 个低阶输入、3 个补充输入、编译和审计。
 - **资源建议**。长计算建议使用现代 64 位处理器、至少 16 GB 内存和 SSD。装好工具后先留 30 GB 以上空闲空间。若缓存整个至多 18 点的证明，建议预留 150 GB 以上并监控。这些是建议值，未测最低配置或占用上限。
 
@@ -68,7 +126,7 @@ python -B reproduce.py --cross19 --cache proof-cache
 
 [首页](../README.zh-CN.md) · [English](README.md) · [核验记录](../RESULTS.zh-CN.md) · [数学论证](../proofs/eighteen.zh-CN.md) · [54 项清单](../certificates/CASES18.md)
 
-从完整仓库根目录运行下列命令。请解压到可写目录，保留两个算例的 14 个原始分卷。独立重算不需要作者的私有目录、账号、历史证明或其他版本的仓库。
+从完整仓库根目录运行下列命令。请解压到可写目录，保留本版的 120 个分卷。独立重算不需要作者的私有目录、账号、历史证明或其他版本的仓库。
 
 ## 1. 先检查下载和环境
 

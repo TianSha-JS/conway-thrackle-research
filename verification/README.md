@@ -1,6 +1,63 @@
-# Reproduction guide · v0.3
+# Reproduction guide · v0.4
 
-[Home](../README.md) · [简体中文](README.zh-CN.md) · [Results](../RESULTS.md) · [Order 19](../proofs/nineteen.md) · [16 cases](../certificates/CASES19.md)
+[Home](../README.md) · [简体中文](README.zh-CN.md) · [Results](../RESULTS.md) · [Argument](../proofs/dumbbells.md) · [Eight proofs](../certificates/DUMBBELLS19.md)
+
+## Full check of D01, D02, D03 and D05
+
+1. Extract the entire repository into a writable directory. Enter the directory containing `reproduce.py`. Keep all 120 parts in `certificates/` and [SHA256SUMS](../SHA256SUMS). The eight proofs use 110 parts. The integrity check also reads the ten parts of the earlier W(6,13) example.
+2. Install 64-bit Python 3.12 and [Lean 4.36.0 with Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0). For elan, run `elan toolchain install leanprover/lean4:v4.36.0` first. After installation the check works offline with no proof or package downloads. Keep assertions enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`. Substitute `python3` for `python` as needed.
+3. Check the versions and start the full replay. On WSL use the same Linux environment throughout.
+
+~~~sh
+python --version
+cd lean
+lake env lean --version
+cd ..
+python -B reproduce.py --dumbbells19
+~~~
+
+The command builds the checker from source, runs [Check.lean](../lean/Check.lean), reconstructs all 16 candidates and all splice positions, and checks ten JSON files and nine compressed streams. It checks the formulas, proof digests and LRAT derivations for the four 17-vertex prerequisites before the four 19-vertex targets. Each case uses a separate temporary directory that is discarded after use.
+
+| Checkpoint | What it confirms |
+|---|---|
+| `DEPENDENCIES PASS  56 windows  16 C4  40 direct order-17 targets` | Every splice has an identified shorter graph |
+| `SUPPORT PASS  4 proofs  8814117 checked actions` | All four direct prerequisites passed |
+| `SPLICE PASS` and `ORBIT PASS` on each target | The splice clauses and symmetry representatives passed their audits |
+| Eight occurrences of `LRAT ACCEPTED` | The checker accepted all eight derivations |
+
+Require exit code zero and this final line to count the computational verification as complete.
+
+~~~text
+DUMBBELLS 19 PASS  4 support + 4 target proofs  19582879 checked actions
+~~~
+
+**What to review separately.** The [argument](../proofs/dumbbells.md) explains the 4-cycle obstruction, why a real drawing gives a satisfying assignment and why symmetry selection is valid. The four cases require no W22 reduction, full order-17 bound, order-18 result, private paths or external certificates. See the [Lean notes](../lean/README.md) for the division between machine checks and mathematical reasoning.
+
+### Time, storage and troubleshooting
+
+See [results](../RESULTS.md) for a timed run. The repository is about 2.92 GB. All eight proofs together occupy about 7.02 GB uncompressed. The default checks one at a time. Allow 10 GB of free space beyond the installed tools and 8–16 GB RAM. Consider 20 GB or more free if keeping intermediate files for every case. These are planning estimates. Minimum requirements have not been measured.
+
+| Task | Run in the root | Expected output |
+|---|---|---|
+| Check the download and inventories | `python -B -m verification` | `INDEX PASS` |
+| Verify uncompressed digests and action counts only | `python -B -m verification unpack --dumbbells19` | `UNPACK PASS  8 cases` |
+| Rebuild and audit just the formulas | `python -B -m verification audit --dumbbells19` | `AUDIT PASS  8 cases` |
+| Inspect D03 alone | `python -B -m verification replay --case d_6_10_4` | `REPLAY PASS  1 proof` |
+| Keep all eight inputs, proofs and replay reports | `python -B -m verification replay --dumbbells19 --out runs/inspect` | `DUMBBELLS 19 PASS` |
+
+The first three checks use Python alone and skip LRAT replay. Selecting a single `--case` omits its shorter graphs. With `--out` each case subdirectory must be new. The top-level `reproduce.py --dumbbells19` command rejects `--out`, `--lean`, `--cache` and `--solver`.
+
+For a checksum mismatch, missing part or `published output differs`, preserve the error and check extraction, line endings and local edits. Keep the published digests intact. If Lake is missing, check the toolchain from `lean/`. An interrupted replay without the final marker is incomplete. Restarting the main command checks all eight proofs again.
+
+### Optional fresh solves
+
+To generate new proofs, install CaDiCaL 2.1.2 with text LRAT support as in §2 below. Start with an empty cache.
+
+~~~sh
+python -B reproduce.py --fresh-dumbbells19 --cache proof-cache
+~~~
+
+This rebuilds the same eight inputs, solves them and checks the new proofs. It still verifies the integrity of the repository. Expect `DUMBBELLS 19 PASS` on success. Action counts may differ. The four 19-vertex targets alone took about 3 h 45 min of solver time historically. Allow additional time for the four shorter graphs, audits and replay. The separate `--cross19` option below concerns only the two older W22 cross-checks.
 
 ## Reproduce the complete classification at order 19
 
@@ -17,18 +74,19 @@ The `-S` flag skips Python site initialization to help check that the standard l
 CLASSIFICATION 19 PASS  64 candidates  16 bipartite  W=3 D=6 Theta=7
 ~~~
 
-The export directory must be new. It will contain 20 files.
+The export directory must be new. It will contain 21 files.
 
 | Relative path | Contents |
 |---|---|
 | `certificates/L19b.json` | Edges, branch orders, color classes, cycles and W22 targets for each graph |
+| `certificates/windows19.json` | All 56 splice positions and the resulting shorter graphs |
 | `certificates/CASES19.md` | Parameters, IDs, evidence and links to individual figures |
 | `diagrams/19/index.html` | Filterable offline gallery with expandable vertex classes and cycle lengths |
 | `diagrams/19/index.svg` and 16 individual SVGs | Overview and vector diagrams with vertices numbered 0 through 18 |
 
 If you see `published output differs` or a failed check, preserve the mismatch and compare the files with a clean copy. Check for missing files or local edits. The induction route still ends at order 18, so `--through 19` is unavailable.
 
-## Optional checks
+## Optional classification and older cross-checks
 
 **Lean parameter proof.** Install Lean 4.36.0 and Lake as in §1 below. From the root, run
 
@@ -52,13 +110,13 @@ python -B reproduce.py --cross19 --cache proof-cache
 
 Expect `CROSS-CHECK 19 PASS  2 proofs within the W22 subset`. The script checks the package, rebuilds and audits each formula, invokes the solver and replays each proof. New proofs may have different action counts. To check the historical record with your own copies of the original streams, place `d_8_10_2.lrat.gz` and `t_2_6_12.lrat.gz` in `archive/` and use `python -B -m verification replay --case d_8_10_2 t_2_6_12 --archive archive` instead. Those two archives are omitted. All these checks are optional for the classification.
 
-## Time and hardware
+## Time and hardware for the classification and earlier computations
 
-An ordinary computer with Python suffices for the classification. The reference PC used 64-bit Windows 11, a Ryzen 9 9950X3D (16 cores, 32 threads), 32 GB RAM and NVMe storage. Classification including export took about 0.1 seconds. The two older proof examples account for most of the download. No dedicated GPU or large memory is needed for the classification.
+An ordinary computer with Python suffices for the classification. The reference PC used 64-bit Windows 11, a Ryzen 9 9950X3D (16 cores, 32 threads), 32 GB RAM and NVMe storage. Classification including export took about 0.1 seconds. The eight dumbbell proofs account for most of the download. No dedicated GPU or large memory is needed for the classification.
 
 The following estimates apply to long solver runs only. Cases are processed sequentially, mostly using a single core. Historical figures are for planning.
 
-- **Two order-19 checks.** The original solves took about 2 h 32 min and 8 h 36 min, roughly 11 h 8 min in total. The latest replay of both archives took about 6 minutes of checker time excluding audit and decompression.
+- **D06 and T02 in v0.3.** The original solves took about 2 h 32 min and 8 h 36 min, roughly 11 h 8 min in total. The v0.3 replay of both archives took about 6 minutes of checker time excluding audit and decompression.
 - **Through order 18.** The 51 historical order-18 cases took about 98 hours of solving and 2 h 36 min of replay. Allow about 20 more hours for order 17, roughly five days combined. The full induction route also needs the 188 lower-order inputs, 3 additional inputs, compilation and audits.
 - **Planning.** For long solves consider a modern 64-bit CPU, 16 GB RAM or more and an SSD with at least 30 GB free after installation. For a complete cache through 18, budget at least 150 GB and monitor usage. Neither minima nor peak limits have been measured.
 
@@ -68,7 +126,7 @@ The following estimates apply to long solver runs only. Cases are processed sequ
 
 [Home](../README.md) · [简体中文](README.zh-CN.md) · [Checks performed](../RESULTS.md) · [Argument](../proofs/eighteen.md) · [54 cases](../certificates/CASES18.md)
 
-Run the commands below from the root of a complete, writable checkout. Keep all 14 parts of the two examples unchanged. Fresh computation needs no private directory, account, historical proofs or separate v0.1 checkout.
+Run the commands below from the root of a complete, writable checkout. Keep all 120 proof parts unchanged. Fresh computation needs no private directory, account, historical proofs or separate v0.1 checkout.
 
 ## 1. Check the download and environment
 

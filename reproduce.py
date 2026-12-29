@@ -1,4 +1,4 @@
-"""Classify 19-vertex bipartite cores or run the optional proof checks (Python 3.12)."""
+"""Classify the cores or replay the eight proofs for four order-19 dumbbells (Python 3.12)."""
 import argparse
 from pathlib import Path
 import shutil
@@ -42,6 +42,10 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--classify19", action="store_true",
                        help="rebuild the 16-core classification and all figures (default)")
+    scope.add_argument("--dumbbells19", action="store_true",
+                       help="audit and replay the four direct supports and four dumbbells (Lean, no solver)")
+    scope.add_argument("--fresh-dumbbells19", action="store_true",
+                       help="solve and replay the same eight cases from scratch (CaDiCaL + Lean)")
     scope.add_argument("--cross19", action="store_true",
                        help="solve and replay only the two overlapping W22 checks")
     parser.add_argument("--out", type=Path, help="classification only: export to a new folder")
@@ -54,20 +58,21 @@ def main():
     parser.add_argument("--solver", help="explicit path to CaDiCaL")
     parser.add_argument("--cache", type=Path, help="save proofs after replay, recheck them on restart")
     args = parser.parse_args()
-    classifying = not any((args.sample, args.original, args.through, args.cross19))
+    classifying = not any((args.sample, args.original, args.through, args.cross19,
+                           args.dumbbells19, args.fresh_dumbbells19))
     if not classifying and (args.out or args.lean):
         parser.error("--out and --lean apply only to the classification")
     if classifying:
         if args.solver or args.cache:
-            parser.error("Choose --cross19, --original or --through N for solving")
+            parser.error("Choose --fresh-dumbbells19, --cross19, --original or --through N for solving")
         if args.out is not None and args.out.exists():
             parser.error("--out requires a new directory")
         from verification.classification import verify as classify
         classify(args.out, verbose=True)
         if not args.lean:
             return
-    if args.sample and (args.solver or args.cache):
-        parser.error("--sample uses neither solver nor cache")
+    if (args.sample or args.dumbbells19) and (args.solver or args.cache):
+        parser.error("archived replay uses neither solver nor cache")
     if not shutil.which("lake"):
         parser.error("Lake missing. Install Lean 4.36.0 and Lake, then retry.")
     ready()
@@ -86,6 +91,9 @@ def main():
         run(sys.executable, "-B", "-u", "-m", "verification", *action,
             "--checker", checker, cwd=ROOT)
 
+    if args.dumbbells19:
+        verify("replay", "--dumbbells19")
+        return
     if args.sample:
         verify("replay", "--case", "w_6_13")
         return
@@ -94,6 +102,9 @@ def main():
     options = ["--solver", str(solver)]
     if args.cache:
         options.extend(("--cache", str(args.cache.resolve())))
+    if args.fresh_dumbbells19:
+        verify("solve", "--dumbbells19", *options)
+        return
     if args.cross19:
         verify("solve", "--case", "d_8_10_2", "t_2_6_12", *options)
         print("CROSS-CHECK 19 PASS  2 proofs within the W22 subset")

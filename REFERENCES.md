@@ -1,6 +1,12 @@
-# Sources for the order-19 classification and checks through order 18
+# Sources and dependencies through the four 19-vertex dumbbells
 
 [Home](README.md) · [简体中文](REFERENCES.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Order 18](proofs/eighteen.md) · [Order 17](proofs/README.md)
+
+## v0.4 · Four dumbbells
+
+The [argument](proofs/dumbbells.md) checks the exact set of shortened graphs. The only inputs needed from order 17 are [four direct proofs](certificates/DUMBBELLS19.md) bundled here. The remaining shortenings give a 4-cycle. Neither the full bound through order 17 nor W22 is needed for D01, D02, D03 or D05. Counting all 12 covered candidates still uses W22 for eight cases.
+
+## Earlier results and tools
 
 - Ivan Filković, [Conway's thrackle conjecture, an upper bound of 5n/4](https://arxiv.org/abs/2612.01414), arXiv:2612.01414, 2026. Theorem 1.1 supplies the external result through 16 vertices, including the 15-vertex input used by five rows. See also Definition 2.1 and Lemma 3.3 for drawing conventions and parity. The [author's implementation](https://github.com/trivial-si/ctc/tree/80fed7267f0df626ac98b610164c63117e195310) is an external reference for the graph labels.
 - Ivan Filković, [arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1), 2026. W22 uses Theorem 1.1(b) and Lemmas 4.2 and 4.3. See [§4 at order 19](proofs/nineteen.md) for the eight reductions, the [table](certificates/CASES19.md) for the target lengths and [§4 at order 18](proofs/eighteen.md) for the three earlier cases. Enumerating the 16 candidates is independent of these exclusions.
