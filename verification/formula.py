@@ -13,9 +13,12 @@ from algorithms.run_alt import alt
 from algorithms.separate import Encoder
 from algorithms.splice import append_constraints, audit_splice
 from algorithms.dumbbells19 import TARGETS
+from algorithms.theta19 import BRIDGE
 from algorithms.symmetry19 import selectors, audit_selector
 from hashlib import sha256
 from .ledgers import STRENGTHENED, require
+
+BRIDGES = (*TARGETS, BRIDGE)
 
 
 def four_input(case, directory: Path, *, strengthened, splice, audit=True, expected=None):
@@ -24,7 +27,7 @@ def four_input(case, directory: Path, *, strengthened, splice, audit=True, expec
     require(__debug__, "assertions must be enabled")
     path = directory / "input.cnf"
     prefix = directory / "single.cnf" if splice else path
-    bridge = case.name in TARGETS and splice
+    bridge = case.name in BRIDGES and splice
     if bridge:
         require(strengthened and expected and expected["mode"] == "bridge", "wrong bridge recipe")
     wires = prefix.with_suffix(".wires.json")
@@ -72,7 +75,7 @@ def generate(row, directory: Path, *, audit=True):
     case = parse(row["case"])
     if case.n != 17:
         require(row["n"] == case.n and row["mode"] in ("erase", "full", "bridge"), "wrong formula")
-        require((case.name in TARGETS) == (row["mode"] == "bridge"), "bridge recipe required")
+        require((case.name in BRIDGES) == (row["mode"] == "bridge"), "bridge recipe required")
         path, _ = four_input(case, directory, strengthened=row["alt"],
                              splice=row["mode"] in ("erase", "bridge"), audit=audit, expected=row)
         return path

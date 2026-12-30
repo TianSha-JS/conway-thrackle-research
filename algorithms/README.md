@@ -2,6 +2,10 @@
 
 [Order 19](../proofs/nineteen.md) · [19 点论证](../proofs/nineteen.zh-CN.md) · [Classifier / 分类核验](../verification/classification.py) · [CNF / 公式](../verification/formula.py)
 
+[theta19.py](theta19.py) reconstructs the pole symmetries and the 14 T07 contractions. [poles19.py](poles19.py) joins the 15 four-edge tables, recovers all orbit representatives and checks that the selected representatives satisfy the physical suffix of each shard. [order19.py](../verification/order19.py) orchestrates fresh solves and LRAT replay.
+
+[三路图代码](theta19.py)重建端点对称性及 T07 的 14 次缩短。[端点投影代码](poles19.py)合并 15 组四边表，恢复全部代表，检查各代表对相应分片的实际后缀赋值。[驱动程序](../verification/order19.py)负责重新求解及证明核验。
+
 For order 19, [bipartite19](bipartite19.py) compares integer partitions with two-coloring and reconstruction of the generated graphs. [atlas19](atlas19.py) draws the edges and vertex classes. [gallery19](gallery19.py) embeds the figures in a standalone HTML file. The 16 cases can be generated in memory without reading any published result.
 
 19 点部分用 [bipartite19](bipartite19.py) 比对整数分拆、二着色和逆向核图。[atlas19](atlas19.py) 按边表和二分组绘图。[gallery19](gallery19.py) 将图嵌入独立的 HTML 图册。可以完全不读取已发布的答案，在内存中生成 16 项。

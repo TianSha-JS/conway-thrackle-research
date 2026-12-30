@@ -1,4 +1,37 @@
-# Verification of four 19-vertex dumbbells · v0.4
+# Bipartite cores of order 19 · v0.5 evidence
+
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/thetas.md) · [Shards](certificates/THETAS19.md) · [Fresh runs](verification/README.md)
+
+## Archived research evidence
+
+The table summarizes accepted historical text LRAT records. Each input has a SHA-256 identifier. Action counts include deletions and are unsuitable as a correctness test for a new derivation.
+
+| Purpose | Proofs | Historical actions |
+|---|---:|---:|
+| Order-17 dumbbell supports | 4 | 8,814,117 |
+| D01, D02, D03, D05 | 4 | 10,768,762 |
+| Order-17 supports for T07 | 2 | 8,366,427 |
+| 20 shards of T04–T06 plus T07 | 21 | 96,810,755 |
+| **Eight local exclusions with supports** | **31** | **124,760,061** |
+
+Research records cover T06 on 25 December 2026, T04, T05 and T07 on 26 December, and the two smaller graphs earlier. The [theta ledger](certificates/thetas19.json) identifies inputs, proofs and replay counts. The [pole tables](certificates/poles19.json) provide reference representatives. T04, T05 and T06 each have their own 978 necessary states. The original T07 argument invoked the order-17 bound. The v0.5 source identifies the two smaller inputs and reconstructs their use at each splice.
+
+## Reproduction status for v0.5
+
+- **Historical evidence.** The research runs have receipts for all 31 proofs. The combined argument uses the lower-order bound and W22, accounting for eight local and eight cited exclusions.
+- **Source provided.** Reconstruct shards, audit inputs, solve anew, independently check LRAT and reuse checked proofs. Historical proof streams are excluded from this distribution.
+- **Local source checks on 2026-12-30.** Python 3.12.9 on Windows rebuilt the 64 candidates, 16 bipartite cores and 21 exported files. All 12 JSON ledgers and 75 tests passed. Lean 4.36.0 built the theorems and checker and ran `Check.lean`. The combined exclusion theorem still assumes the three groups of exclusions.
+- **Formula audits.** `--audit19` checked 6 order-17 supports and 25 order-19 inputs. `--independent19 --audit19` checked 67 lower-order inputs and 33 at order 19. All 31 shared inputs matched by ID and SHA-256. The latter audit also checked the eight W22 graphs directly. Only D06 and T02 have direct historical receipts among those eight.
+- **Local timings.** The two input audits took 103.08 s and 244.75 s respectively, with some overlap under a shared 25% CPU and 8 GiB commit limit. These times exclude SAT solving and LRAT replay.
+- **T07.** A test caught a request for the crossing sign of adjacent edges. The corrected generator rebuilds all 718,056 clauses with the original [recorded digest](certificates/thetas19.json). A regression test covers both endpoints.
+- **Proof status.** These checks did not regenerate proofs, replay the 31 historical streams or test a full cache replay. Neither route has a complete v0.5 solve-and-replay run on record. Input audits alone cannot establish unsatisfiability.
+- **Scope.** There is no end-to-end formalization of the geometry, general result for non-bipartite graphs of order 19 or solution of the full conjecture.
+
+The remaining sections preserve earlier records. Their commands, proof volumes and timings apply to those versions. Use the guide above for v0.5.
+
+---
+
+## Verification of four 19-vertex dumbbells · v0.4
 
 [Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/dumbbells.md) · [Reproduction guide](verification/README.md) · [Eight proofs](certificates/DUMBBELLS19.md)
 

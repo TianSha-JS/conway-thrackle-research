@@ -4,7 +4,7 @@
 <rect width="1100" height="2216" fill="#f1f6f7"/>
 <rect width="1100" height="114" fill="#102f46"/>
 <text x="39" y="52" fill="#ffffff" font-size="30" text-anchor="start" font-weight="700">BIPARTITE   /   19</text>
-<text x="40" y="86" fill="#c4e0e6" font-size="19" text-anchor="start" font-weight="600">|V| = 19     |E| = 20     ·     16 cores    ·    v0.4</text>
+<text x="40" y="86" fill="#c4e0e6" font-size="19" text-anchor="start" font-weight="600">|V| = 19     |E| = 20     ·     16 cores    ·    v0.5</text>
 <text x="1060" y="68" fill="#ffffff" font-size="29" text-anchor="end" font-weight="600">3 W    +    6 D    +    7 Θ</text>
 <rect x="24" y="138" width="516" height="241" rx="14" fill="white" stroke="#d8e5e8" stroke-width="1.5"/>
 <text x="55" y="181" fill="#11677e" font-size="19" text-anchor="start" font-weight="700">W01</text>
@@ -582,6 +582,7 @@
 <rect x="24" y="1692" width="516" height="241" rx="14" fill="white" stroke="#d8e5e8" stroke-width="1.5"/>
 <text x="55" y="1735" fill="#11677e" font-size="19" text-anchor="start" font-weight="700">T04</text>
 <text x="119" y="1735" fill="#102f46" font-size="26" text-anchor="start" font-weight="700">Θ(4, 4, 12)</text>
+<text x="501" y="1735" fill="#755013" font-size="16" text-anchor="end" font-weight="700">LRAT  v0.5</text>
 <g data-case="t_4_4_12" transform="translate(37 1746) scale(0.49)">
 <title>T04 · Θ(4, 4, 12)</title>
 <line data-edge="0" data-ends="0 2" x1="82.00" y1="180.00" x2="291.00" y2="180.00" stroke="#102f46" stroke-width="6"/>
@@ -629,6 +630,7 @@
 <rect x="560" y="1692" width="516" height="241" rx="14" fill="white" stroke="#d8e5e8" stroke-width="1.5"/>
 <text x="591" y="1735" fill="#11677e" font-size="19" text-anchor="start" font-weight="700">T05</text>
 <text x="655" y="1735" fill="#102f46" font-size="26" text-anchor="start" font-weight="700">Θ(4, 6, 10)</text>
+<text x="1037" y="1735" fill="#755013" font-size="16" text-anchor="end" font-weight="700">LRAT  v0.5</text>
 <g data-case="t_4_6_10" transform="translate(573 1746) scale(0.49)">
 <title>T05 · Θ(4, 6, 10)</title>
 <line data-edge="0" data-ends="0 2" x1="82.00" y1="180.00" x2="291.00" y2="180.00" stroke="#102f46" stroke-width="6"/>
@@ -676,6 +678,7 @@
 <rect x="24" y="1951" width="516" height="241" rx="14" fill="white" stroke="#d8e5e8" stroke-width="1.5"/>
 <text x="55" y="1994" fill="#11677e" font-size="19" text-anchor="start" font-weight="700">T06</text>
 <text x="119" y="1994" fill="#102f46" font-size="26" text-anchor="start" font-weight="700">Θ(4, 8, 8)</text>
+<text x="501" y="1994" fill="#755013" font-size="16" text-anchor="end" font-weight="700">LRAT  v0.5</text>
 <g data-case="t_4_8_8" transform="translate(37 2005) scale(0.49)">
 <title>T06 · Θ(4, 8, 8)</title>
 <line data-edge="0" data-ends="0 2" x1="82.00" y1="180.00" x2="291.00" y2="180.00" stroke="#102f46" stroke-width="6"/>
@@ -723,6 +726,7 @@
 <rect x="560" y="1951" width="516" height="241" rx="14" fill="white" stroke="#d8e5e8" stroke-width="1.5"/>
 <text x="591" y="1994" fill="#11677e" font-size="19" text-anchor="start" font-weight="700">T07</text>
 <text x="655" y="1994" fill="#102f46" font-size="26" text-anchor="start" font-weight="700">Θ(6, 6, 8)</text>
+<text x="1037" y="1994" fill="#755013" font-size="16" text-anchor="end" font-weight="700">LRAT  v0.5</text>
 <g data-case="t_6_6_8" transform="translate(573 2005) scale(0.49)">
 <title>T07 · Θ(6, 6, 8)</title>
 <line data-edge="0" data-ends="0 2" x1="82.00" y1="180.00" x2="221.33" y2="180.00" stroke="#102f46" stroke-width="6"/>

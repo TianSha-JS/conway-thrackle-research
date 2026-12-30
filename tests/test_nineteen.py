@@ -165,7 +165,7 @@ class EntryPoints19(unittest.TestCase):
                     redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 reproduce.main()
 
-    def test_no_unreleased_row_can_be_solved(self):
+    def test_legacy_single_case_command_cannot_bypass_theta_coverage(self):
         with patch.object(sys, "argv", ["verification", "solve", "--case", "t_4_4_12"]), \
                 patch("verification.__main__.check_package"), redirect_stdout(io.StringIO()), \
                 redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

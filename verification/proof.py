@@ -3,17 +3,16 @@ from hashlib import sha256
 import gzip
 from pathlib import Path
 import re
-import shutil
 import subprocess
 
 from algorithms.guards import ready
-from .integrity import EXAMPLES
+from .assets import assemble, key_of, parts
 from .ledgers import ROOT, require
 
 
 def sources(row, archive):
     """Accept a flat archive or the two original archival layouts, read-only."""
-    name = row["case"]
+    name = key_of(row)
     if "lrat" not in row:
         raise FileNotFoundError(f"{name}: no historical proof for this recipe. Use solve.")
     if archive is not None:
@@ -21,24 +20,21 @@ def sources(row, archive):
             path = archive / filename
             if path.is_file():
                 return [path]
-        native = archive / row["source"]
-        native = (native / "proof.lrat.gz" if "gz" in row else native.with_suffix(".lrat"))
-        if native.is_file():
-            return [native]
-    if name in EXAMPLES:
-        return list(EXAMPLES[name])
+        if "source" in row:
+            native = archive / row["source"]
+            native = (native / "proof.lrat.gz" if "gz" in row else native.with_suffix(".lrat"))
+            if native.is_file():
+                return [native]
+        return parts(row, archive)
     raise FileNotFoundError(f"{name}: supply --archive with {name}.lrat[.gz] or use solve")
 
 
 def unpack(row, directory, archive):
     """Copy a proof only inside our own new work directory, validating its content."""
     inputs = sources(row, archive)
-    if len(inputs) > 1:
+    if ".lrat.gz.part" in inputs[0].name:
         packed = directory / "input.lrat.gz"
-        with packed.open("xb") as dst:
-            for part in inputs:
-                with part.open("rb") as src:
-                    shutil.copyfileobj(src, dst)
+        assemble(row, inputs, packed)
     else:
         packed = inputs[0]
     output = directory / "proof.lrat"
@@ -51,15 +47,14 @@ def unpack(row, directory, archive):
             ready()
             tail = block[-1:]
             size += len(block)
-            if "bytes" in row:
-                require(size <= row["bytes"], "oversized LRAT stream")
+            require(size <= row.get("bytes", 32 * 1024**3), "oversized LRAT stream")
             count += block.count(b"\n")
             digest.update(block)
             dst.write(block)
     require(size == row.get("bytes", size) and digest.hexdigest() == row["lrat"], "wrong LRAT bytes")
     count += int(tail != b"\n")
     require(count == row["steps"], "wrong action count")
-    print(f"ARCHIVE PASS  {row['case']}  {size} bytes  {count} actions", flush=True)
+    print(f"ARCHIVE PASS  {key_of(row)}  {size} bytes  {count} actions", flush=True)
     return output
 
 

@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite v0.4 and identify the cases used. 引用时请注明 v0.4 和所用的构型。"
-title: "Conway Thrackle Research — Four 19-Vertex Dumbbells"
+message: "Please cite v0.5 and identify the cases used. 引用时请注明 v0.5 和所用的构型。"
+title: "Conway Thrackle Research — Bipartite Thrackles through 19 Vertices"
 type: software
 authors:
   - name: "TianSha"
-version: "0.4.0"
+version: "0.5.0"
 repository-code: "https://github.com/TianSha-JS/conway-thrackle-research"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
@@ -15,9 +15,9 @@ keywords:
   - LRAT
   - Lean
 abstract: >-
-  Check computer-assisted exclusions of four 19-vertex dumbbells. The
-  repository includes all four direct 17-vertex support proofs, all four
-  target proofs, a formula generator and auditors, and a Lean LRAT checker.
-  It retains the classification of 16 bipartite candidates, diagrams, and
-  earlier material through order 18. Bilingual English and Chinese guides.
-  Source available under MITNC-1.0.
+  Source-only distribution for a computer-assisted argument on bipartite
+  thrackles through 19 vertices. Includes 16 diagrams, generators for the
+  four additional theta graphs, finite coverage audits and an LRAT checker.
+  The historical argument uses the lower-order bound and W22. A separate
+  computation targets these cases directly. Geometry requires human review.
+  English and Chinese documentation. Source available under MITNC-1.0.

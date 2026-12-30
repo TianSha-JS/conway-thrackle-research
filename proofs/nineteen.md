@@ -6,7 +6,7 @@
 
 In a plane thrackle each pair of edges meets exactly once. Adjacent edges meet only at the common endpoint. Independent edges cross properly once. All graphs here are finite and simple. See [§§1–2 of the order-17 argument](README.md) for general position, parity on the sphere and exclusion of a four-cycle.
 
-**Claim of this release.** Consider connected bipartite graphs of minimum degree at least two with 19 vertices and 20 edges. Exclude four-cycles and impose the necessary parity conditions on cyclic orders at branch vertices. Up to relabeling and global reflection there are exactly **16 candidate cores**. A case records an abstract graph with one admissible rotation representative. It specifies neither all crossing orders nor the existence of a thrackle drawing.
+**Classification claim.** Consider connected bipartite graphs of minimum degree at least two with 19 vertices and 20 edges. Exclude four-cycles and impose the necessary parity conditions on cyclic orders at branch vertices. Up to relabeling and global reflection there are exactly **16 candidate cores**. A case records an abstract graph with one admissible rotation representative. It specifies neither all crossing orders nor the existence of a thrackle drawing.
 
 **Connection to the conjecture.** If there are more edges than vertices, some connected component has the same property. Retain a spanning tree of that component and two other edges. Delete leaves with their incident edges until none remain. The resulting connected bipartite core has exactly one more edge than vertices. Given the [bound through order 18](eighteen.md), a bipartite counterexample of order at most 19 must yield such a core of order exactly 19. Counting the cores of this order does not require recomputing smaller orders.
 
@@ -74,3 +74,5 @@ Eight cases meet the literature conditions. Version 0.3 only listed the other ei
 The [classifier](../algorithms/bipartite19.py) enumerates even length partitions directly. Another route compares two general enumerations of the 64 candidates, reconstructs chains from actual edge lists and uses breadth-first two-coloring. All 16 survivors must agree with the even partitions. The [auditor](../verification/classification.py) compares the JSON, table, figures and roster in the Lean source.
 
 [Nineteen.lean](../lean/MathProof/Thrackle/Nineteen.lean) proves the membership equivalence, distinctness, counts and numerical reduction conditions. Its final theorem `afterW22` explicitly assumes the eight exclusions. The geometric passage to parameters requires human review. The release does not establish the general conjecture or exclude every candidate of order 19.
+
+The [v0.5 argument](thetas.md) covers T04–T07 and states how to combine all 16 cases with the lower-order bound.

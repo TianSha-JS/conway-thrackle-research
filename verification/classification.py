@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 from algorithms.atlas19 import BLUE, GOLD, detail, label, overview
 from algorithms.bipartite19 import classify
-from algorithms.dumbbells19 import TARGETS, reductions
+from algorithms.dumbbells19 import reductions
 from algorithms.guards import ready
 from algorithms.gallery19 import gallery
 from .cross19 import CROSS, cross_records
@@ -91,15 +91,15 @@ def case_table(rows):
         " · [JSON](L19b.json)",
         "",
         "Click any graph to see its numbered vertices. A and B count vertices in each class. "
-        "W22 covers eight cases. Two of these also have historical receipts. Four other cases have bundled proofs.",
+        "W22 covers eight cases. Two of these also have historical receipts. The remaining eight cases have source recipes.",
         "",
         "点击图名查看带编号的单图。A、B 是两组顶点数。文献归约覆盖八项，其中两项另有核验摘录。"
-        "本版另附四个哑铃图及所需四个 17 点算例的完整证明。",
+        "其余八项由本版源码重建输入并重新求解。",
         "",
         "Lengths count edges. Lobes are the prospective wedge lengths even beyond 22. "
-        "Four theta graphs have no exclusion here. [Splice windows / 剪接明细](windows19.json)",
+        "[Thetas / 三路图](THETAS19.md) · [Dumbbells / 哑铃图](DUMBBELLS19.md)",
         "",
-        "长度按边计。圈长列包括超过 22 的目标。最后四个三路图在本版只列出，未排除。",
+        "长度按边计。圈长列包括超过 22 的目标。历史回执仅供比较。v0.5 不含大型证明文件。",
         "",
         "| ID | Graph / 图 | Case / 编号 | A · B | r | Lobes / 圈长 | Sum / 和 | W22 | LRAT |",
         "|:---|:---|:---|:---:|---:|:---:|---:|:---:|:---:|",
@@ -108,12 +108,12 @@ def case_table(rows):
         k = row["case"]
         a, b = map(len, row["parts"])
         x, y = row["wedge"]
-        proof = "Bundled / 随附" if k in TARGETS else ("Receipt / 摘录" if k in CROSS else "—")
+        proof = "Solve / 重算" if not row["w22"] else ("Receipt / 摘录" if k in CROSS else "—")
         lines.append(f"| {row['id']} | [{label(row)}](../{DIAGRAMS}/{k}.svg) | `{k}` "
                      f"| {a} · {b} | {row['orbit']} | {x}, {y} | {x + y} | "
                      f"{'W22' if row['w22'] else '—'} | {proof} |")
-    lines += ["", "Full run from the repository root / 在仓库根目录完整复核四项",
-              "", "~~~sh", "python -B reproduce.py --dumbbells19", "~~~"]
+    lines += ["", "Local proofs under H18 and W22 / 按 H18 与 W22 前提复现八项",
+              "", "~~~sh", "python -B reproduce.py --bipartite19", "~~~"]
     return "\n".join(lines) + "\n"
 
 
@@ -163,11 +163,11 @@ def verify(out=None, verbose=False):
     if verbose:
         for r in rows:
             x, y = r["wedge"]
-            route = "W22" if r["w22"] else ("proof bundled" if r["case"] in TARGETS else "listed")
+            route = "W22" if r["w22"] else "local solve"
             extra = " + LRAT receipt" if r["case"] in CROSS else ""
             print(f"{r['id']}  {r['case']:14}  r={r['orbit']}  ({x:2},{y:2})  {route}{extra}")
         print("BFS + parity + chain reconstruction + even partitions + Lean source agree.")
         print("SVG PASS  16 numbered diagrams and 1 overview")
-        print("8 W22 reductions (2 cross-checks), 4 bundled exclusions, 4 listed only. No replay here.")
+        print("8 W22 reductions (2 cross-checks), 4 dumbbells, 4 thetas. Classification only.")
     print("CLASSIFICATION 19 PASS  64 candidates  16 bipartite  W=3 D=6 Theta=7")
     return rows

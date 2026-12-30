@@ -20,7 +20,7 @@ import algorithms
 from algorithms.census import census, reconstruct
 from algorithms.graphs import listing, parse
 from verification.__main__ import main, workspace
-from verification.integrity import PARTS, check_manifest, check_receipts
+from verification.integrity import check_manifest, check_receipts
 from verification.ledgers import MANIFEST, ROOT, ROSTER, SAMPLE, check_census, lean_list
 from verification.proof import acceptance, solve, sources, unpack
 
@@ -61,10 +61,11 @@ class CensusTests(unittest.TestCase):
 
 
 class ArchiveTests(unittest.TestCase):
-    def test_exact_gzip(self):
-        self.assertEqual(check_manifest(), records()[SAMPLE]["gz"])
-        self.assertEqual(len(PARTS), 4)
-        self.assertEqual(sum(p.stat().st_size for p in PARTS), 83209676)
+    def test_source_distribution(self):
+        self.assertEqual(check_manifest(), 12)
+        self.assertFalse(list((ROOT / "certificates").rglob("*.lrat*")))
+        with self.assertRaises(FileNotFoundError):
+            sources(records()[SAMPLE], None)
 
     def test_wrong_proof_contents(self):
         row = dict(case="d_3_6_9", bytes=4, steps=1,
@@ -95,7 +96,7 @@ class ArchiveTests(unittest.TestCase):
                 redirect_stderr(io.StringIO()) as err, redirect_stdout(io.StringIO()):
             with self.assertRaises(SystemExit):
                 main()
-            self.assertIn("45 proof(s) missing", err.getvalue())
+            self.assertIn("49 proof(s) missing", err.getvalue())
             generate.assert_not_called()
 
     def test_no_output_overwrite(self):
@@ -141,9 +142,9 @@ class DistributionTests(unittest.TestCase):
         lean = ROOT / "lean"
         cfg = tomllib.loads((lean / "lakefile.toml").read_text(encoding="utf-8"))
         self.assertEqual(cfg["lean_exe"][0]["root"], "MathProof.Thrackle.Replay")
-        self.assertEqual(cfg["version"], "0.4.0")
+        self.assertEqual(cfg["version"], "0.5.0")
         sources = list((lean / "MathProof").glob("Thrackle/*.lean"))
-        self.assertEqual({p.stem for p in sources}, {"Roster", "Stream", "Replay", "Bipartite", "Nineteen", "Dumbbells"})
+        self.assertEqual({p.stem for p in sources}, {"Roster", "Stream", "Replay", "Bipartite", "Nineteen", "Dumbbells", "Thetas"})
         for src in sources + [lean / "MathProof.lean", lean / "Check.lean"]:
             content = src.read_text(encoding="utf-8")
             self.assertNotRegex(content, r"(?m)^\s*(axiom|sorry|admit)\b")

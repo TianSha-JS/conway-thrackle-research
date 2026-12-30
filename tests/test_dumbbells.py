@@ -18,7 +18,6 @@ from algorithms.graphs import parse
 from algorithms.symmetry19 import audit_orbits, selectors
 from verification import dumbbells
 from verification.__main__ import main
-from verification.integrity import EXAMPLES
 from verification.ledgers import ROOT, MANIFEST
 from verification.proof import sources
 
@@ -68,18 +67,10 @@ class ProofSet(unittest.TestCase):
         with self.assertRaises(ValueError):
             dumbbells.dependencies(wrong, self.sources)
 
-    def test_all_streams_present_in_order(self):
-        self.assertEqual(len(EXAMPLES), 9)
-        self.assertEqual(sum(map(len, EXAMPLES.values())), 120)
+    def test_old_proof_archives_are_optional(self):
         for name in TARGETS + SUPPORT:
-            row = (self.sources | self.rows)[name]
-            parts = sources(row, None)
-            self.assertEqual(len(parts), dumbbells.COUNTS[name])
-            self.assertTrue(all(0 < p.stat().st_size <= 24*1024**2 for p in parts))
-            for j, p in enumerate(parts, 1):
-                self.assertEqual(p.name, f"proof.lrat.gz.part{j:02d}")
-            if name in TARGETS:
-                self.assertEqual(sum(p.stat().st_size for p in parts), row["compressed_bytes"])
+            with self.assertRaises(FileNotFoundError):
+                sources((self.sources | self.rows)[name], None)
 
     def test_pin_receipts(self):
         with TemporaryDirectory() as tmp:
@@ -108,9 +99,9 @@ class ProofSet(unittest.TestCase):
     def test_new_gallery(self):
         html = (ROOT/"diagrams/19/index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('class="d proof"'), 4)
-        self.assertEqual(html.count('class="t listed"'), 4)
+        self.assertEqual(html.count('class="t theta"'), 4)
         self.assertEqual(html.count("Middle edges / 中间边号"), 4)
-        self.assertIn("v0.4", html)
+        self.assertIn("v0.5", html)
 
     def test_lean_entries_are_checked(self):
         text = (ROOT/"lean/Check.lean").read_text(encoding="utf-8")
@@ -130,7 +121,7 @@ class Routes(unittest.TestCase):
             return action, choose.called
 
     def test_archive_route_never_calls_solver(self):
-        action, needed = self.launch("--dumbbells19")
+        action, needed = self.launch("--dumbbells19", "--archive", str(ROOT))
         self.assertFalse(needed)
         self.assertEqual(action[5:7], ("replay", "--dumbbells19"))
         self.assertIn("--checker", action)
@@ -159,7 +150,8 @@ class Routes(unittest.TestCase):
 
             with patch.object(sys, "argv", ["verification", "replay", "--dumbbells19"]), \
                     redirect_stdout(output), patch("shutil.which", return_value="lake"), \
-                    patch("verification.__main__.generate"), patch("verification.__main__.unpack"), \
+                    patch("verification.__main__.sources"), patch("verification.__main__.generate"), \
+                    patch("verification.__main__.unpack"), \
                     patch("verification.__main__.check_package"), \
                     patch("verification.__main__.replay", side_effect=check):
                 if fail:

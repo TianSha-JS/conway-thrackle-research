@@ -70,4 +70,4 @@ $$
 
 对每个图和旋转代表，[清单](../certificates/L17.json) 用 SHA-256 指明公式以及相应的文本 LRAT 反驳。原研究的编译程序逐字节检查规范输入，并接受导出空子句的证明。[Stream 中的 check_sound](../lean/MathProof/Thrackle/Stream.lean) 证明被接受的动作表对应不可满足的公式。[Replay](../lean/MathProof/Thrackle/Replay.lean) 负责实际文件的解析和执行。
 
-接受必要条件的审计以及 49 份相匹配的证明回放，就逐一否定了第 2 节所有情形在第 3 节应有的满足赋值。由第 1 节归约得到命题。摘要本身不能证明矛盾。随附算例、原档案和从头求解的复核方法见[复现指南](../verification/README.zh-CN.md)。
+接受必要条件的审计以及 49 份相匹配的证明回放，就逐一否定了第 2 节所有情形在第 3 节应有的满足赋值。由第 1 节归约得到命题。摘要本身不能证明矛盾。从头求解和本地导入历史证明的方法见[复现指南](../verification/README.zh-CN.md)。

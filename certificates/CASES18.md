@@ -2,9 +2,9 @@
 
 [Results](../RESULTS.md) · [验证结果](../RESULTS.zh-CN.md) · [Historical ledger / 原清单](L18.json) · [51 receipts / 核验摘录](receipts18.json) · [3 inputs / 新输入](additional18.json)
 
-Lengths count edges. Each ID works with <code>python -B -m verification audit --case ID</code>. Columns for clauses and encoding refer to the fresh run. The last two columns describe the 51 historical LRAT replays. A dash marks a literature reduction with a new solver input and no historical proof file. [Bundled example](w_6_13/README.md).
+Lengths count edges. Each ID works with <code>python -B -m verification audit --case ID</code>. Columns for clauses and encoding refer to the fresh run. The last two columns describe the 51 historical LRAT replays. A dash marks a literature reduction with a new solver input and no historical proof file. [Example](w_6_13/README.md).
 
-参数表示边数。把编号代入 <code>python -B -m verification audit --case ID</code> 即可审计输入。子句与编码列对应新版计算路径，后两列只统计历史回放。横线表示原清单引用文献，本版新增求解输入，未收录历史证明。[随附示例](w_6_13/README.md)。
+参数表示边数。把编号代入 <code>python -B -m verification audit --case ID</code> 即可审计输入。子句与编码列对应新版计算路径，后两列只统计历史回放。横线表示原清单引用文献，本版新增求解输入，未收录历史证明。[示例](w_6_13/README.md)。
 
 **base** ordinary four-edge clauses / 普通四边式 · **alt** strengthened / 加强四边式 · **+S** three-edge splice, requires H16 / 加剪接条件，需先排除 16 点及以下。
 

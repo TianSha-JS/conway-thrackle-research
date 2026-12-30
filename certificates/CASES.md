@@ -2,9 +2,9 @@
 
 [Results](../RESULTS.md) · [结果](../RESULTS.zh-CN.md) · [Ledger fields / 字段](README.md) · [L17.json](L17.json) · [receipts.json](receipts.json)
 
-Every row records an accepted historical LRAT replay. H15 marks use of the cited bound on 15 vertices. A dash means no smaller-order exclusion was used within that row. The bundled proof is linked in the table. All other rows can be regenerated with a solver or replayed with the corresponding archive.
+Every row records an accepted historical LRAT replay. H15 marks use of the cited bound on 15 vertices. A dash means no smaller-order exclusion was used within that row. The example is linked in the table. All rows can be regenerated with a solver or replayed with the corresponding archive.
 
-每一行都有原档案中的 LRAT 接受记录。H15 标记使用了 15 点结论的五项。横线表示该行排除本身不使用较小阶数。带链接的一行附完整证明，其他行可用求解器重新生成证明，或提供对应档案回放。
+每一行都有原档案中的 LRAT 接受记录。H15 标记使用了 15 点结论的五项。横线表示该行排除本身不使用较小阶数。带链接的一行是示例。所有行均可自行求解并检查。
 
 ## W · Two cycles at one vertex · 共点双圈 (6)
 

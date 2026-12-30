@@ -45,3 +45,9 @@ set_option pp.proofs false
 #print axioms ThrackleDumbbells.support
 #print ThrackleDumbbells.afterFour
 #print axioms ThrackleDumbbells.afterFour
+#print ThrackleThetas.windows19
+#print axioms ThrackleThetas.windows19
+#print ThrackleThetas.partition19
+#print axioms ThrackleThetas.partition19
+#print ThrackleThetas.exclude19
+#print axioms ThrackleThetas.exclude19

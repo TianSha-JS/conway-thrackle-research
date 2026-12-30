@@ -1,10 +1,14 @@
-# Sources and dependencies through the four 19-vertex dumbbells
+# Sources and dependencies for bipartite graphs through order 19
 
 [Home](README.md) · [简体中文](REFERENCES.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Order 18](proofs/eighteen.md) · [Order 17](proofs/README.md)
 
+## v0.5 · The complete bipartite split
+
+The [theta argument](proofs/thetas.md) handles four additional cases. Its local computations require only two shorter theta graphs, both in [L17](certificates/L17.json). The original combined argument uses the order-18 bound and the eight W22 reductions below. The alternative `--independent19` attempts every required lower-order bipartite input and all eight reductions' original graphs directly. This route awaits an end-to-end run.
+
 ## v0.4 · Four dumbbells
 
-The [argument](proofs/dumbbells.md) checks the exact set of shortened graphs. The only inputs needed from order 17 are [four direct proofs](certificates/DUMBBELLS19.md) bundled here. The remaining shortenings give a 4-cycle. Neither the full bound through order 17 nor W22 is needed for D01, D02, D03 or D05. Counting all 12 covered candidates still uses W22 for eight cases.
+The [argument](proofs/dumbbells.md) checks the exact set of shortened graphs. The only inputs needed from order 17 are [four direct proofs](certificates/DUMBBELLS19.md) from the order-17 ledger. The remaining shortenings give a 4-cycle. Neither the full bound through order 17 nor W22 is needed for D01, D02, D03 or D05. The v0.4 subtotal of 12 used W22 for eight cases.
 
 ## Earlier results and tools
 

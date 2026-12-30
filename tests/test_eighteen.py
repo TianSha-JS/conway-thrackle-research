@@ -16,7 +16,6 @@ from algorithms.splice import audit_splice
 from verification import levels
 from verification.__main__ import main
 from verification.formula import generate
-from verification.integrity import PARTS18
 from verification.ledgers import ROOT, check_census
 from verification.proof import sources
 
@@ -59,10 +58,10 @@ class InputTests(unittest.TestCase):
             with self.assertRaisesRegex(FileNotFoundError, "no historical"):
                 sources(row, None)
 
-    def test_ordered_parts(self):
+    def test_legacy_example_is_optional(self):
         row = levels.check18()["w_6_13"]
-        self.assertEqual(sources(row, None), list(PARTS18))
-        self.assertEqual(sum(p.stat().st_size for p in PARTS18), 247676210)
+        with self.assertRaises(FileNotFoundError):
+            sources(row, None)
         self.assertEqual(row["steps"], 2538184)
 
     def test_inductive_coverage(self):

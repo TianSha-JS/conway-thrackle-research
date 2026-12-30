@@ -1,10 +1,14 @@
-# 四种 19 点哑铃图及早期结果的文献与依赖
+# 至多 19 点二分图的文献与依赖
 
 [首页](README.zh-CN.md) · [English](REFERENCES.md) · [19 点论证](proofs/nineteen.zh-CN.md) · [18 点论证](proofs/eighteen.zh-CN.md) · [17 点论证](proofs/README.zh-CN.md)
 
+## v0.5 的完整二分分类
+
+[四个三路图](proofs/thetas.zh-CN.md)的本地计算只需另核 [L17](certificates/L17.json) 中的两个短图。原合并论证需至多 18 点结论及以下 W22 的八项归约。另一条 `--independent19` 路线尝试直接求解所需的低阶二分子集和八项原图，尚待整套实测。
+
 ## v0.4 的四个哑铃图
 
-[本版论证](proofs/dumbbells.zh-CN.md)逐项核对缩短后的图。17 点只需随附的[四份直接证明](certificates/DUMBBELLS19.md)，其余缩短均产生四圈。D01、D02、D03、D05 不依赖至多 17 点的完整结论或 W22。合计覆盖 12 项时，其中八项仍使用 W22。
+[本版论证](proofs/dumbbells.zh-CN.md)逐项核对缩短后的图。17 点只需[四份直接证明](certificates/DUMBBELLS19.md)，其余缩短均产生四圈。D01、D02、D03、D05 不依赖至多 17 点的完整结论或 W22。v0.4 合计覆盖 12 项时，其中八项仍使用 W22。
 
 ## 早期结果与工具
 

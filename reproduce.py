@@ -1,4 +1,4 @@
-"""Classify the cores or replay the eight proofs for four order-19 dumbbells (Python 3.12)."""
+"""Classify, audit, solve and check bipartite cores through order 19 (Python 3.12)."""
 import argparse
 from pathlib import Path
 import shutil
@@ -40,17 +40,28 @@ def find_solver(requested):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--bipartite19", action="store_true",
+                       help="solve 31 inputs and check the 8 + 4 + 4 split under H18 and W22")
+    scope.add_argument("--independent19", action="store_true",
+                       help="also solve smaller bipartite cores and all eight W22 cases directly")
+    parser.add_argument("--audit19", action="store_true",
+                        help="audit order-19 inputs and coverage only, no proof search")
+    parser.add_argument("--only", metavar="ID",
+                        help="one graph ID, one theta shard, or base, with --bipartite19 or --audit19")
+    parser.add_argument("--archive", type=Path, help="optional local historical proofs, read only")
+    parser.add_argument("--cache-only", action="store_true",
+                        help="require previously generated proofs in --cache and replay every one")
     scope.add_argument("--classify19", action="store_true",
                        help="rebuild the 16-core classification and all figures (default)")
     scope.add_argument("--dumbbells19", action="store_true",
-                       help="audit and replay the four direct supports and four dumbbells (Lean, no solver)")
+                       help="replay eight historical proofs from --archive DIR")
     scope.add_argument("--fresh-dumbbells19", action="store_true",
                        help="solve and replay the same eight cases from scratch (CaDiCaL + Lean)")
     scope.add_argument("--cross19", action="store_true",
                        help="solve and replay only the two overlapping W22 checks")
     parser.add_argument("--out", type=Path, help="classification only: export to a new folder")
     parser.add_argument("--lean", action="store_true", help="also compile the classification theorems")
-    scope.add_argument("--sample", action="store_true", help="replay w_6_13 without a solver")
+    scope.add_argument("--sample", action="store_true", help="replay w_6_13 from --archive DIR")
     scope.add_argument("--original", action="store_true",
                        help="regenerate the original 49 + 51 proofs, assuming H16 and W22")
     scope.add_argument("--through", metavar="N", choices=range(5, 19), type=int,
@@ -58,8 +69,24 @@ def main():
     parser.add_argument("--solver", help="explicit path to CaDiCaL")
     parser.add_argument("--cache", type=Path, help="save proofs after replay, recheck them on restart")
     args = parser.parse_args()
-    classifying = not any((args.sample, args.original, args.through, args.cross19,
-                           args.dumbbells19, args.fresh_dumbbells19))
+    new = args.bipartite19 or args.independent19 or args.audit19
+    legacy = any((args.sample, args.original, args.through, args.cross19,
+                  args.dumbbells19, args.fresh_dumbbells19))
+    if args.audit19 and (legacy or args.classify19 or args.cache or args.solver or args.archive):
+        parser.error("--audit19 is for checking new inputs without solver or archives")
+    if args.only and (not new or args.independent19):
+        parser.error("use --only with --bipartite19 or --audit19")
+    if args.cache_only and (not new or not args.cache or args.solver or args.audit19 or args.archive):
+        parser.error("--cache-only requires an order-19 run with --cache DIR and no solver or archive")
+    if (args.dumbbells19 or args.sample) and not args.archive:
+        parser.error("v0.5 ships no proofs. Supply --archive DIR or choose a fresh solve.")
+    if args.archive:
+        if not (args.bipartite19 or args.dumbbells19 or args.sample) or args.solver or args.cache:
+            parser.error("archive mode needs --bipartite19, --dumbbells19 or --sample and no solver or cache")
+        args.archive = args.archive.resolve()
+        if not args.archive.is_dir():
+            parser.error("missing archive directory")
+    classifying = not new and not legacy
     if not classifying and (args.out or args.lean):
         parser.error("--out and --lean apply only to the classification")
     if classifying:
@@ -73,6 +100,10 @@ def main():
             return
     if (args.sample or args.dumbbells19) and (args.solver or args.cache):
         parser.error("archived replay uses neither solver nor cache")
+    if args.audit19:
+        from verification.order19 import run19
+        run19(args)
+        return
     if not shutil.which("lake"):
         parser.error("Lake missing. Install Lean 4.36.0 and Lake, then retry.")
     ready()
@@ -87,15 +118,28 @@ def main():
     if not checker.is_file():
         raise SystemExit("No Lean checker in lean/.lake/build/bin after build")
 
+    if new:
+        from verification.order19 import run19
+        args.checker = checker
+        if not args.archive and not args.cache_only:
+            args.solver = find_solver(args.solver)
+            run(args.solver, "--version", cwd=ROOT)
+            if args.cache is None:
+                args.cache = ROOT / "proof-cache"
+        if args.cache:
+            args.cache = args.cache.resolve()
+        run19(args)
+        return
+
     def verify(*action):
         run(sys.executable, "-B", "-u", "-m", "verification", *action,
             "--checker", checker, cwd=ROOT)
 
     if args.dumbbells19:
-        verify("replay", "--dumbbells19")
+        verify("replay", "--dumbbells19", *(("--archive", args.archive) if args.archive else ()))
         return
     if args.sample:
-        verify("replay", "--case", "w_6_13")
+        verify("replay", "--case", "w_6_13", *(("--archive", args.archive) if args.archive else ()))
         return
     solver = find_solver(args.solver)
     run(solver, "--version", cwd=ROOT)

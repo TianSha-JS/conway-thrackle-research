@@ -4,6 +4,13 @@ from .atlas19 import detail
 from .dumbbells19 import TARGETS, reductions
 
 
+DETAILS = {
+    "t_4_4_12": "978 states · 251 orbits · 6 proofs / 978 种状态 · 251 个代表 · 6 份证明",
+    "t_4_6_10": "978 states · 502 orbits · 10 proofs / 978 种状态 · 502 个代表 · 10 份证明",
+    "t_4_8_8": "978 states · 251 orbits · 4 proofs / 978 种状态 · 251 个代表 · 4 份证明",
+    "t_6_6_8": "14 splices · 2 smaller graphs · 1 proof / 14 个剪接位置 · 2 种短图 · 1 份目标证明"
+}
+
 STYLE = """
 * { box-sizing:border-box }
 body { margin:0; color:#102f46; background:#f1f6f7;
@@ -35,8 +42,8 @@ code { color:#11677e; font-size:14px }
 .summary b { border-bottom:3px solid #279289; padding:0 2px 3px; font-size:15px }
 .summary b:nth-child(2) { border-color:#d38e13 }
 .summary b:nth-child(3) { border-color:#8b9eb1 }
-article.proof { border:2px solid #d79526 }
-article.proof summary { background:#fff3d8 }
+article.theta { border:2px solid #d79526 }
+article.theta summary { background:#fff3d8 }
 table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0 }
 th,td { text-align:left; padding:5px 7px; border-bottom:1px solid #d4e3e8 }
 footer { margin-top:24px; color:#46677a }
@@ -48,8 +55,8 @@ section{grid-template-columns:1fr 1fr; gap:10px} article{break-inside:avoid} }
 def gallery(rows, cross):
     short = reductions()
     filters = [("all", "All · 全部", 16), ("w", "W · 共点双圈", 3), ("d", "D · 哑铃", 6),
-               ("t", "Θ · 三路图", 7), ("w22", "W22", 8), ("proof", "New proofs · 新增证明", 4),
-               ("check", "Cross-checks · 交叉核验", 2), ("listed", "Listed only · 仅分类", 4)]
+               ("t", "Θ · 三路图", 7), ("w22", "W22", 8), ("proof", "D proofs · 哑铃验证", 4),
+               ("check", "Cross-checks · 交叉核验", 2), ("theta", "Θ proofs · 三路验证", 4)]
     rules = "\n".join(f"#{k}:checked ~ section article:not(.{k}) {{display:none}}"
                       for k, _, _ in filters[1:])
     output = [
@@ -57,7 +64,7 @@ def gallery(rows, cross):
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<title>19 · Bipartite cores / 19 点二分核心图册</title>',
         f"<style>{STYLE}{rules}</style></head><body>",
-        '<header><div class="wrap"><small>TIANSHA &nbsp; / &nbsp; THRACKLES &nbsp; · &nbsp; v0.4</small>',
+        '<header><div class="wrap"><small>TIANSHA &nbsp; / &nbsp; THRACKLES &nbsp; · &nbsp; v0.5</small>',
         '<h1>16 bipartite cores</h1><h2 lang="zh-CN">19 点二分核心图册 · 19 个顶点，20 条边</h2>',
         '</div></header><main><aside>',
         '<p>Each abstract graph has 19 vertices and 20 edges. Teal and amber mark its two parts. '
@@ -65,10 +72,10 @@ def gallery(rows, cross):
         '<p lang="zh-CN">蓝绿和琥珀色表示二分组，外圈标记分支点。图中仅展示连接关系，不表示实际缠绕画法。</p>',
         '<p>W22 marks a literature reduction. Two of those eight cases also have local LRAT records.</p>',
         '<p lang="zh-CN">W22 表示文献归约，八项中有两项另有本地 LRAT 记录。可按类型筛选，展开卡片查看分组和圈长。</p>',
-        '<p>Gold borders mark the four new proofs. Expand one to inspect its 14 shortenings.</p>',
-        '<p lang="zh-CN">金色边框标出本版四项新证明。展开后可查看各自 14 个剪接位置的归约结果。</p>',
-        '<div class="summary"><b>8 W22 · 文献归约</b><b>4 LRAT · 本版新增</b>'
-        '<b>4 Listed only · 仅分类</b></div></aside>']
+        '<p>Gold borders mark the new theta cases. Expand a card for verification details.</p>',
+        '<p lang="zh-CN">金色边框标出新增的四个三路图。展开卡片可查看核验依据。</p>',
+        '<div class="summary"><b>8 W22 · 文献归约</b><b>4 D · 哑铃验证</b>'
+        '<b>4 Θ proofs · 三路验证</b></div></aside>']
     for key, caption, count in filters:
         checked = ' checked' if key == "all" else ''
         output.append(f'<input type="radio" id="{key}" name="filter"{checked}>'
@@ -76,7 +83,7 @@ def gallery(rows, cross):
     output.append('<section aria-label="Cores / 核心">')
     for row in rows:
         k = row["case"]
-        classes = [k[0], "w22" if row["w22"] else ("proof" if k in TARGETS else "listed")]
+        classes = [k[0], "w22" if row["w22"] else ("proof" if k in TARGETS else "theta")]
         if k in cross:
             classes.append("check")
         x, y = row["wedge"]
@@ -87,6 +94,8 @@ def gallery(rows, cross):
                    '<p>Wedge test / 共点双圈条件 &nbsp; ' + lobes + '</p>']
         for name, part in zip("AB", row["parts"]):
             output.append(f'<p><b>{name}</b> &nbsp; <code>{", ".join(map(str,part))}</code></p>')
+        if k in DETAILS:
+            output.append(f'<p>{DETAILS[k]}</p>')
         if k in TARGETS:
             output.append('<table><thead><tr><th>After splice / 剪接后</th><th>Count / 数量</th>'
                           '<th>Middle edges / 中间边号</th></tr></thead><tbody>')

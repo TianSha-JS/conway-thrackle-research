@@ -67,7 +67,8 @@ def fresh(row, args, formula):
     cached = None
     if args.cache:
         folder = args.cache.resolve()
-        folder.mkdir(parents=True, exist_ok=True)
+        if not getattr(args, "cache_only", False):
+            folder.mkdir(parents=True, exist_ok=True)
         cached = folder / f"{row['case']}-{row['cnf']}.lrat.gz"
     if cached is not None and cached.exists():
         proof = formula.with_name("proof.lrat")
@@ -75,6 +76,8 @@ def fresh(row, args, formula):
             copy_blocks(src, dst)
         print(f"CACHE READ  {row['case']}  replay required", flush=True)
     else:
+        if getattr(args, "cache_only", False):
+            raise FileNotFoundError(f"No cached proof for {row['case']} / {row['cnf']}")
         proof = solve(args.solver or "cadical", formula, row.get("seed", 0))
     actions = replay(row, formula, proof, args.checker, historical=False)
     if cached is not None and not cached.exists():

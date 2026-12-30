@@ -1,18 +1,28 @@
-"""Order-19 dumbbells. Emit the original sign selectors and check all their orbits."""
+"""Order-19 dumbbells and T07. Emit the original sign selectors and check all their orbits."""
 from itertools import product
 import json
 from .dumbbells19 import TARGETS
+from .theta19 import BRIDGE, actions as theta_actions
 
 
 def selectors(case, inputs):
-    assert case.name in TARGETS
     p, q, k = case.dims
-    right = p + k
-    yield (inputs["s", p, right - 1],)
-    if p != q:
-        return
-    pairs = [(inputs["s", i, right+i], inputs["s", p-1-i, right+p-1-i])
-             for i in range(p//2)]
+    if case.name == BRIDGE:
+        assert (p, q, k) == (6, 6, 8)
+        yield (inputs["s", 12, 19],)
+        # The first edges of the two short paths share a vertex. Pair each
+        # first edge with the opposite path's last edge, as in the archived CNF.
+        pairs = [(inputs["s", 0, 11], -inputs["s", 5, 6]),
+                 (inputs["s", 1, 7], -inputs["s", 4, 10]),
+                 (inputs["s", 2, 8], -inputs["s", 3, 9])]
+    else:
+        assert case.name in TARGETS
+        right = p + k
+        yield (inputs["s", p, right - 1],)
+        if p != q:
+            return
+        pairs = [(inputs["s", i, right+i], inputs["s", p-1-i, right+p-1-i])
+                 for i in range(p//2)]
     for j, (u, v) in enumerate(pairs):
         for signs in product((1, -1), repeat=j):
             # If earlier pairs agree, prohibit (-,+) at this position.
@@ -21,6 +31,9 @@ def selectors(case, inputs):
 
 def edge_actions(case):
     """Construct the group on oriented chains, verify incidence and both rotations."""
+    if case.name == BRIDGE:
+        yield from theta_actions(case)
+        return
     p, q, k = case.dims
     edges, rotations = case.make()
     for back, swap in product((0, 1), range(1 + (p == q))):

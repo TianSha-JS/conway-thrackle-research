@@ -1,63 +1,69 @@
-# 康威缠绕图猜想 · 四种 19 点哑铃图的排除验证
+# 康威缠绕图猜想 · 至多 19 点的二分图
 
-[English](README.md) · **简体中文**　|　[数学论证](proofs/dumbbells.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [八份证明](certificates/DUMBBELLS19.md) · [核验记录](RESULTS.zh-CN.md)
+[English](README.md) · **简体中文**　|　[16 项清单](certificates/CASES19.md) · [数学论证](proofs/thetas.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [核验记录](RESULTS.zh-CN.md)
 
-**TianSha**　·　**v0.4**　·　[源码可用 · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.5**　·　[源码可用 · MITNC-1.0](LICENSE)
 
-在平面缠绕画法中，相邻边只在公共端点相遇，其他每对边恰好横穿一次。v0.4 给出四种 **19 点、20 边**哑铃图不能这样画的计算机辅助证明。这里 $D(p,q,k)$ 表示两个不共点的圈，圈长分别为 $p,q$，中间用一条长为 $k$ 的路连接。长度均按边计。
+在平面缠绕画法中，相邻边只在公共端点相遇，独立边恰好横穿一次。项目的计算机辅助论证在下述前提下得到 **任何至多 19 个顶点的有限简单二分缠绕图，都满足边数不超过顶点数**。结论不涵盖所有 19 点非二分图。一般猜想仍未解决。
 
-| v0.3 编号 | 构型与示意图 | 需要核验的 17 点短图 | 目标证明的 LRAT 动作数 |
-|---|---|---|---:|
-| D01 | [D(6,6,8)](diagrams/19/d_6_6_8.svg) | D(6,6,6) | 2,684,129 |
-| D02 | [D(6,8,6)](diagrams/19/d_6_8_6.svg) | D(6,6,6)、D(6,8,4) | 2,695,379 |
-| D03 | [D(6,10,4)](diagrams/19/d_6_10_4.svg) | D(6,8,4)、D(6,10,2) | 2,630,343 |
-| D05 | [D(8,8,4)](diagrams/19/d_8_8_4.svg) | D(6,8,4)、D(8,8,2) | 2,758,911 |
+**源码版**。v0.5 提供枚举、公式生成与审计程序、证明检查器、历史摘要及离线图册。读者可在本机生成证明，无需旧版本、原始 LRAT 分卷或私人数据。
 
-## 一条命令核验四项
+**发布前检查**。分类重建、两条路线的输入审计、Lean 编译和 75 项测试均已通过。独立路线的 100 个输入已包含常规路线的 31 个。原研究曾逐份核验历史证明。本次 v0.5 验收未运行 SAT 求解，也未回放 LRAT 证明。
 
-完整下载并解压本版仓库。准备好 **64 位 Python 3.12** 和 **[Lean 4.36.0（含 Lake）](https://github.com/leanprover/lean4/releases/tag/v4.36.0)**，确保终端能运行 `lake`。在含有 `reproduce.py` 的可写目录运行
+## 先看 16 种构型
+
+| 排除依据 | 构型编号 | 数量 |
+|---|---|---:|
+| [文献 W22 及倍增引理](REFERENCES.zh-CN.md) | W01–W03、D04、D06、T01–T03 | 8 |
+| [v0.4 哑铃图](proofs/dumbbells.zh-CN.md) | D01、D02、D03、D05 | 4 |
+| [v0.5 三路图](proofs/thetas.zh-CN.md) | T04、T05、T06、T07 | 4 |
+
+这三组互不重复。D06 和 T02 的历史交叉核验已计在第一组。把结论推广到 **至多** 19 点，还要使用至多 18 点的二分图结论（下称 H18）。[独立路线](verification/README.zh-CN.md)可以自行求解这些外部前提涉及的候选。
+
+[总图](diagrams/19/index.svg) · [离线筛选图册](diagrams/19/index.html) · [为何恰有 16 种](proofs/nineteen.zh-CN.md)
+
+## 本版新增的四个三路图
+
+![T05，长度分别为 4、6、10 的三条路连接同一对端点](diagrams/19/t_4_6_10.svg)
+
+$\Theta(a,b,c)$ 表示同一对端点之间三条内部顶点互不相交的路。长度按边计。图中颜色标出两个顶点组，数字是顶点编号，仅表示连接关系。
+
+| 图 | 覆盖方式 | 目标输入 | 历史 LRAT 动作数 |
+|---|---|---:|---:|
+| [T04 · Θ(4,4,12)](diagrams/19/t_4_4_12.svg) | 978 种状态归为 251 个代表 | 6 | 21,437,103 |
+| [T05 · Θ(4,6,10)](diagrams/19/t_4_6_10.svg) | 978 种状态归为 502 个代表 | 10 | 41,730,557 |
+| [T06 · Θ(4,8,8)](diagrams/19/t_4_8_8.svg) | 978 种状态归为 251 个代表 | 4 | 18,385,948 |
+| [T07 · Θ(6,6,8)](diagrams/19/t_6_6_8.svg) | 14 个剪接位置、36 个交号代表 | 1 | 15,257,147 |
+
+T07 所需的两个 17 点短图单独求解。其余三项直接排除。[分片清单](certificates/THETAS19.md)列出输入编号和检查方式。历史动作数包含删除操作，新求解的证明长度允许不同。
+
+## 在自己的电脑上复现
+
+在解压后的项目根目录运行。先用 **64 位 Python 3.12** 复现分类及检查输入。这两条命令只用标准库，不求解。
 
 ~~~sh
-python -B reproduce.py --dumbbells19
+python -B reproduce.py --classify19
+python -B reproduce.py --audit19
 ~~~
 
-工具链装好后可以离线运行。只用 Python 和 Lean 标准库，无需另取原始证明、下载旧版本、安装 SAT 求解器或运行整个 17 点、18 点实验。**无参数运行只会复现分类。**
+求解另需 **[Lean 4.36.0 和 Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0)**、**[CaDiCaL 2.1.2](https://github.com/arminbiere/cadical)**。安装好工具链后可以离线运行。程序不下载证明。以下两种路线任选其一。
 
-先检查四份 17 点证明，再检查四份 19 点证明。确认进程正常退出，退出码为 0，且最后一行为
+**复现原论证**。假定 H18 和文献 W22，依次重算 6 个支撑输入、4 个哑铃图输入和 21 个三路图输入。每份都要通过独立 LRAT 检查器。
 
-~~~text
-DUMBBELLS 19 PASS  4 support + 4 target proofs  19582879 checked actions
+~~~sh
+python -B reproduce.py --bipartite19 --cache proof-cache
 ~~~
 
-下载约 **2.92 GB**。装好工具后，建议预留 **10 GB** 空间用于压缩包、解压、编译与逐项临时文件。建议使用现代 64 位处理器、8 至 16 GB 内存和固态硬盘，无需独立显卡。这是规划建议，未测最低配置。在 Windows 11、Ryzen 9 9950X3D、32 GB 内存、NVMe 固态硬盘的参考机上，干净副本实测 **4 分 55 秒**，含编译、公式审计和回放，不含下载和安装工具。详见[核验记录](RESULTS.zh-CN.md)。[复现指南](verification/README.zh-CN.md)另列出逐项检查、故障排查和重新求解的命令。
+**独立重算全部二分候选**。从低阶开始重算，并直接求解上表中归入 W22 的八项。此路线计算量更大，尚无整套成功运行记录。若任何输入未通过，不能据此宣称独立验证完成。
 
-## 为什么八份证明就够了
+~~~sh
+python -B reproduce.py --independent19 --cache proof-cache
+~~~
 
-![D01 的两个六圈与八边连接路，圈上的点按二分组着色](diagrams/19/d_6_6_8.svg)
+可先试 `python -B reproduce.py --bipartite19 --only t_4_4_12-g03`。常规路线建议准备现代 64 位处理器、16–32 GB 内存和至少 60 GB 可用 SSD 空间。独立路线建议预留 150 GB 以上并监测余量。按小时至多日规划，未测最低配置。中断后重用同一缓存目录，已保存的证明仍须检查。详见[操作步骤、预期输出与失败处理](verification/README.zh-CN.md)。
 
-以 D01 为例，若能把连续三条边剪接成一条边并保持缠绕条件，就会得到更短的图。剪接任一六圈会得到不可能存在的四圈，剪接中间的连接路会得到 D(6,6,6)。因此原图的每个剪接位置都必须出现至少一处相交次数错误。上图仅表示连接关系。
+## 如何判断证据
 
-四种图共 [56 个剪接位置](certificates/windows19.json)。其中 16 个产生四圈，可用闭曲线交点的奇偶性排除。其余 40 个只会得到表中的四种 17 点短图。仓库附带它们的直接证明和四份目标证明。程序重建逻辑公式，核对剪接及对称性条件，再由源码编译出的检查器逐步验证每份 LRAT 推导直至得到空子句。
-
-这四项不依赖文献归约 W22 或整个低阶结论。[几何到逻辑公式的论证](proofs/dumbbells.zh-CN.md)仍需人工审阅。[Lean 的检查范围](lean/README.md)包括离散参数定理和证明检查器的核心逻辑，未覆盖全部几何推导。
-
-## 在 16 项分类中的位置
-
-[逐案清单](certificates/CASES19.md) · [总图](diagrams/19/index.svg) · [离线筛选图册](diagrams/19/index.html) · [分类论证](proofs/nineteen.zh-CN.md)
-
-[W22 文献归约](REFERENCES.zh-CN.md)覆盖八项，其中包括另外两个哑铃图 D04 和 D06。连同本版四项，16 个二分候选中共覆盖 **12 项**，包括全部六个哑铃图。D06 和 T02 的旧交叉核验均已计入 W22。T04 至 T07 四个三路图在本版仍只列出。因此本版未证明所有 19 点二分图都满足猜想，也未解决一般猜想。
-
-| 其他用途 | 在根目录运行 |
-|---|---|
-| 只复现 16 项分类与图册，用 Python 标准库 | `python -B reproduce.py --classify19` |
-| 导出到新目录 | `python -B reproduce.py --classify19 --out runs/census19` |
-| 仅重建和审计八份公式 | `python -B -m verification audit --dumbbells19` |
-| 可选，用 CaDiCaL 2.1.2 重新求解并回放八份证明 | `python -B reproduce.py --fresh-dumbbells19 --cache proof-cache` |
-
-保留 [v0.2 的 18 点论证](proofs/eighteen.zh-CN.md)和 [v0.1 的 17 点论证](proofs/README.zh-CN.md)，以及各自的[复现流程](verification/README.zh-CN.md)。这两条完整低阶路线需要另外运行。
-
-## 署名与许可
-
-引用请注明 **TianSha，Conway Thrackle Research — Four 19-Vertex Dumbbells，v0.4，2026** 及所用构型编号。见 [CITATION.cff](CITATION.cff)。研究整理、编程和文稿使用了 AI 辅助，包括 Codex。未经同行评议，不主张优先权。
-
-自有代码、文稿和数据沿用 [MITNC-1.0（No Claude）](LICENSE)。因许可对使用者有限制，本项目标为源码可用。以英文许可全文为准。
+- [历史结果](RESULTS.zh-CN.md)和 [SHA256SUMS](SHA256SUMS)可用于核对输入及记录。仅核对摘要或完成分类不能证明不可满足。
+- [Lean](lean/README.md)检查离散清单、带前提的推理和证明检查器核心逻辑。真实画法到布尔公式的必要性、程序实现和运行环境仍需审阅。
+- 早期版本的[17 点](proofs/README.zh-CN.md)、[18 点](proofs/eighteen.zh-CN.md)和[哑铃图记录](certificates/DUMBBELLS19.md)保留在项目中。引用请见 [CITATION.cff](CITATION.cff)。

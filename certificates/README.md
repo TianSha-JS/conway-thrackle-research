@@ -2,9 +2,17 @@
 
 [19](CASES19.md) · [17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
 
-## Four new dumbbells · 本版四个哑铃图
+## Four theta graphs · 四个三路图
 
-[Eight proof streams / 八份证明](DUMBBELLS19.md) · [Inputs / 输入](dumbbells19.json) · [56 windows / 56 个剪接位置](windows19.json)
+[Shard index / 分片表](THETAS19.md) · [Inputs / 输入](thetas19.json) · [Orbits / 轨道](poles19.json)
+
+For T04–T06, `poles19.json` stores the physical labels, 27 input columns, base and wire hashes, sorted representative strings and half-open slices. The driver reconstructs the states first. The 21 records in `thetas19.json` use independent stream IDs. The T07 record names the base, splice and final digests. Seeds identify the original solver choices. New proofs may differ in size, digest and action count.
+
+T04 至 T06 的端点表包含边号、27 列输入、基础式及变量表摘要、有序代表和左闭右开区间。驱动程序从头重建状态。21 个目标输入各有独立的证明编号。T07 另记录四边前缀、剪接和最终输入摘要。新求解器可产生不同的证明长度、摘要和动作数。
+
+## v0.4 dumbbells · 四个哑铃图
+
+[Eight inputs / 八份输入](DUMBBELLS19.md) · [Inputs / 输入](dumbbells19.json) · [56 windows / 56 个剪接位置](windows19.json)
 
 The file `dumbbells19.json` pins each input and proof. `single` is the four-edge prefix, `wires` the variable map, `splice` the result of adding 966 clauses and `cnf` the final input after symmetry selection. `smaller=17` records the order used for shortening. All four actual dependencies have `smaller=0` in L17. Each window stores three zero-based edge IDs, the two removed vertices, the new edge, sorted cycle lengths followed by the link length, and the resulting case or C4.
 
@@ -18,9 +26,9 @@ The file `dumbbells19.json` pins each input and proof. `single` is the four-edge
 
 ## Order 17 · 17 点
 
-[L17.json](L17.json) preserves the original 49-row ledger byte for byte. [receipts.json](receipts.json) extracts the action counts, clause counts, encoding choices, digests and acceptance status from the historical reports without distributing machine paths. [D(6,6,6)](d_6_6_6/README.md) contains a full proof. Three additional direct proofs accompany v0.4. The remaining 45 streams are outside this release.
+[L17.json](L17.json) preserves the original 49-row ledger byte for byte. [receipts.json](receipts.json) extracts the action counts, clause counts, encoding choices, digests and acceptance status from the historical reports without distributing machine paths. [D(6,6,6)](d_6_6_6/README.md) is a direct input example. v0.5 includes no historical LRAT files.
 
-[L17.json](L17.json) 原样保留 49 项清单。[receipts.json](receipts.json) 提取原报告中的动作数、子句数、编码、摘要及接受状态，去掉了机器路径。[D(6,6,6)](d_6_6_6/README.md) 附完整证明，v0.4 另附三份直接证明，其余 45 份没有打包。
+[L17.json](L17.json) 原样保留 49 项清单。[receipts.json](receipts.json) 提取原报告中的动作数、子句数、编码、摘要及接受状态，去掉了机器路径。[D(6,6,6)](d_6_6_6/README.md) 是一个直接输入示例。v0.5 不随附原始证明。
 
 | Field 字段 | Meaning 含义 |
 |---|---|
@@ -39,9 +47,9 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 
 ## Order 18 and the induction · 18 点与逐层归纳
 
-[L18.json](L18.json) preserves the historical roster. Its 51 records with local proofs can be joined to [receipts18.json](receipts18.json) by case ID. The remaining three carry the mode `W22` and two cycle lengths. [additional18.json](additional18.json) supplies fresh solver recipes for those same three IDs. [through16.json](through16.json) gives all 188 lower-order inputs. These two new files contain input digests only. See [W(6,13)](w_6_13/README.md) for the additional bundled proof.
+[L18.json](L18.json) preserves the historical roster. Its 51 records with local proofs can be joined to [receipts18.json](receipts18.json) by case ID. The remaining three carry the mode `W22` and two cycle lengths. [additional18.json](additional18.json) supplies fresh solver recipes for those same three IDs. [through16.json](through16.json) gives all 188 lower-order inputs. These two new files contain input digests only. See [W(6,13)](w_6_13/README.md) for a worked example.
 
-[L18.json](L18.json) 原样保留历史清单。51 项本地证明对应 [receipts18.json](receipts18.json)，按编号关联。其余三项记为 `W22` 和倍增所得的两个圈长。[additional18.json](additional18.json) 为相同三个编号补充新输入。[through16.json](through16.json) 列出至多 16 点的 188 个输入。这两份新清单只记录输入信息。新增的完整随附证明见 [W(6,13)](w_6_13/README.md)。
+[L18.json](L18.json) 原样保留历史清单。51 项本地证明对应 [receipts18.json](receipts18.json)，按编号关联。其余三项记为 `W22` 和倍增所得的两个圈长。[additional18.json](additional18.json) 为相同三个编号补充新输入。[through16.json](through16.json) 列出至多 16 点的 188 个输入。这两份新清单只记录输入信息。算例见 [W(6,13)](w_6_13/README.md)。
 
 | Field 字段 | Order 18 · 18 点的含义 |
 |---|---|
@@ -51,6 +59,6 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 | `gzip`, `wires`, `verified` | Hashes of gzip proof, input definitions and original acceptance record · 压缩证明、变量表和原核验记录摘要 |
 | `seed`, `solver_seconds`, `replay_ms` | Historical seed (0 for default), solver seconds and checker milliseconds · 历史种子（0 代表默认）、求解秒数与回放毫秒数 |
 
-[SHA256SUMS](../SHA256SUMS) checks ten JSON files and 120 ordered parts in nine streams. It provides integrity checking relative to this package. It carries no external signature.
+[SHA256SUMS](../SHA256SUMS) checks twelve JSON files. It provides integrity checking relative to this package. It carries no external signature.
 
-[SHA256SUMS](../SHA256SUMS) 覆盖十个 JSON 文件与九份证明的 120 个分卷，用于核对本版内部一致性，不含外部签名。
+[SHA256SUMS](../SHA256SUMS) 覆盖十二个 JSON 文件，用于核对本版内部一致性，不含外部签名。

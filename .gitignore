@@ -36,5 +36,9 @@ STOP
 *.lrat.gz
 *.wires.json
 replay.txt
-# Two example proofs in numbered parts.
-!/certificates/*/proof.lrat.gz.part*
+# v0.5 is distributed as source only.
+.check19-*/
+/assets/
+*.lrat.gz.part*
+*.lrat.part*
+*.zip
