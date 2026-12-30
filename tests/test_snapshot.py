@@ -142,9 +142,9 @@ class DistributionTests(unittest.TestCase):
         lean = ROOT / "lean"
         cfg = tomllib.loads((lean / "lakefile.toml").read_text(encoding="utf-8"))
         self.assertEqual(cfg["lean_exe"][0]["root"], "MathProof.Thrackle.Replay")
-        self.assertEqual(cfg["version"], "0.5.0")
+        self.assertEqual(cfg["version"], "0.6.0")
         sources = list((lean / "MathProof").glob("Thrackle/*.lean"))
-        self.assertEqual({p.stem for p in sources}, {"Roster", "Stream", "Replay", "Bipartite", "Nineteen", "Dumbbells", "Thetas"})
+        self.assertEqual({p.stem for p in sources}, {"Roster", "Stream", "Replay", "Bipartite", "Nineteen", "Dumbbells", "Thetas", "Bound22"})
         for src in sources + [lean / "MathProof.lean", lean / "Check.lean"]:
             content = src.read_text(encoding="utf-8")
             self.assertNotRegex(content, r"(?m)^\s*(axiom|sorry|admit)\b")

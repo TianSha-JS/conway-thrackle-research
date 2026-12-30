@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 632" width="960" height="632" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif">
+<title id="title">K₄ subdivision  /  K₄ 细分图 · 22 V   ·   24 E</title>
+<desc id="desc">Four branch vertices and eighteen internal vertices. 四个分支点和十八个内点。 Connectivity only. 仅表示连接关系。</desc>
+<rect width="960" height="632" rx="21" fill="#ffffff"/>
+<rect x="1" y="1" width="958" height="630" rx="20" stroke="#c7d9df" stroke-width="2" fill="none"/>
+<rect x="25" y="22" width="74" height="40" rx="9" fill="#102f46"/>
+<text x="62" y="49" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">01a</text>
+<text x="119" y="51" font-size="26" font-weight="700" text-anchor="start" fill="#102f46">K₄ subdivision  /  K₄ 细分图</text>
+<text x="926" y="49" font-size="21" font-weight="700" text-anchor="end" fill="#11677e">22 V   ·   24 E</text>
+<path d="M26 81H934" stroke="#d7e4e8" stroke-width="2"/>
+<g id="graph" data-plate="k4" data-view="full">
+<line data-edge="A-01" data-chain="0" data-state="kept" x1="88" y1="522" x2="284" y2="522" stroke="#11677e" stroke-width="5"/>
+<line data-edge="01-02" data-chain="0" data-state="kept" x1="284" y1="522" x2="480" y2="522" stroke="#11677e" stroke-width="5"/>
+<line data-edge="02-03" data-chain="0" data-state="kept" x1="480" y1="522" x2="676" y2="522" stroke="#11677e" stroke-width="5"/>
+<line data-edge="03-B" data-chain="0" data-state="kept" x1="676" y1="522" x2="872" y2="522" stroke="#11677e" stroke-width="5"/>
+<line data-edge="A-04" data-chain="1" data-state="kept" x1="88" y1="522" x2="186" y2="423" stroke="#11677e" stroke-width="5"/>
+<line data-edge="04-05" data-chain="1" data-state="kept" x1="186" y1="423" x2="284" y2="323" stroke="#11677e" stroke-width="5"/>
+<line data-edge="05-06" data-chain="1" data-state="kept" x1="284" y1="323" x2="382" y2="224" stroke="#11677e" stroke-width="5"/>
+<line data-edge="06-C" data-chain="1" data-state="kept" x1="382" y1="224" x2="480" y2="124" stroke="#11677e" stroke-width="5"/>
+<line data-edge="A-07" data-chain="2" data-state="kept" x1="88" y1="522" x2="186" y2="477" stroke="#11677e" stroke-width="5"/>
+<line data-edge="07-08" data-chain="2" data-state="kept" x1="186" y1="477" x2="284" y2="431" stroke="#11677e" stroke-width="5"/>
+<line data-edge="08-09" data-chain="2" data-state="kept" x1="284" y1="431" x2="382" y2="386" stroke="#11677e" stroke-width="5"/>
+<line data-edge="09-D" data-chain="2" data-state="kept" x1="382" y1="386" x2="480" y2="340" stroke="#11677e" stroke-width="5"/>
+<line data-edge="B-10" data-chain="3" data-state="kept" x1="872" y1="522" x2="774" y2="423" stroke="#11677e" stroke-width="5"/>
+<line data-edge="10-11" data-chain="3" data-state="kept" x1="774" y1="423" x2="676" y2="323" stroke="#11677e" stroke-width="5"/>
+<line data-edge="11-12" data-chain="3" data-state="kept" x1="676" y1="323" x2="578" y2="224" stroke="#11677e" stroke-width="5"/>
+<line data-edge="12-C" data-chain="3" data-state="kept" x1="578" y1="224" x2="480" y2="124" stroke="#11677e" stroke-width="5"/>
+<line data-edge="B-13" data-chain="4" data-state="kept" x1="872" y1="522" x2="774" y2="477" stroke="#11677e" stroke-width="5"/>
+<line data-edge="13-14" data-chain="4" data-state="kept" x1="774" y1="477" x2="676" y2="431" stroke="#11677e" stroke-width="5"/>
+<line data-edge="14-15" data-chain="4" data-state="kept" x1="676" y1="431" x2="578" y2="386" stroke="#11677e" stroke-width="5"/>
+<line data-edge="15-D" data-chain="4" data-state="kept" x1="578" y1="386" x2="480" y2="340" stroke="#11677e" stroke-width="5"/>
+<line data-edge="C-16" data-chain="5" data-state="kept" x1="480" y1="124" x2="480" y2="178" stroke="#11677e" stroke-width="5"/>
+<line data-edge="16-17" data-chain="5" data-state="kept" x1="480" y1="178" x2="480" y2="232" stroke="#11677e" stroke-width="5"/>
+<line data-edge="17-18" data-chain="5" data-state="kept" x1="480" y1="232" x2="480" y2="286" stroke="#11677e" stroke-width="5"/>
+<line data-edge="18-D" data-chain="5" data-state="kept" x1="480" y1="286" x2="480" y2="340" stroke="#11677e" stroke-width="5"/>
+<circle data-vertex="A" data-state="kept" cx="88" cy="522" r="20" fill="#f9b43d" stroke="#102f46" stroke-width="3"/>
+<text x="88" y="529" font-size="20" font-weight="700" text-anchor="middle" fill="#102f46">A</text>
+<circle data-vertex="B" data-state="kept" cx="872" cy="522" r="20" fill="#f9b43d" stroke="#102f46" stroke-width="3"/>
+<text x="872" y="529" font-size="20" font-weight="700" text-anchor="middle" fill="#102f46">B</text>
+<circle data-vertex="C" data-state="kept" cx="480" cy="124" r="20" fill="#f9b43d" stroke="#102f46" stroke-width="3"/>
+<text x="480" y="131" font-size="20" font-weight="700" text-anchor="middle" fill="#102f46">C</text>
+<circle data-vertex="D" data-state="kept" cx="480" cy="340" r="20" fill="#f9b43d" stroke="#102f46" stroke-width="3"/>
+<text x="480" y="347" font-size="20" font-weight="700" text-anchor="middle" fill="#102f46">D</text>
+<circle data-vertex="01" data-state="kept" cx="284" cy="522" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="284" y="527" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">01</text>
+<circle data-vertex="02" data-state="kept" cx="480" cy="522" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="480" y="527" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">02</text>
+<circle data-vertex="03" data-state="kept" cx="676" cy="522" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="676" y="527" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">03</text>
+<circle data-vertex="04" data-state="kept" cx="186" cy="423" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="186" y="428" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">04</text>
+<circle data-vertex="05" data-state="kept" cx="284" cy="323" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="284" y="328" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">05</text>
+<circle data-vertex="06" data-state="kept" cx="382" cy="224" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="382" y="229" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">06</text>
+<circle data-vertex="07" data-state="kept" cx="186" cy="477" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="186" y="482" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">07</text>
+<circle data-vertex="08" data-state="kept" cx="284" cy="431" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="284" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">08</text>
+<circle data-vertex="09" data-state="kept" cx="382" cy="386" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="382" y="391" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">09</text>
+<circle data-vertex="10" data-state="kept" cx="774" cy="423" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="774" y="428" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">10</text>
+<circle data-vertex="11" data-state="kept" cx="676" cy="323" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="676" y="328" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">11</text>
+<circle data-vertex="12" data-state="kept" cx="578" cy="224" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="578" y="229" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">12</text>
+<circle data-vertex="13" data-state="kept" cx="774" cy="477" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="774" y="482" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">13</text>
+<circle data-vertex="14" data-state="kept" cx="676" cy="431" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="676" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">14</text>
+<circle data-vertex="15" data-state="kept" cx="578" cy="386" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="578" y="391" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">15</text>
+<circle data-vertex="16" data-state="kept" cx="480" cy="178" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="480" y="183" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">16</text>
+<circle data-vertex="17" data-state="kept" cx="480" cy="232" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="480" y="237" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">17</text>
+<circle data-vertex="18" data-state="kept" cx="480" cy="286" r="15" fill="#ffffff" stroke="#11677e" stroke-width="3"/>
+<text x="480" y="291" font-size="15" font-weight="700" text-anchor="middle" fill="#11677e">18</text>
+</g>
+<rect x="17" y="565" width="926" height="52" rx="12" fill="#f1f6f7"/>
+<text x="35" y="598" font-size="19" font-weight="600" text-anchor="start" fill="#102f46">6 chains × 4 edges  /  六条链各长四</text>
+<circle cx="495" cy="591" r="10" fill="#f9b43d" stroke="#102f46" stroke-width="2"/>
+<circle cx="715" cy="591" r="9" fill="#ffffff" stroke="#11677e" stroke-width="2"/>
+<text x="530" y="598" font-size="18" font-weight="600" text-anchor="start" fill="#46677a">Branch  /  分支点</text>
+<text x="750" y="598" font-size="18" font-weight="600" text-anchor="start" fill="#46677a">Internal  /  内点</text>
+</svg>

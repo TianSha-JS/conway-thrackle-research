@@ -20,6 +20,8 @@ jobs:
           if git ls-files | grep -Ei '\.(lrat|cnf|exe|zip)(\.|$)|(^|/)(assets|proof-cache)/'; then exit 1; fi
       - name: Rebuild classifications and compare diagrams
         run: python -B -S reproduce.py --classify19 --out runs/census19
+      - name: Verify both order-22 subgraphs and four diagrams
+        run: python -B -S reproduce.py --classify22 --out runs/census22
       - name: Audit source inputs and full order-19 coverage without solving
         run: python -B -S reproduce.py --audit19
       - name: Audit the two direct cross-checks
@@ -28,6 +30,18 @@ jobs:
         run: |
           python -B -m verification
           python -B -m unittest discover -v
+  bound22:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit 291 general inputs through order 18 plus D05 and four T06 shards
+        run: python -B -S reproduce.py --audit22
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 25

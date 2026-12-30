@@ -1,23 +1,25 @@
 cff-version: 1.2.0
-message: "Please cite v0.5 and identify the cases used. 引用时请注明 v0.5 和所用的构型。"
-title: "Conway Thrackle Research — Bipartite Thrackles through 19 Vertices"
+message: "Please cite v0.6 and specify the verification route. 引用时请注明 v0.6 及采用的验证路线。"
+title: "Conway Thrackle Research — An Edge Bound for Thrackles up to 22 Vertices"
 type: software
 authors:
   - name: "TianSha"
-version: "0.5.0"
+version: "0.6.0"
 repository-code: "https://github.com/TianSha-JS/conway-thrackle-research"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
   - thrackles
   - topological graph theory
-  - bipartite graphs
+  - edge bounds
   - computer-assisted proofs
   - LRAT
   - Lean
 abstract: >-
-  Source-only distribution for a computer-assisted argument on bipartite
-  thrackles through 19 vertices. Includes 16 diagrams, generators for the
-  four additional theta graphs, finite coverage audits and an LRAT checker.
-  The historical argument uses the lower-order bound and W22. A separate
-  computation targets these cases directly. Geometry requires human review.
-  English and Chinese documentation. Source available under MITNC-1.0.
+  A computer-assisted argument that every finite simple plane thrackle on
+  n <= 22 vertices has at most n + 1 edges. Includes a chain-counting
+  proof, four reproducible diagrams, explicit subgraph embeddings, Lean
+  arithmetic, formula generators and a text LRAT checker. The source-only
+  distribution offers a 296-input independent recomputation route and a
+  105-input route using two published finite results. Geometry requires
+  human review. English and Chinese documentation. Source available under
+  MITNC-1.0.

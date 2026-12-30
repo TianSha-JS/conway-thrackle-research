@@ -1,5 +1,11 @@
 # Evidence files · 证据文件
 
+[22-vertex dependencies, vertex bijections and input counts / 22 点依赖、顶点双射及输入数](BOUND22.md)
+
+The general bound uses the existing twelve JSON ledgers. The two order-22 shapes are regenerated in memory. No precomputed order-22 census is read.
+
+一般边数上界复用现有的 12 份 JSON。两种 22 点构型均在内存中重新生成，无须读取预存的 22 点分类表。
+
 [19](CASES19.md) · [17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
 
 ## Four theta graphs · 四个三路图

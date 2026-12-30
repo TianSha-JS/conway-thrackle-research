@@ -1,4 +1,10 @@
-# Bipartite classification and formula generation · 二分分类与公式生成
+# Graph classification and formula generation · 图的分类与公式生成
+
+[extremes22.py](extremes22.py) checks the order-22 parameters, connected cubic multigraphs and explicit subgraph maps. [atlas22.py](atlas22.py) renders the six original chains for each shape. [extremes.py](../verification/extremes.py) checks endpoints, surviving edges and SVG content. [bound22.py](../verification/bound22.py) orders the proof dependencies.
+
+[22 点分类](extremes22.py)核对数值、连通三正则多重图和子图的具体顶点映射。[绘图程序](atlas22.py)按每型六条原链作图。[图示验证](../verification/extremes.py)核对端点、保留边及 SVG 内容。[上界驱动程序](../verification/bound22.py)按证明依赖安排各项检查。
+
+## Order 19 · 19 点
 
 [Order 19](../proofs/nineteen.md) · [19 点论证](../proofs/nineteen.zh-CN.md) · [Classifier / 分类核验](../verification/classification.py) · [CNF / 公式](../verification/formula.py)
 

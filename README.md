@@ -1,69 +1,58 @@
-# Conway's thrackle conjecture · Bipartite graphs through 19 vertices
+# Conway’s thrackle conjecture · An edge bound through 22 vertices
 
-**English** · [简体中文](README.zh-CN.md)　|　[16 cases](certificates/CASES19.md) · [Argument](proofs/thetas.md) · [Reproduction](verification/README.md) · [Evidence](RESULTS.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Proof](proofs/bound22.md) · [Reproduction](verification/README.md) · [Dependencies](certificates/BOUND22.md) · [Evidence](RESULTS.md)
 
-**TianSha**　·　**v0.5**　·　[Source available · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.6**　·　[Source available · MITNC-1.0](LICENSE)
 
-In a plane thrackle, adjacent edges meet only at their common endpoint and independent edges cross exactly once. Under the premises below, the computer-assisted argument gives **at most as many edges as vertices in every finite simple bipartite thrackle on at most 19 vertices**. Non-bipartite graphs of order 19 lie outside this conclusion. The general conjecture remains open.
+**Theorem**　In a finite simple plane thrackle on at most 22 vertices, the number of edges exceeds the number of vertices by at most one.
 
-**Source distribution.** This version ships the enumeration, formula generators, auditors, checker, historical digests and offline diagrams. You can generate proofs locally without earlier downloads, LRAT volumes or private files.
+$$
+n\le 22\quad\Longrightarrow\quad m\le n+1.
+$$
 
-**Release checks.** The classification, both input audits (31 and 100 inputs), Lean build and 75 tests passed. The two audits overlap. The historical proofs were checked individually during research. The v0.5 release checks did not run a SAT solver or replay LRAT proofs.
+Here $n$ counts vertices and $m$ counts edges. In a thrackle, adjacent edges meet only at their common endpoint and independent edges cross exactly once. The bound includes non-bipartite and disconnected graphs. Conway’s conjecture asks for $m\le n$. This result leaves $m=n+1$ open. The general conjecture remains unresolved.
 
-## The 16 candidates
+## Why only two shapes remain
 
-| Basis for exclusion | IDs | Count |
-|---|---|---:|
-| [W22 and doubling lemmas](REFERENCES.md) | W01–W03, D04, D06, T01–T03 | 8 |
-| [v0.4 dumbbells](proofs/dumbbells.md) | D01, D02, D03, D05 | 4 |
-| [v0.5 theta graphs](proofs/thetas.md) | T04, T05, T06, T07 | 4 |
+With at least two extra edges, take a connected leafless core and count the maximal chains through degree-two vertices. Deleting a longest chain leaves one extra edge. By [the general bound through order 18](proofs/eighteen.md) at least 20 edges survive. The core has at most 24 edges and at most six chains. This forces exactly six chains, each four edges long. Only two patterns connect the four branch vertices.
 
-These groups are disjoint. Two historical cross-checks, D06 and T02, already belong to the first group. The conclusion **through** order 19 also uses the bipartite bound through order 18, called H18 here. The [independent route](verification/README.md) targets all relevant cases directly.
+| 22 vertices, 24 edges | Delete the dashed chain and its three internal vertices · 19 vertices, 20 edges |
+|:---:|:---:|
+| ![Each edge of K4 becomes a path of four edges](diagrams/22/k4.svg) | ![Deleting AB exposes the theta graph T06](diagrams/22/k4-t06.svg) |
+| **First shape · Subdivision of K₄** | Delete AB to get [T06 · Θ(4,8,8)](proofs/thetas.md) |
+| ![Two doubled pairs and a matching, each edge subdivided](diagrams/22/double.svg) | ![Deleting BD exposes the dumbbell D05](diagrams/22/double-d05.svg) |
+| **Second shape · Two doubled pairs** | Delete BD to get [D05 · D(8,8,4)](proofs/dumbbells.md) |
 
-[Overview](diagrams/19/index.svg) · [Filterable offline gallery](diagrams/19/index.html) · [Derivation of the 16 candidates](proofs/nineteen.md)
+The diagrams show adjacency only. Both endpoints of the deleted chain remain. A thrackle drawing would restrict to a drawing of the indicated subgraph, contradicting the respective exclusions. The [proof](proofs/bound22.md) includes larger figures and the [vertex maps](certificates/BOUND22.md) identify every surviving edge.
 
-## Four theta graphs added in this version
+## Reproduce from source
 
-![T05 with paths of lengths 4, 6 and 10 between two poles](diagrams/19/t_4_6_10.svg)
+Extract this source tree in a writable directory. No older download, private file or original proof volume is needed. Install the tools separately. Once installed they can run offline. Start in the directory containing `reproduce.py`.
 
-$\Theta(a,b,c)$ consists of three internally disjoint paths between the same poles. Lengths count edges. The diagrams show abstract adjacency, the two color classes and vertex numbers. They make no claim about crossing orders.
-
-| Graph | Coverage | Target inputs | Historical LRAT actions |
-|---|---|---:|---:|
-| [T04 · Θ(4,4,12)](diagrams/19/t_4_4_12.svg) | 978 states, 251 orbits | 6 | 21,437,103 |
-| [T05 · Θ(4,6,10)](diagrams/19/t_4_6_10.svg) | 978 states, 502 orbits | 10 | 41,730,557 |
-| [T06 · Θ(4,8,8)](diagrams/19/t_4_8_8.svg) | 978 states, 251 orbits | 4 | 18,385,948 |
-| [T07 · Θ(6,6,8)](diagrams/19/t_6_6_8.svg) | 14 splice positions, 36 sign representatives | 1 | 15,257,147 |
-
-T07 also requires two direct order-17 inputs. The other three are direct exclusions. The [shard index](certificates/THETAS19.md) lists the individual cases. Historical action counts include deletions. Fresh proofs may have other lengths.
-
-## Reproduce locally
-
-Use a writable copy of the repository and **64-bit Python 3.12**. Run from its root. Classification and formula audits use only the standard library and do not start a solver.
+**Inspect the classification and inputs.** Use 64-bit Python 3.12 with the standard library. The first command recovers both shapes, both subgraphs and the four diagrams. The second rebuilds and audits all 296 formulas. Neither starts a solver.
 
 ~~~sh
-python -B reproduce.py --classify19
-python -B reproduce.py --audit19
+python -B reproduce.py --classify22
+python -B reproduce.py --audit22
 ~~~
 
-Solving also needs **[Lean 4.36.0 with Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0)** and **[CaDiCaL 2.1.2](https://github.com/arminbiere/cadical)**. Once installed, the tools can run offline. No proof downloads are required. Choose one route.
-
-**Reproduce the original argument.** Assume H18 and the cited W22 result. Solve six support inputs, four dumbbell inputs and 21 theta inputs. Each proof must pass independent LRAT replay.
+**Recompute every finite premise.** Add [Lean 4.36.0 with Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical). This command builds the checker, regenerates the inputs, solves them and checks each text LRAT proof.
 
 ~~~sh
-python -B reproduce.py --bipartite19 --cache proof-cache
+python -B reproduce.py --independent22 --cache proof-cache
 ~~~
 
-**Recompute all bipartite candidates.** Start with smaller orders and solve all eight W22 cases directly as well. This more expensive route has no completed end-to-end run on record. Any unresolved input leaves the independent verification incomplete.
+| Stage | Inputs | Purpose |
+|---|---:|---|
+| Through 16, then 17 and 18 | 188 + 49 + 54 | General order-18 bound |
+| D05 | 1 | Both smaller supports already occur among the 49 |
+| T06 | 4 | Together cover 978 necessary states |
+| **Total** | **296** | Each requires an accepted proof |
 
-~~~sh
-python -B reproduce.py --independent19 --cache proof-cache
-~~~
+The [guide](verification/README.md) also explains the 105-input route using H16 and W22 from the literature, cache replay, hardware and troubleshooting. The older `--independent19` command covers bipartite graphs only and cannot supply the general bound through order 18.
 
-Try `python -B reproduce.py --bipartite19 --only t_4_4_12-g03` first. Plan for a modern 64-bit CPU, 16–32 GB of RAM and at least 60 GB of free SSD space for the original route. For the independent route allow 150 GB or more and monitor usage. Budget hours to days. Minimum requirements are unmeasured. Repeat with the same cache after interruption. Every cached proof is rechecked. See the [commands, expected output and troubleshooting](verification/README.md).
+**Evidence.** The [records](RESULTS.md) distinguish source checks from historical proofs. Input audits cannot establish unsatisfiability. A successful end-to-end recomputation of all 296 proofs is still unconfirmed. [Lean](lean/README.md) checks discrete implications and the checker core. Review the graph reductions and the geometric necessity of the clauses in the written argument.
 
-## Evidence and scope
+## Earlier results and citation
 
-- [Records](RESULTS.md) and [SHA256SUMS](SHA256SUMS) identify historical inputs and data. Classification and digest checks alone establish no UNSAT result.
-- [Lean](lean/README.md) addresses discrete inventories, conditional implications and the core checker logic. Review of the geometric implications, implementation and execution environment remains necessary.
-- The [order-17](proofs/README.md), [order-18](proofs/eighteen.md) and [dumbbell records](certificates/DUMBBELLS19.md) remain available. See [CITATION.cff](CITATION.cff) for attribution.
+[Order 17](proofs/README.md) · [Order 18](proofs/eighteen.md) · [Bipartite order 19 and the 16 cases](BIPARTITE19.md) · [Offline gallery](diagrams/19/index.html) · [References](REFERENCES.md) · [Citation](CITATION.cff)

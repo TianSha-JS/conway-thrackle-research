@@ -35,7 +35,8 @@ STOP
 *.lrat.gz
 *.wires.json
 replay.txt
-# v0.5 is distributed as source only.
+# Source-only distribution.
+.check22-*/
 .check19-*/
 /assets/
 *.lrat.gz.part*

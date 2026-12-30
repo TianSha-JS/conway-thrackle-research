@@ -1,6 +1,13 @@
-# 至多 19 点二分图的文献与依赖
+# 至多 22 点的文献与依赖
 
 [首页](README.zh-CN.md) · [English](REFERENCES.md) · [19 点论证](proofs/nineteen.zh-CN.md) · [18 点论证](proofs/eighteen.zh-CN.md) · [17 点论证](proofs/README.zh-CN.md)
+
+## v0.6 的一般边数上界
+
+[证明](proofs/bound22.zh-CN.md)使用一般图的 H18 及 [D05](proofs/dumbbells.zh-CN.md)、[T06](proofs/thetas.zh-CN.md) 的排除。删去最长链后可能得到非二分图，故需要一般图的 18 点结论。四圈排除见 [17 点证明](proofs/README.zh-CN.md)的奇偶性论证。
+
+- `--original22` 沿用 Filković 的 H16 及 [18 点第 4 节](proofs/eighteen.zh-CN.md)的三次 W22 倍增归约。W22 限制两个偶圈的长度之和。本文的 22 点上界限制一般图的顶点数。
+- `--independent22` 用 188 项低阶计算及 3 项额外的 18 点计算替代上述有限结果。图形归约、次序与交号子句的几何必要性、分类覆盖仍须审阅。详见[输入对应表](certificates/BOUND22.md)。
 
 ## v0.5 的完整二分分类
 

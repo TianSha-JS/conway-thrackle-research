@@ -1,3 +1,27 @@
+# The edge bound through order 22 · v0.6 evidence
+
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/bound22.md) · [Reproduction](verification/README.md) · [Inputs](certificates/BOUND22.md)
+
+## Source checks for this version
+
+On 30 December 2026, source archives were extracted into separate directories on Windows with 64-bit Python 3.12.9 and Lean 4.36.0. Shared limits were 25% CPU and 8 GiB of committed memory.
+
+| Check | Observation |
+|---|---|
+| Classification and diagrams | 7 labelled assignments in 2 classes, each with 22 vertices and 24 edges. Both deletions match all 20 edges of T06 or D05. Four SVGs regenerated |
+| Input audit | 188 + 49 + 54 + 1 + 4 = 296 inputs passed in 388.47 seconds, including the 105 historical-route inputs |
+| Coverage | The 14 D05 positions use the two smaller graphs 12 and 2 times. All 978 T06 states were covered by 251 representatives in four shards |
+| Lean | The library and text LRAT checker compiled. Six new theorems checked. The last implication retains explicit hypotheses |
+| Regression suite | 88 tests passed, including 13 new ones. Solve and replay control flow used simulated calls |
+
+**The 388.47 seconds cover input reconstruction and audit only.** No SAT solver ran and no historical LRAT was replayed during these release checks. There is no recorded end-to-end acceptance of 296 freshly computed proofs. This timing cannot predict solving time.
+
+## Historical evidence and conditional conclusion
+
+The original general H18 argument uses H16, W22 reductions and 49 + 51 historical checks. The two final exclusions use one D05 proof and four T06 proofs. Both order-17 supports of D05 are in the 49. The two subgraphs leave no new order-22 SAT instance. Historical digests help identify inputs but cannot replace proofs. See the [dependencies](REFERENCES.md) and [six Lean statements](lean/MathProof/Thrackle/Bound22.lean).
+
+The sections below retain the evidence for previous versions. The bipartite H18 needed at order 19 is weaker than the general H18 used here.
+
 # Bipartite cores of order 19 · v0.5 evidence
 
 [Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/thetas.md) · [Shards](certificates/THETAS19.md) · [Fresh runs](verification/README.md)

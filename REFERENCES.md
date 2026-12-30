@@ -1,6 +1,13 @@
-# Sources and dependencies for bipartite graphs through order 19
+# Sources and dependencies through order 22
 
 [Home](README.md) · [简体中文](REFERENCES.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Order 18](proofs/eighteen.md) · [Order 17](proofs/README.md)
+
+## v0.6 · General edge bound
+
+The [proof](proofs/bound22.md) uses general H18 plus the direct exclusions of [D05](proofs/dumbbells.md) and [T06](proofs/thetas.md). The order-18 argument uses connected components of arbitrary graphs. A bound restricted to bipartite graphs would leave a gap in the longest-chain deletion. Four-cycle exclusion follows from parity in [the order-17 proof](proofs/README.md).
+
+- `--original22` keeps Filković’s H16 and the three applications of W22 with doubling in [order 18, §4](proofs/eighteen.md). The number in W22 bounds the sum of two even cycle lengths. The order-22 edge bound proved here concerns the number of vertices of an arbitrary graph.
+- `--independent22` replaces those finite results with 188 lower-order inputs and three further order-18 inputs. This still requires the geometric arguments for the reductions, the order and crossing-sign clauses and the coverage of all cases. [Input map](certificates/BOUND22.md).
 
 ## v0.5 · The complete bipartite split
 

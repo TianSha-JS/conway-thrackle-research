@@ -12,11 +12,13 @@ lake build
 lake env lean Check.lean
 lake build replay
 cd ..
+python -B reproduce.py --classify22 --lean
 python -B reproduce.py --classify19 --lean
 ~~~
 
 | Source 源码 | What it checks 核对范围 |
 |---|---|
+| [Bound22.lean](MathProof/Thrackle/Bound22.lean) | `deletion22`, `tight22`, `uniform22` give the numerical restrictions. `cubic22` classifies multiplicities, `targets22` checks T06 and D05 in the roster and `exclude22` is conditional on H18 for the remainder, the geometric reduction and the two exclusions. · 核对删链计数、等长条件、重数分类与两个目标的清单成员关系。最后推论显式依赖余图的 H18、几何归约和两项排除。 |
 | [Thetas.lean](MathProof/Thrackle/Thetas.lean) | `windows19` counts the 8 + 6 T07 outcomes. `partition19` checks the disjoint 8 + 4 + 4 split. `exclude19` combines three explicit hypotheses. All three compiled under Lean 4.36.0. · 核对 T07 的 14 个剪接结果和 16 项分组。在明确的三个排除前提下推出参数结论。三个定理均已在 Lean 4.36.0 下编译通过。 |
 | [Dumbbells.lean](MathProof/Thrackle/Dumbbells.lean) | `splitD` identifies four new dumbbells. `support` counts shortened graphs. `afterFour` assumes the eight W22 exclusions and the four new exclusions. · 检查四个新增哑铃图及缩短后各图的次数。覆盖定理显式假设八项 W22 和四个新增排除。 |
 | [Nineteen.lean](MathProof/Thrackle/Nineteen.lean) | `inventory19` checks the 64 → 16 → 3 + 6 + 7 counts and distinctness. `member19` characterizes membership. `split19` checks the eight W22 targets. `afterW22` takes their exclusion as an explicit hypothesis. · 计数、去重、参数等价和八项目标的数值条件。最后一个定理显式假设这八项已排除。 |

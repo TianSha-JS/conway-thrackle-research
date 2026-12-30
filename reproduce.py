@@ -1,4 +1,4 @@
-"""Classify, audit, solve and check bipartite cores through order 19 (Python 3.12)."""
+"""Reproduce finite thrackle results, including the n <= 22 edge bound (Python 3.12)."""
 import argparse
 from pathlib import Path
 import shutil
@@ -40,6 +40,14 @@ def find_solver(requested):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--classify22", action="store_true",
+                       help="recover the two extrema, four diagrams and order-19 subgraphs")
+    scope.add_argument("--audit22", action="store_true",
+                       help="audit all 296 inputs for the independent bound, without solving")
+    scope.add_argument("--independent22", action="store_true",
+                       help="solve and replay general H18, D05 and all of T06 (296 inputs)")
+    scope.add_argument("--original22", action="store_true",
+                       help="solve and replay the 105 inputs in the H16 + W22 route")
     scope.add_argument("--bipartite19", action="store_true",
                        help="solve 31 inputs and check the 8 + 4 + 4 split under H18 and W22")
     scope.add_argument("--independent19", action="store_true",
@@ -50,7 +58,7 @@ def main():
                         help="one graph ID, one theta shard, or base, with --bipartite19 or --audit19")
     parser.add_argument("--archive", type=Path, help="optional local historical proofs, read only")
     parser.add_argument("--cache-only", action="store_true",
-                        help="require previously generated proofs in --cache and replay every one")
+                        help="replay previously generated proofs in --cache, fail if missing")
     scope.add_argument("--classify19", action="store_true",
                        help="rebuild the 16-core classification and all figures (default)")
     scope.add_argument("--dumbbells19", action="store_true",
@@ -69,6 +77,20 @@ def main():
     parser.add_argument("--solver", help="explicit path to CaDiCaL")
     parser.add_argument("--cache", type=Path, help="save proofs after replay, recheck them on restart")
     args = parser.parse_args()
+    bound = args.independent22 or args.original22
+    if bound or args.classify22 or args.audit22:
+        if args.audit19 or args.only is not None or args.archive is not None:
+            parser.error("order 22 requires a complete route, without --only, --audit19 or --archive")
+        if not args.classify22 and (args.out or args.lean):
+            parser.error("--out and --lean require a classification")
+        if not bound and (args.cache or args.cache_only or args.solver):
+            parser.error("no proof options in a classification or input audit")
+        if args.cache_only and (not args.cache or args.solver):
+            parser.error("--cache-only requires --cache DIR without --solver")
+        if args.audit22:
+            from verification.bound22 import run22
+            run22(args)
+            return
     new = args.bipartite19 or args.independent19 or args.audit19
     legacy = any((args.sample, args.original, args.through, args.cross19,
                   args.dumbbells19, args.fresh_dumbbells19))
@@ -76,17 +98,17 @@ def main():
         parser.error("--audit19 is for checking new inputs without solver or archives")
     if args.only and (not new or args.independent19):
         parser.error("use --only with --bipartite19 or --audit19")
-    if args.cache_only and (not new or not args.cache or args.solver or args.audit19 or args.archive):
+    if args.cache_only and not bound and (not new or not args.cache or args.solver or args.audit19 or args.archive):
         parser.error("--cache-only requires an order-19 run with --cache DIR and no solver or archive")
     if (args.dumbbells19 or args.sample) and not args.archive:
-        parser.error("v0.5 ships no proofs. Supply --archive DIR or choose a fresh solve.")
+        parser.error("This source distribution ships no proofs. Supply --archive DIR or choose a fresh solve.")
     if args.archive:
         if not (args.bipartite19 or args.dumbbells19 or args.sample) or args.solver or args.cache:
             parser.error("archive mode needs --bipartite19, --dumbbells19 or --sample and no solver or cache")
         args.archive = args.archive.resolve()
         if not args.archive.is_dir():
             parser.error("missing archive directory")
-    classifying = not new and not legacy
+    classifying = not new and not legacy and not bound
     if not classifying and (args.out or args.lean):
         parser.error("--out and --lean apply only to the classification")
     if classifying:
@@ -94,8 +116,12 @@ def main():
             parser.error("Choose --fresh-dumbbells19, --cross19, --original or --through N for solving")
         if args.out is not None and args.out.exists():
             parser.error("--out requires a new directory")
-        from verification.classification import verify as classify
-        classify(args.out, verbose=True)
+        if args.classify22:
+            from verification.extremes import verify as classify
+            classify(args.out)
+        else:
+            from verification.classification import verify as classify
+            classify(args.out, verbose=True)
         if not args.lean:
             return
     if (args.sample or args.dumbbells19) and (args.solver or args.cache):
@@ -110,7 +136,10 @@ def main():
     if classifying:
         run("lake", "build", "MathProof")
         run("lake", "env", "lean", "Check.lean")
-        print("LEAN CLASSIFICATION 19 PASS  inventory19  member19  split19  afterW22")
+        if args.classify22:
+            print("LEAN CLASSIFICATION 22 PASS  tight22  cubic22  exclude22")
+        else:
+            print("LEAN CLASSIFICATION 19 PASS  inventory19  member19  split19  afterW22")
         return
     run("lake", "build", "MathProof", "replay")
     run("lake", "env", "lean", "Check.lean")
@@ -118,8 +147,7 @@ def main():
     if not checker.is_file():
         raise SystemExit("No Lean checker in lean/.lake/build/bin after build")
 
-    if new:
-        from verification.order19 import run19
+    if new or bound:
         args.checker = checker
         if not args.archive and not args.cache_only:
             args.solver = find_solver(args.solver)
@@ -128,7 +156,12 @@ def main():
                 args.cache = ROOT / "proof-cache"
         if args.cache:
             args.cache = args.cache.resolve()
-        run19(args)
+        if bound:
+            from verification.bound22 import run22
+            run22(args)
+        else:
+            from verification.order19 import run19
+            run19(args)
         return
 
     def verify(*action):

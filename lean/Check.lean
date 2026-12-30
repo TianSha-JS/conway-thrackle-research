@@ -51,3 +51,15 @@ set_option pp.proofs false
 #print axioms ThrackleThetas.partition19
 #print ThrackleThetas.exclude19
 #print axioms ThrackleThetas.exclude19
+#print ThrackleBound.deletion22
+#print axioms ThrackleBound.deletion22
+#print ThrackleBound.tight22
+#print axioms ThrackleBound.tight22
+#print ThrackleBound.uniform22
+#print axioms ThrackleBound.uniform22
+#print ThrackleBound.cubic22
+#print axioms ThrackleBound.cubic22
+#print ThrackleBound.targets22
+#print axioms ThrackleBound.targets22
+#print ThrackleBound.exclude22
+#print axioms ThrackleBound.exclude22
