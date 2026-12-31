@@ -14,7 +14,8 @@ BRIDGE = THETAS[-1]
 def paths(case):
     """Trace forward from each outgoing ray. Reject unused edges or a cycle."""
     edges, turns = case.make()
-    assert case.name in THETAS and case.orbit == 1
+    assert ((case.name in THETAS and case.orbit == 1) or
+            (case.name in ("t_3_7_11", "t_3_9_9") and case.orbit == 0))
     unused = set(range(len(edges)))
     result = []
     for start in turns[0]:
@@ -33,7 +34,7 @@ def paths(case):
 
 
 def actions(case):
-    """Return permutations on ALL 20 oriented edges with a common mirror bit."""
+    """Return permutations on all oriented edges with a common mirror bit."""
     edges, turns = case.make()
     chains = paths(case)
     for order in permutations(chains):
@@ -41,12 +42,12 @@ def actions(case):
             continue
         for rev in (False, True):
             perm = [i for arm in order for i in (arm[::-1] if rev else arm)]
-            assert sorted(perm) == list(range(20))
+            assert sorted(perm) == list(range(len(edges)))
             vertex = {}
             for (u, v), j in zip(edges, perm):
                 a, b = edges[j][::-1] if rev else edges[j]
                 assert vertex.setdefault(u, a) == a and vertex.setdefault(v, b) == b
-            assert set(vertex) == set(vertex.values()) == set(range(19))
+            assert set(vertex) == set(vertex.values()) == set(range(case.n))
             flips = set()
             for v, cycle in turns.items():
                 target = turns[vertex[v]]

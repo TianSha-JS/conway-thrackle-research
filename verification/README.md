@@ -1,58 +1,100 @@
-# v0.7 · Reproduce the complete candidate census at order 20
+# v0.8 · Reproduce both direct order-20 theta exclusions from source
 
-[Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/twenty.md) · [19 cases](../certificates/CASES20.md) · [Measurements](../RESULTS.md)
+[Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/thetas20.md) · [29 shards](../certificates/THETAS20.md) · [Census and atlas](census20.md) · [Evidence](../RESULTS.md)
 
-## 1. Setup
+The complete source ZIP contains all project-specific inputs and programs. Install the general tools below. No step downloads the author's proofs or requires Git history, earlier tags or the research workspace.
 
-Extract the complete source ZIP into a separate directory. Open a terminal at the root containing `reproduce.py`. Use 64-bit Python 3.12 with the standard library. Substitute `python3` where necessary. Preserve the directory structure and keep assertions enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`.
+| Goal | Option | Tools |
+|---|---|---|
+| Rebuild the 19-case census and offline atlas | `--classify20` | Python |
+| Rebuild the two bases, coverage and 29 final inputs | `--audit20` | Python |
+| Solve and replay all 29 proofs from scratch | `--thetas20` | Python, Lean, Lake, CaDiCaL |
+| Recheck a complete cache of your own proofs | `--thetas20 --cache DIR --cache-only` | Python, Lean, Lake and the cache |
 
-Classification, rendering and comparison work offline. They require no Python packages, CaDiCaL, Lean, Git history, previous release, external certificate or private directory. For viewing alone, open [diagrams/20/index.html](../diagrams/20/index.html) locally in a browser. No server is required. With JavaScript disabled, use the [static overview](../diagrams/20/index.svg) and [individual figures](../certificates/CASES20.md).
+## 1. Tools and working directory
 
-## 2. One-command verification
+1. Extract to a separate writable directory with room for proof files. Keep the full tree intact. Start a terminal at the root containing `reproduce.py`. Prefer short paths on Windows. Substitute `python3` if appropriate.
+2. Use 64-bit Python 3.12 and the standard library. `-B` suppresses bytecode files and `-S` skips site initialization. Keep assertions enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`. The no-argument entry point still selects order 19 for compatibility.
+3. For replay, install [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0), Lake and native build tools. With elan, preinstall the version in [lean-toolchain](../lean/lean-toolchain). Initial installation may need network access.
+4. For new proofs, install [CaDiCaL](https://github.com/arminbiere/cadical) supporting `--lrat --no-binary`. Historical runs used 2.1.2. The driver checks an explicit `--solver PATH`, PATH and the Lean toolchain in that order. Once provisioned, the computations can run offline.
 
 ~~~sh
-python -B -S reproduce.py --classify20
+python --version
+cd lean
+lake env lean --version
+lake --version
+cd ..
+cadical --version
 ~~~
 
-`-B` prevents bytecode writes and `-S` skips site initialization. This mode reads the package without writing results. Specify `--classify20` explicitly. For compatibility the no-argument command still selects order 19. Require exit code zero and the following final lines.
+The last line checks only the solver on PATH. Append `--solver "path to executable"` to a solving command to use a separate installation.
+
+## 2. Check the inputs
+
+~~~sh
+python -B -S reproduce.py --audit20
+~~~
+
+The driver checks [15 JSON digests](../SHA256SUMS), derives the 27-bit states from the graphs, checks unique ownership of all 978 states per graph and regenerates each base. It writes each shard as temporary DIMACS, checks the physical base clauses and selector assignments for every representative and compares final digests. Look for the two coverage lines.
 
 ~~~text
-PARTITIONS + BFS PASS  71 general candidates, 19 bipartite
-ATLAS PASS  19 numbered SVGs, 1 overview, offline HTML, Markdown and JSON
-W22 TEST  6 targets, 13 outside. External reduction assumed. No proof replay.
-CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19
+ORBIT COVER PASS  20-T06  978 states  489 orbits  12 parents  18 leaves
+ORBIT COVER PASS  20-T07  978 states  251 orbits  8 parents  11 leaves
 ~~~
 
-One route enumerates lengths directly. The other builds the general candidates, reconstructs maximal chains and tests bipartiteness by breadth-first search. The verifier compares every key, rotation, part and doubling target. It checks rendered segments, colors, labels and branch markers, compares all 23 rebuilt files and reads the Lean source roster. This step does not compile Lean, solve formulas or replay proofs.
-
-## 3. Export and blind reconstruction
-
-The two commands below can be used independently. Use a new output name for each run. Existing directories will be refused.
+The full audit ends with `AUDIT 20 PASS  29 inputs  no solving or proof replay`. This alone proves no unsatisfiability claim. For a smaller check choose either command below. Both graphs' state partitions are still checked, with physical formula generation restricted to the selection.
 
 ~~~sh
-python -B -S reproduce.py --classify20 --out runs/census20
-python -B -S -m verification.twenty runs/blind20
+python -B -S reproduce.py --audit20 --only 20-T07
+python -B -S reproduce.py --audit20 --only 20-T06-g04_c27
 ~~~
 
-The first command compares against the package before exporting. The second builds the results from the generators and HTML template without reading published tables, figures, Lean files, checksums or proofs. This allows a separate reconstruction even if the reference outputs are missing. Expect `EXPORTED  23 files` from the second command. Both use the same output layout.
+## 3. Full reproduction
 
-| Output | Contents |
-|---|---|
-| `certificates/L20b.json` | 19 records and totals |
-| `certificates/CASES20.md` | Bilingual table with diagram links |
-| `diagrams/20/t_*.svg`, `d_*.svg` | Ten thetas and nine dumbbells |
-| `diagrams/20/index.svg` | Static overview |
-| `diagrams/20/index.html` | Self-contained offline atlas |
-
-For an automatic comparison, first create uns/census20 as above. The next command performs a fresh blind export and only then compares the two directories. Expect MATCH  23 files byte for byte.
+Start in a clean extraction without a cache. Section 2 is optional. The following runs `lake build MathProof replay` and `lake env lean Check.lean` automatically, audits inputs and solves and replays 18 then 11 shards.
 
 ~~~sh
-python -B -S -m verification.twenty runs/compare20 --compare runs/census20
+python -B -S reproduce.py --thetas20
 ~~~
 
-Vertices run from 0 to 19 and edges from 0 to 20. In the JSON, `edges[i]` gives the endpoints of edge i. The `rotations` field gives counterclockwise edge IDs by branch vertex. The first of the two `parts` contains vertex 0. The `cycles` field lists original cycle lengths, `wedge` lists doubled target lengths and `w22` records the numerical test. The atlas marks 20-T06 and 20-T07 as planned follow-ups. Both remain in the census.
+Each job uses the seed in its [record](../certificates/thetas20.json) and writes text LRAT. The driver omits historical conflict limits. Solver exit 20 plus a proof file triggers the independent compiled checker. It must confirm the canonical DIMACS byte for byte and report exactly one `LRAT ACCEPTED` line. The driver checks the formula digest before and after replay. Only accepted proofs enter the compressed cache.
 
-## 4. Optional formal checks and regression tests
+**Complete success** requires process exit zero and a final line beginning with the following text.
+
+~~~text
+THETAS 20 PASS  20-T06 + 20-T07  29/29 proofs
+~~~
+
+The actual checked action count follows. New proofs may have different counts, sizes and digests. The input digests must agree. The 118,558,852 historical actions are a reference value. Review the [drawing-to-formula implication](../proofs/thetas20.md) as well.
+
+## 4. Select a graph or shard and resume
+
+~~~sh
+python -B -S reproduce.py --thetas20 --only 20-T06
+python -B -S reproduce.py --thetas20 --only 20-T07
+python -B -S reproduce.py --thetas20 --only 20-T06-g10_a
+~~~
+
+The first two check 18 and 11 proofs respectively. The third covers one shard only. The final line begins with `GRAPH 20 PASS` or `SHARD 20 PASS`. See the [final shard IDs](../certificates/THETAS20.md). A superseded parent is invalid. The atlas menu uses the same IDs.
+
+The default cache is `proof-cache/` at the repository root. A shared directory of your choice also works. Keys contain the graph name and full input SHA-256. The sequence below checks one graph, fills the remaining cache and checks both graphs, then replays the entire cache without solving.
+
+~~~sh
+python -B -S reproduce.py --thetas20 --only 20-T07 --cache runs/cache20
+python -B -S reproduce.py --thetas20 --cache runs/cache20
+python -B -S reproduce.py --thetas20 --cache runs/cache20 --cache-only
+~~~
+
+`--cache-only` requires an existing directory, fails on a missing proof and rejects `--solver`. For the default location use `--cache proof-cache --cache-only`. Every run regenerates the inputs and replays each cached proof it uses. Use only your own cache. The two order-20 modes do not accept `--archive`.
+
+## 5. Resources and recovery
+
+- Historical compressed proofs totalled 19,473,233,060 bytes. The single `20-T06-g04_c27` archive was about 2.33 GB. Reported replay times sum to 3,325,836 ms, about 55.4 minutes. This excludes solving and compression. It cannot predict total time for a fresh run. Allow tens of GB of free space for the cache, one uncompressed proof, formulas, logs and builds. Compression levels and proof sizes may vary.
+- The driver processes shards serially on the CPU. End-to-end memory, elapsed time and minimum hardware for a fresh solve are unmeasured. Try one shard to check the environment. See [input audit measurements](../RESULTS.md).
+- Temporary `.check20-*/` directories are normally removed on exit. Save terminal output separately. Stop between shards or create `STOP` at the root for the next checkpoint. This does not immediately interrupt a running solver or checker. Move `STOP` aside before resuming with the same cache. A shard without an accepted cache entry starts over.
+- If a cache entry is damaged, preserve it outside the cache and rerun in normal solve mode. For a digest mismatch check for mixed releases, altered line endings or incomplete extraction. Timeout, memory failure, missing proof, rejection or partial completion cannot support a full pass. Even a satisfying assignment alone would not establish a drawing.
+
+## 6. Classification and regression checks
 
 ~~~sh
 python -B -S reproduce.py --classify20 --lean
@@ -60,13 +102,4 @@ python -B -S -m verification
 python -B -S -m unittest discover -v
 ~~~
 
-The first command needs [Lean 4.36.0 and Lake](../lean/README.md) installed in advance. Acquiring the toolchain may require internet access. It builds the mathematical library and prints the four new statements and their axiom dependencies. The last line starts with `LEAN CLASSIFICATION 20 PASS`. The second command checks all 13 JSON digests and the historical ledgers. The third runs the regression tests, using mocks for solver and replay orchestration. None of these commands solves research instances.
-
-On Windows with Python 3.12.9 and shared limits of 25% CPU and 8 GiB committed memory, a classification with export took about 0.08 seconds and peaked near 17 MiB of committed memory. A check including Lean took about 5 seconds and peaked near 2.4 GiB. These are individual observations excluding installation. The Python census needs no dedicated GPU or large-memory machine.
-
-## 5. Scope and troubleshooting
-
-- On a mismatch, check the extracted directory structure, Python version and possible mixing of releases. A root-level `STOP` file interrupts verification. Preserve any failed run and use a clean extraction for comparison.
-- If only the Lean step fails, check that `lake` is on PATH and that the version pinned by [lean-toolchain](../lean/lean-toolchain) is installed. The Python census can run separately.
-- The full census has 19 candidates. Six qualify for the literature reduction. Thirteen lie outside it. The geometric doubling lemmas and W22 require the [cited sources](../REFERENCES.md). These commands do not decide realizability for the 13.
-- For the earlier computations see [v0.5 and older versions](order19.md) and [v0.6](bound22.md). Their separate solver routes have higher resource requirements.
+These compile the discrete theorems, check the index and run regression tests respectively. Tests use mocks for solving and caching. See also [blind export and byte comparison](census20.md), [order 19 and earlier](order19.md) and the [bound through 22](bound22.md).

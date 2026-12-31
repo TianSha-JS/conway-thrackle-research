@@ -45,7 +45,10 @@ def check_rows(rows):
         for u, v in row["edges"]:
             require((u in row["parts"][0]) != (v in row["parts"][0]), f"{key}: color conflict")
     require(Counter(r["case"][0] for r in rows if r["w22"]) == {"t": 3, "d": 3}, "W22 split")
-    require(art.FOLLOW_UP < {r["case"] for r in rows if not r["w22"]}, "follow-up labels")
+    require([r["id"] for r in rows if art.section(r) == "direct"] == ["20-T06", "20-T07"],
+            "wrong direct exclusions")
+    require(Counter(r["case"][0] for r in rows if art.section(r) == "other") ==
+            {"t": 5, "d": 6}, "unexpected residual split")
 
 
 def validate_svg(source, rows, numbered):
@@ -96,29 +99,29 @@ def case_table(rows):
         "[Atlas / 离线图册](../diagrams/20/index.html)",
         "",
         "Each ID opens a numbered connectivity diagram. Lengths count edges. The last two "
-        "columns distinguish the numerical W22 test from two planned follow-ups.",
+        "columns distinguish the numerical W22 test from the direct exclusions.",
         "",
-        "点击编号打开带顶点号的示意图。长度按边计。最后两列分别记录 W22 数值条件与后续发布计划。",
+        "点击编号打开带顶点号的示意图。长度按边计。最后两列分别记录 W22 数值条件与直接排除结果。",
         "",
-        "| ID | Graph / 构型 | Key / 键 | Cycles / 圈长 | Doubled / 倍增 | Sum / 和 | W22 | Follow-up / 后续 |",
+        "| ID | Graph / 构型 | Key / 键 | Cycles / 圈长 | Doubled / 倍增 | Sum / 和 | W22 | Direct / 直接 |",
         "|:---|:---|:---|:---|:---|---:|:---:|:---:|",
     ]
     for r in rows:
         key = r["case"]
         x, y = r["wedge"]
         circles = ", ".join(map(str, r["cycles"]))
-        future = "v0.8" if key in art.FOLLOW_UP else "—"
+        direct = "[LRAT](THETAS20.md)" if key in art.DIRECT else "—"
         lines.append(f"| [{r['id']}](../{DIAGRAMS}/{key}.svg) | {art.label(r)} | `{key}` "
-                     f"| {circles} | {x}, {y} | {x+y} | {'✓' if r['w22'] else '—'} | {future} |")
+                     f"| {circles} | {x}, {y} | {x+y} | {'✓' if r['w22'] else '—'} | {direct} |")
     lines += [
         "",
         "All 19 records have 20 vertices, 21 edges, two parts of size 10 and rotation bit 0. "
         "A check mark denotes a conditional exclusion using doubling and W22. "
-        "13 records lie outside this test, including the two marked v0.8. "
-        "The follow-up column has no role in the census.",
+        "Two of the other 13 are excluded by direct proof. "
+        "This leaves five thetas and six dumbbells outside the two routes.",
         "",
         "19 项均有 20 个顶点、21 条边，二分组各 10 点，旋转号均为 0。勾号表示借助倍增引理与 W22 "
-        "可以排除。本版留下的 13 项包括两项拟在 v0.8 公开的验证。后续计划不参与枚举。",
+        "可以排除。其余 13 项中有 2 项通过直接证明排除。本版剩余 5 种三路图和 6 种哑铃图。",
         "",
         "Rebuild / 重新生成",
         "",
@@ -190,6 +193,7 @@ def verify(out=None):
     print(f"PARTITIONS + BFS PASS  {data['parent_count']} general candidates, 19 bipartite")
     print("ATLAS PASS  19 numbered SVGs, 1 overview, offline HTML, Markdown and JSON")
     print("W22 TEST  6 targets, 13 outside. External reduction assumed. No proof replay.")
+    print("ATLAS LABELS  6 W22 + 2 direct + 11 remaining. For the direct proofs run --thetas20.")
     print("CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19")
     return rows
 

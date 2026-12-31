@@ -9,18 +9,19 @@ from math import cos, pi, sin
 from pathlib import Path
 
 from .atlas19 import label
+from .poles20 import PLAN, partition
 
 INK, TEAL, GOLD = "#133b41", "#00746d", "#ffcf73"
 MUTED, PAPER, PALE = "#46646a", "#f6f7f2", "#e1efea"
 FONT = "Segoe UI,Arial,Microsoft YaHei,sans-serif"
 # Editorial metadata only. Never consulted by the classifier or the W22 test.
-FOLLOW_UP = frozenset(("t_3_7_11", "t_3_9_9"))
+DIRECT = frozenset(PLAN)
 
 
 def section(row):
     if row["w22"]:
         return "w22"
-    return "next" if row["case"] in FOLLOW_UP else "other"
+    return "direct" if row["case"] in DIRECT else "other"
 
 
 def layout(row):
@@ -118,6 +119,8 @@ def detail(row):
         text(1040, 573, "W22    " + wedge if row["w22"] else wedge + " > 22",
              20, TEAL if row["w22"] else MUTED, 700, "end"),
         text(40, 610, "Connectivity only · 仅示连接关系", 19, MUTED, 500),
+        *([text(540, 610, "LRAT · 直接排除", 19, "#784318", 700, "middle")]
+          if section(row) == "direct" else []),
         text(1040, 610, "A  ·  %d       B  ·  %d       ◎  degree 3 / 三度点" %
              tuple(map(len, row["parts"])), 18, MUTED, 500, "end")
     ])
@@ -134,18 +137,26 @@ def overview(rows):
                  text(x+144, y+42, label(row), 26, INK, 650)]
         if row["w22"]:
             body.append(text(x+410, y+41, "W22", 22, TEAL, 700, "end"))
+        elif section(row) == "direct":
+            body.append(text(x+410, y+41, "LRAT", 22, "#854319", 700, "end"))
         body.append(graph(row, False, f"translate({x+10} {y+53}) scale(.41)"))
     body += ['<rect x="1374" y="1150" width="430" height="242" rx="15" fill="#133b41"/>',
-             text(1404, 1200, "19    /    6    /    13", 34, GOLD, 700),
-             text(1404, 1248, "19 candidates · 候选", 24, "white"),
-             text(1404, 1293, "6 W22 reductions · 文献归约", 24, "white"),
-             text(1404, 1338, "13 outside W22 · 其余", 24, "white")]
+             text(1404, 1200, "19   =   6   +   2   +   11", 32, GOLD, 700),
+             text(1404, 1252, "6 W22 · 文献归约", 24, "white"),
+             text(1404, 1300, "2 LRAT · 直接排除", 24, "white"),
+             text(1404, 1348, "11 remaining · 本版其余", 24, "white")]
     return svg(1840, 1426, "Order 20 · 19 bipartite cores · 二分候选核心", body, PAPER)
 
 
 def gallery(rows):
     """All graphs, metadata, styles and scripts are embedded in one file."""
     src = Path(__file__).with_name("gallery20.html.in").read_text(encoding="utf-8")
-    data = [dict(r, group=section(r), label=label(r), svg=detail(r)) for r in rows]
+    data = []
+    for r in rows:
+        entry = dict(r, group=section(r), label=label(r), svg=detail(r))
+        if section(r) == "direct":
+            parents, leaves = partition(r["case"])
+            entry["proof"] = dict(parents=parents, leaves=leaves)
+        data.append(entry)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return src.replace("/*__CORES__*/[]", payload)

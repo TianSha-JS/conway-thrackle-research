@@ -1,5 +1,15 @@
 # Evidence files · 证据文件
 
+## Direct order-20 proofs · 20 点直接证明
+
+[Final intervals / 有效区间](THETAS20.md) · [Inputs / 输入](poles20.json) · [Receipts / 历史回执](thetas20.json) · [Guide](../verification/README.md) · [指南](../verification/README.zh-CN.md)
+
+`poles20.json` stores the two bases, rotations, physical column keys and indices, sorted representatives, orbit sizes, initial groups and historical comparison hashes. The checker derives the states from scratch. `thetas20.json` has one entry per accepted final shard. The `slice` field holds the parent number, inclusive start and exclusive end. The `states` field counts unquotiented states. `cnf` and `lrat` are SHA-256 digests of the physical input and uncompressed historical proof. Historical sizes, times and action counts are descriptive. The actual proof files are omitted.
+
+`poles20.json` 记录两图基础输入、旋转、实际变量键与编号、已排序代表、轨道大小、初分组和历史摘要。验证时从零生成状态。`thetas20.json` 每项对应一个有效分片。`slice` 依次是父组编号、左端点、右端点，左闭右开。`states` 统计对称合并前的状态。`cnf` 和 `lrat` 分别是实际输入和未压缩历史证明的 SHA-256。历史大小、时间、动作数仅供对照，不含原始证明。
+
+## Census · 分类
+
 [20-vertex table / 20 点逐项表](CASES20.md) · [JSON](L20b.json) · [Atlas / 图册](../diagrams/20/index.html)
 
 The 19 records store labeled edges, rotations, parts, cycle lengths and W22 targets. They contain no order-20 proof claims beyond the scope in the [classification proof](../proofs/twenty.md). The generator rebuilds them without using these records.
@@ -71,6 +81,6 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 | `gzip`, `wires`, `verified` | Hashes of gzip proof, input definitions and original acceptance record · 压缩证明、变量表和原核验记录摘要 |
 | `seed`, `solver_seconds`, `replay_ms` | Historical seed (0 for default), solver seconds and checker milliseconds · 历史种子（0 代表默认）、求解秒数与回放毫秒数 |
 
-[SHA256SUMS](../SHA256SUMS) checks thirteen JSON files. It provides integrity checking relative to this package. It carries no external signature.
+[SHA256SUMS](../SHA256SUMS) checks fifteen JSON files. It provides integrity checking relative to this package. It carries no external signature.
 
-[SHA256SUMS](../SHA256SUMS) 覆盖十三个 JSON 文件，用于核对本版内部一致性，不含外部签名。
+[SHA256SUMS](../SHA256SUMS) 覆盖十五个 JSON 文件，用于核对本版内部一致性，不含外部签名。

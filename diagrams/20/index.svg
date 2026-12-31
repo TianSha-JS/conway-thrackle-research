@@ -255,6 +255,7 @@
 <rect x="482" y="370" width="430" height="242" rx="15" fill="white" stroke="#d3e1dc" stroke-width="2"/>
 <text x="502" y="412" font-size="24" font-weight="700" fill="#00746d" text-anchor="start">20-T06</text>
 <text x="626" y="412" font-size="26" font-weight="650" fill="#133b41" text-anchor="start">Θ(3, 7, 11)</text>
+<text x="892" y="411" font-size="22" font-weight="700" fill="#854319" text-anchor="end">LRAT</text>
 <g data-case="t_3_7_11" transform="translate(492 423) scale(.41)">
 <title>20-T06 · Θ(3, 7, 11)</title>
 <line data-edge="0" data-chain="0" data-ends="0 2" x1="85.00" y1="220.00" x2="361.67" y2="220.00" stroke="#133b41" stroke-width="7"><title>e0 · 0 — 2</title></line>
@@ -304,6 +305,7 @@
 <rect x="928" y="370" width="430" height="242" rx="15" fill="white" stroke="#d3e1dc" stroke-width="2"/>
 <text x="948" y="412" font-size="24" font-weight="700" fill="#00746d" text-anchor="start">20-T07</text>
 <text x="1072" y="412" font-size="26" font-weight="650" fill="#133b41" text-anchor="start">Θ(3, 9, 9)</text>
+<text x="1338" y="411" font-size="22" font-weight="700" fill="#854319" text-anchor="end">LRAT</text>
 <g data-case="t_3_9_9" transform="translate(938 423) scale(.41)">
 <title>20-T07 · Θ(3, 9, 9)</title>
 <line data-edge="0" data-chain="0" data-ends="0 2" x1="85.00" y1="220.00" x2="361.67" y2="220.00" stroke="#133b41" stroke-width="7"><title>e0 · 0 — 2</title></line>
@@ -942,8 +944,8 @@
 <circle data-vertex="19" cx="786.09" cy="120.89" r="14" fill="#00746d" stroke="#00746d" stroke-width="2"><title>A · 19</title></circle>
 </g>
 <rect x="1374" y="1150" width="430" height="242" rx="15" fill="#133b41"/>
-<text x="1404" y="1200" font-size="34" font-weight="700" fill="#ffcf73" text-anchor="start">19    /    6    /    13</text>
-<text x="1404" y="1248" font-size="24" font-weight="600" fill="white" text-anchor="start">19 candidates · 候选</text>
-<text x="1404" y="1293" font-size="24" font-weight="600" fill="white" text-anchor="start">6 W22 reductions · 文献归约</text>
-<text x="1404" y="1338" font-size="24" font-weight="600" fill="white" text-anchor="start">13 outside W22 · 其余</text>
+<text x="1404" y="1200" font-size="32" font-weight="700" fill="#ffcf73" text-anchor="start">19   =   6   +   2   +   11</text>
+<text x="1404" y="1252" font-size="24" font-weight="600" fill="white" text-anchor="start">6 W22 · 文献归约</text>
+<text x="1404" y="1300" font-size="24" font-weight="600" fill="white" text-anchor="start">2 LRAT · 直接排除</text>
+<text x="1404" y="1348" font-size="24" font-weight="600" fill="white" text-anchor="start">11 remaining · 本版其余</text>
 </svg>

@@ -66,9 +66,9 @@ class TwentyTests(unittest.TestCase):
         self.assertEqual([r["wedge"] for r in self.rows if r["w22"]],
                          [[6,16],[8,14],[10,12],[8,14],[10,12],[12,10]])
         self.assertEqual(sum(not r["w22"] for r in self.rows), 13)
-        self.assertEqual([r["id"] for r in self.rows if art.section(r)=="next"], ["20-T06","20-T07"])
+        self.assertEqual([r["id"] for r in self.rows if art.section(r)=="direct"], ["20-T06","20-T07"])
         self.assertEqual(sum(art.section(r)=="other" for r in self.rows), 11)
-        with patch.object(art, "FOLLOW_UP", frozenset()):
+        with patch.object(art, "DIRECT", frozenset()):
             self.assertEqual(bip.classify()[1], self.rows)
 
     def test_bad_metadata(self):
@@ -106,6 +106,11 @@ class TwentyTests(unittest.TestCase):
         self.assertEqual([r["case"] for r in payload], [r["case"] for r in self.rows])
         for entry, expected in zip(payload, self.rows):
             self.assertEqual(entry.pop("svg"), art.detail(expected))
+            if art.section(expected) == "direct":
+                proof = entry.pop("proof")
+                parents, leaves = art.partition(expected["case"])
+                self.assertEqual(proof["parents"], parents)
+                self.assertEqual(proof["leaves"], list(map(list, leaves)))
             self.assertEqual(entry.pop("group"), art.section(expected))
             self.assertEqual(entry.pop("label"), art.label(expected))
             self.assertEqual(entry, expected)

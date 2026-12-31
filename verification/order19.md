@@ -40,7 +40,7 @@ python -B reproduce.py --classify19 --lean
 python -B -m unittest discover -v
 ~~~
 
-The export destination must be new. Without `--out` the driver rebuilds the census in memory and compares the JSON, tables, SVGs, HTML and Lean roster. `--audit19` additionally checks 13 JSON files, reconstructs the T04–T06 27-bit states, orbits and shard ownership, then audits the physical formulas. The expected last line is `AUDIT 19 PASS  31 inputs  no solving or proof replay`. This alone does not establish any UNSAT result. The final two commands compile the discrete checks and run regression tests.
+The export destination must be new. Without `--out` the driver rebuilds the census in memory and compares the JSON, tables, SVGs, HTML and Lean roster. `--audit19` additionally checks 15 JSON files, reconstructs the T04–T06 27-bit states, orbits and shard ownership, then audits the physical formulas. The expected last line is `AUDIT 19 PASS  31 inputs  no solving or proof replay`. This alone does not establish any UNSAT result. The final two commands compile the discrete checks and run regression tests.
 
 To check every input of the independent route, run the following command. Keep `--audit19` in place. Using `--independent19` alone starts a solver.
 

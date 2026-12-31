@@ -44,7 +44,7 @@ aside{display:flex;flex-direction:column;overflow:hidden}
 .row[aria-current=true]{background:var(--pale);color:var(--teal);border-color:#b0d8ce}
 .row[aria-current=true] .id{color:var(--teal)}
 .tag{margin-left:auto;border-radius:5px;font:600 11px var(--mono);color:var(--teal);padding:3px 5px;background:#e7f5f0}
-.tag.next{color:#704709;background:#fff1d4}
+.tag.direct{color:#704709;background:#fff1d4}
 .row[aria-current=true] .tag{background:white}
 article{padding:23px 29px 22px;align-self:start}
 .head,.tools,.legend,.bar{flex-wrap:wrap}
@@ -77,7 +77,14 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
 .tools button{font-size:14px;padding:6px 12px;min-height:34px}
 #hint{font-size:13px;color:var(--muted)}
 #verdict{margin-top:16px;border-radius:10px;border-left:4px solid var(--teal);background:#edf7f3;padding:13px 17px}
-#verdict[data-route=outside]{background:#f6f6f0;border-color:#b7a475}
+#verdict[data-route=other]{background:#f6f6f0;border-color:#b7a475}
+#verdict[data-route=direct]{background:#fff5de;border-color:#b8751a}
+#verify{margin-top:12px;border-top:1px solid #e5d7bc;padding-top:10px}
+#verify label{font-size:13px;font-weight:600}
+#shards{min-width:0;max-width:100%;font:13px var(--mono);padding:7px}
+#command{display:block;user-select:all;overflow-wrap:anywhere;background:#133b41;color:#f3fbf5;border-radius:7px;padding:10px 12px;margin:9px 0;font:13px/1.6 var(--mono)}
+#command span{white-space:nowrap}
+#proofHint{font-size:13px;color:#64481e;line-height:1.45}
 #status{font-weight:700;font-size:15px}
 #sum{font:600 15px var(--mono)}
 #note{font-size:14px;margin-top:4px;line-height:1.5}
@@ -159,7 +166,7 @@ footer span:last-child{white-space:nowrap}
    <div class="seg" id="types">
     <button data-type="all" data-t="all"></button><button data-type="t" data-t="theta"></button><button data-type="d" data-t="dumb"></button>
    </div>
-   <select id="route"><option value="all" data-t="every"></option><option value="w22" data-t="w22"></option><option value="outside" data-t="outside"></option><option value="next" data-t="follow"></option><option value="other" data-t="rest"></option></select>
+   <select id="route"><option value="all" data-t="every"></option><option value="w22" data-t="w22"></option><option value="direct" data-t="direct"></option><option value="other" data-t="rest"></option><option value="outside" data-t="outside"></option></select>
    <input id="query" type="search" autocomplete="off" spellcheck="false">
    <div class="bar"><span id="count" aria-live="polite"></span><select id="mobile"></select><button id="reset" data-t="reset"></button></div>
   </div>
@@ -179,12 +186,17 @@ footer span:last-child{white-space:nowrap}
    <div id="verdict">
     <div class="bar"><span id="status"></span><span id="sum"></span></div>
     <p id="note"></p>
+    <div id="verify" hidden>
+     <div class="bar"><label for="shards" data-t="pick"></label><select id="shards"></select></div>
+     <code id="command" dir="ltr" aria-live="polite"></code>
+     <p id="proofHint" data-t="proofHint"></p>
+    </div>
    </div>
    <details><summary data-t="detail"></summary><dl id="data"></dl></details>
   </section>
  </article>
 </main>
-<footer><span data-t="scope"></span><span>TianSha · MITNC-1.0 · v0.7</span></footer>
+<footer><span data-t="scope"></span><span>TianSha · MITNC-1.0 · v0.8</span></footer>
 <noscript>Enable JavaScript or open index.svg. 请开启 JavaScript 或打开 index.svg。</noscript>
 <script>
 "use strict";
@@ -195,8 +207,8 @@ const strings = {
  all:["All 19","全部 19"], theta:["Θ · 10","三路 10"], dumb:["D · 9","哑铃 9"],
  every:["All candidates · 19","全部归约状态 · 19"], w22:["Covered by W22 · 6","W22 可排除 · 6"],
  zoom:["Zoom","放大"],
- outside:["Outside W22 · 13","超出 W22 范围 · 13"], follow:["Planned for v0.8 · 2","拟在 v0.8 发布 · 2"],
- rest:["Other cases outside W22 · 11","其余未覆盖 · 11"], reset:["Reset","重置"],
+ outside:["All outside W22 · 2 + 11","W22 范围外合计 · 2 + 11"], direct:["Direct exclusions · 2","直接排除 · 2"],
+ rest:["Remaining in v0.8 · 11","本版剩余 · 11"], reset:["Reset","重置"],
  matches:["matches","项匹配"], placeholder:["ID or lengths, e.g. 3,7,11","编号或参数，如 3,7,11"],
  list:["Candidates","候选构型"], prev:["Previous candidate","上一项"], next:["Next candidate","下一项"],
  save:["↓ Save SVG","↓ 保存 SVG"], degree:["Degree 3","三度点"], labels:["Vertex IDs","顶点编号"],
@@ -205,13 +217,16 @@ const strings = {
  loops:[["Left cycle","Right cycle","Bridge"],["左圈","右圈","连接路"]],
  hint:["Choose a chain or a vertex to inspect its edges. Use ← → to browse.","点击路径或顶点查看对应边。可用 ← → 键翻页。"],
  vertex:["Vertex","顶点"], neighbors:["Neighbors","相邻顶点"], edges:["Edge IDs","边号"],
- statusYes:["W22 applies","满足 W22 条件"], statusNo:["Beyond W22","超出 W22 范围"],
+ statusYes:["W22 applies","满足 W22 条件"], statusNo:["Unresolved in v0.8","本版未排除"],
  yes:["Doubling gives two even cycles meeting at one vertex. Their lengths sum to 22. Exclusion uses the external theorem.","倍增后得到只共一点的两个偶圈，圈长之和为 22。排除依赖外部文献定理。"],
- later:["This case belongs to the 13 outside W22. Its separate exclusion is planned for v0.8. No such proof is included here.","属于 W22 未覆盖的 13 种。其单独排除验证拟在 v0.8 发布，本版未附该证明。"],
+ proved:["Direct exclusion · LRAT","直接排除 · LRAT"], poles:["Six pole edges","两极六边"],
+ pick:["Reproduce from the repository root","从仓库根目录复现"], whole:["Whole graph","整图"], both:["Both graphs · 29 proofs","两图合计 · 29 份证明"],
+ reps:["representatives","个代表"], shards:["proofs","份证明"], states:["978 states","978 个状态"],
+ proofHint:["Run in a terminal with Python, Lean and CaDiCaL. Intervals count representatives from zero, excluding the right endpoint. A single shard checks only that interval.","请安装 Python、Lean 和 CaDiCaL，在终端执行。代表从 0 编号，区间不含右端。单个分片只验证该段。"],
  no:["The doubled lengths exceed 22 in total. This classification makes no claim about a thrackle drawing for this case.","倍增后的圈长和超过 22。本版分类不判断该构型是否存在缠绕画法。"],
  detail:["Cycles, parts, rotations and edges","查看圈长、二分组、旋转次序与边表"],
  cycles:["Cycle lengths","圈长"], ccw:["CCW edge IDs at ","逆时针边号 · 顶点 "],
- scope:["Connectivity only. The two colors show the bipartition. Read the required rotations in the table. The 13 cases outside W22 remain in this release’s list.","图只表示连接关系。两色表示二分组，必要的旋转次序见表。本版保留 W22 未覆盖的 13 种。"]
+ scope:["Connectivity only. The two colors show the bipartition. Read the required rotations in the table. 6 use W22, 2 have direct proofs and 11 remain in v0.8.","图只表示连接关系。两色表示二分组，必要的旋转次序见表。6 种由 W22 排除，2 种直接排除，本版剩余 11 种。"]
 };
 let lang = navigator.language.toLowerCase().startsWith("zh") ? 1 : 0;
 let type = "all", shown = rows, active = null, focusChain = -1, vertex = -1;
@@ -225,7 +240,7 @@ function node(tag, text, css) {
 }
 function translate(){
  document.documentElement.lang = lang ? "zh-CN" : "en";
- document.title = t("title") + " · v0.7";
+ document.title = t("title") + " · v0.8";
  $("language").textContent = lang ? "English" : "简体中文";
  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
  $("query").placeholder = t("placeholder");
@@ -246,7 +261,7 @@ function refresh(id){
  for(const r of shown){
    const b = node("button","","row");
    b.append(node("span",r.id,"id"),node("span",r.label));
-   if(r.group !== "other") b.append(node("span",r.w22?"W22":"v0.8","tag "+r.group));
+   if(r.group !== "other") b.append(node("span",r.w22?"W22":"LRAT","tag "+r.group));
    b.onclick = () => select(r);
    b.dataset.id = r.id;
    $("list").append(b);
@@ -283,15 +298,37 @@ function select(r){
  $("plot").setAttribute("aria-label",r.label+" · "+t("scope"));
  $("chains").replaceChildren();
  const names = t(theta ? "paths" : "loops");
- for(let i=-1;i<3;i++){
-   const b = node("button",i<0?t("full"):names[i]+" · "+r.lengths[i]);
+ for(let i=-1;i<(r.proof?4:3);i++){
+   const b = node("button",i<0?t("full"):i===3?t("poles"):names[i]+" · "+r.lengths[i]);
    b.onclick = () => {vertex=-1;focusChain=i===focusChain?-1:i; highlight();};
    $("chains").append(b);
  }
- $("verdict").dataset.route = r.w22?"w22":"outside";
- $("status").textContent = t(r.w22?"statusYes":"statusNo");
+ $("verdict").dataset.route = r.group;
+ $("status").textContent = t(r.w22?"statusYes":r.proof?"proved":"statusNo");
  $("sum").textContent = r.wedge.join(" + ")+" = "+(r.wedge[0]+r.wedge[1]);
- $("note").textContent = t(r.w22?"yes":r.group==="next"?"later":"no");
+ $("verify").hidden = !r.proof;
+ const menu = $("shards"), last = menu.value;
+ menu.replaceChildren();
+ $("command").textContent = "";
+ if(r.proof){
+   const {parents,leaves} = r.proof;
+   const n = parents[parents.length-1][1];
+   $("note").textContent = t("states")+" → "+n+" "+t("reps")+" → "+leaves.length+" "+t("shards");
+   menu.add(new Option(t("whole")+" · "+r.id,r.id));
+   menu.add(new Option(t("both"),"both"));
+   for(const [key,[group,lo,hi]] of leaves)
+     menu.add(new Option(key+"  ["+lo+", "+hi+")",key));
+   if(last.startsWith(r.id) || last==="both") menu.value=last;
+   menu.onchange=()=>{
+     const command = "python -B -S reproduce.py --thetas20"+(menu.value==="both"?"":" --only "+menu.value);
+     $("command").replaceChildren();
+     command.split(" ").forEach((word,i)=>{
+       if(i) $("command").append(" ");
+       $("command").append(node("span",word));
+     });
+   };
+   menu.onchange();
+ }else $("note").textContent = t(r.w22?"yes":"no");
  $("data").replaceChildren();
  const pair = (k,v) => $("data").append(node("dt",k),node("dd",v));
  pair(t("cycles"),r.cycles.join(", "));
@@ -306,7 +343,7 @@ function highlight(){
  Array.from($("chains").children).forEach((b,i) => b.setAttribute("aria-pressed",vertex<0 && i-1===focusChain));
  $("plot").querySelectorAll("line").forEach((line,i)=>{
    const ends = active.edges[i];
-   const on = vertex>=0 ? ends.includes(vertex) : Number(line.dataset.chain)===focusChain;
+   const on = vertex>=0 ? ends.includes(vertex) : focusChain===3 ? ends.some(v=>v===0||v===1) : Number(line.dataset.chain)===focusChain;
    if(on) {ends.forEach(v=>vertices.add(v));edges.push("e"+i);}
    line.classList.toggle("lit",on);
    line.classList.toggle("dim",!all && !on);

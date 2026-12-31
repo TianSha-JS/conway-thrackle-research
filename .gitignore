@@ -38,6 +38,7 @@ replay.txt
 # Source-only distribution.
 .check22-*/
 .check19-*/
+.check20-*/
 /assets/
 *.lrat.gz.part*
 *.lrat.part*

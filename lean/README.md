@@ -1,5 +1,21 @@
 # Lean 4 · 清单与 LRAT 检查器
 
+## Two odd thetas · 两项直接排除
+
+[OddThetas.lean](MathProof/Thrackle/OddThetas.lean) and [Check.lean](Check.lean) cover three more statements in `ThrackleOddThetas`. [The input tests](../tests/test_oddthetas.py) compare the Lean endpoints against the schedule that generates the actual shards.
+
+[新增 Lean 文件](MathProof/Thrackle/OddThetas.lean)和[检查入口](Check.lean)包含 `ThrackleOddThetas` 下的三个命题。[测试](../tests/test_oddthetas.py)核对 Lean 端点与生成实际分片的规则。
+
+| Theorem / 定理 | Scope / 范围 |
+|---|---|
+| `partition20` | Disjoint 6 + 2 + 11 partition, with five thetas and six dumbbells remaining · 无重复划分，剩余 5 种三路图和 6 种哑铃图 |
+| `intervals20` | Increasing endpoints, 18 and 11 intervals, orbit arithmetic · 递增端点、18 及 11 个区间和轨道算术 |
+| `afterDirect` | Both direct exclusions are explicit hypotheses after `afterW22` · 在 `afterW22` 后显式假设两项直接排除 |
+
+Run `python -B -S reproduce.py --classify20 --lean` for the discrete checks. Building `replay` alone accepts no proofs. Full reproduction uses `--thetas20` and requires 29 successful checks. See the [proof](../proofs/thetas20.md).
+
+`python -B -S reproduce.py --classify20 --lean` 只编译离散定理。构建 `replay` 仅得到检查器。完整计算需运行 `--thetas20` 并确认 29 份回放全部通过。参阅[证明](../proofs/thetas20.zh-CN.md)。
+
 ## Order 20 · 20 点二分候选分类
 
 [Twenty.lean](MathProof/Thrackle/Twenty.lean) builds on the general roster, the even-cycle predicate and the doubling test. Run `python -B -S reproduce.py --classify20 --lean` from the repository root. [Check.lean](Check.lean) prints each statement and its dependencies.

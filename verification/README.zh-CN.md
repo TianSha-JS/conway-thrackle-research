@@ -1,58 +1,100 @@
-# v0.7 · 从源码独立复现 20 点候选分类
+# v0.8 · 从源码复现两种 20 点三路图的直接排除
 
-[首页](../README.zh-CN.md) · [English](README.md) · [分类证明](../proofs/twenty.zh-CN.md) · [19 项清单](../certificates/CASES20.md) · [实测](../RESULTS.zh-CN.md)
+[首页](../README.zh-CN.md) · [English](README.md) · [数学证明](../proofs/thetas20.zh-CN.md) · [29 个分片](../certificates/THETAS20.md) · [分类及图册](census20.zh-CN.md) · [核验记录](../RESULTS.zh-CN.md)
 
-## 1. 准备环境
+下载完整源码 ZIP 即可获得本项目所需的数据和程序。另需安装通用工具。复现过程中不会下载作者的证明，不用 Git 历史、早期版本或研究目录。
 
-下载完整源码 ZIP，解压到独立目录。在含 `reproduce.py` 的目录打开终端。建议使用 64 位 Python 3.12，只需标准库。若系统使用 `python3`，替换以下命令中的 `python`。保留目录结构，启用断言，勿加 `-O`、`-OO` 或设置 `PYTHONOPTIMIZE`。
+| 要做的事 | 命令选项 | 额外工具 |
+|---|---|---|
+| 重建 19 项分类和离线图册 | `--classify20` | Python |
+| 重建两份基础公式、覆盖及 29 个最终输入 | `--audit20` | Python |
+| 从头求解并回放两图的 29 份证明 | `--thetas20` | Python、Lean、Lake、CaDiCaL |
+| 仅重新检查自己保存的全部证明 | `--thetas20 --cache DIR --cache-only` | Python、Lean、Lake 以及已有缓存 |
 
-本层的分类、图册生成及比对可以完全离线完成。无需安装 Python 包、CaDiCaL 或 Lean。无需 Git 历史、旧版本、外部证明或私有目录。只看图可直接用浏览器打开 [diagrams/20/index.html](../diagrams/20/index.html)。无需网络或本地服务器。如不启用 JavaScript，可查看[静态总览](../diagrams/20/index.svg)及[单图](../certificates/CASES20.md)。
+## 1. 工具与工作目录
 
-## 2. 一条命令检查
+1. 在独立、可写、空间充足的目录解压，保留全部层级。在含 `reproduce.py` 的根目录打开终端。Windows 建议较短路径。以下命令中的 `python` 可按系统替换为 `python3`。
+2. 使用 64 位 Python 3.12 和标准库。`-B` 避免写入字节码，`-S` 跳过站点初始化。请启用断言，勿用 `-O`、`-OO` 或 `PYTHONOPTIMIZE`。不带参数的兼容入口仍选择 19 点分类。
+3. 要回放证明，请安装 [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)、Lake 及原生编译工具。使用 elan 时按 [lean-toolchain](../lean/lean-toolchain) 预装版本。首次获取工具链可能需要联网。
+4. 要生成新证明，请安装支持 `--lrat --no-binary` 的 [CaDiCaL](https://github.com/arminbiere/cadical)，历史版本为 2.1.2。程序依次查找显式的 `--solver PATH`、PATH 及 Lean 工具链中的可执行文件。工具齐备后可以断网运行。
 
 ~~~sh
-python -B -S reproduce.py --classify20
+python --version
+cd lean
+lake env lean --version
+lake --version
+cd ..
+cadical --version
 ~~~
 
-`-B` 禁止写字节码缓存，`-S` 跳过第三方站点初始化。此模式只读仓库。请显式写出 `--classify20`，无参数入口为兼容旧版仍运行 19 点分类。成功需要退出码 0，输出末尾应为
+末行只检查 PATH 中的求解器。若使用单独安装的程序，可在求解命令末尾添加 `--solver "完整路径"`。
+
+## 2. 先核对输入
+
+~~~sh
+python -B -S reproduce.py --audit20
+~~~
+
+程序先比对 [15 份 JSON 的摘要](../SHA256SUMS)，从图重建 27 位状态，独立检查两图各 978 个状态的唯一归属，再逐图重建基础公式，按片写入临时 DIMACS，检查实际基础子句、所有代表的选择量赋值和最终摘要。中间应出现以下内容。
 
 ~~~text
-PARTITIONS + BFS PASS  71 general candidates, 19 bipartite
-ATLAS PASS  19 numbered SVGs, 1 overview, offline HTML, Markdown and JSON
-W22 TEST  6 targets, 13 outside. External reduction assumed. No proof replay.
-CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19
+ORBIT COVER PASS  20-T06  978 states  489 orbits  12 parents  18 leaves
+ORBIT COVER PASS  20-T07  978 states  251 orbits  8 parents  11 leaves
 ~~~
 
-程序先从长度条件枚举，再从一般候选构造边表、还原极大链、二着色。它比较两个集合的每个键，检查旋转次序、每组顶点、倍增长度及图形中的线段、颜色、编号和分支点。最后比对 23 份重建文件和 Lean 源码清单。这一步没有编译 Lean，也没有求解或回放证明。
-
-## 3. 导出或从零生成
-
-以下两条命令可分别运行。输出目标必须尚不存在。若目录已存在，请换一个目录名。
+完整输入审计的末行为 `AUDIT 20 PASS  29 inputs  no solving or proof replay`。它不证明公式不可满足。若只想试选定范围，可执行下列任一条。两图的状态覆盖仍会检查，只有所选范围会生成实际公式。
 
 ~~~sh
-python -B -S reproduce.py --classify20 --out runs/census20
-python -B -S -m verification.twenty runs/blind20
+python -B -S reproduce.py --audit20 --only 20-T07
+python -B -S reproduce.py --audit20 --only 20-T06-g04_c27
 ~~~
 
-第一条先对照仓库再导出。第二条只从生成程序及网页模板构造结果，不读取已发布的清单、图册、Lean 文件、摘要或证明。第二条可用于清单缺失时的独立核对，成功时显示 `EXPORTED  23 files`。两种模式生成相同的相对目录。
+## 3. 完整复现
 
-| 输出 | 内容 |
-|---|---|
-| `certificates/L20b.json` | 19 份记录和统计 |
-| `certificates/CASES20.md` | 含单图链接的双语表 |
-| `diagrams/20/t_*.svg`、`d_*.svg` | 10 张三路图和 9 张哑铃图 |
-| `diagrams/20/index.svg` | 静态总览 |
-| `diagrams/20/index.html` | 单文件离线图册 |
-
-如要自动比对，先按第一条命令生成 uns/census20。下列命令在另一个新目录从零生成，完成后才读取先前的导出结果逐字节比较。预期显示 MATCH  23 files byte for byte。
+从全新解压、无缓存的目录开始。无需先运行第 2 节。下列命令自动执行 `lake build MathProof replay` 和 `lake env lean Check.lean`，核对输入，按 18 加 11 的顺序逐片求解和回放。
 
 ~~~sh
-python -B -S -m verification.twenty runs/compare20 --compare runs/census20
+python -B -S reproduce.py --thetas20
 ~~~
 
-顶点号为 0 至 19，边号为 0 至 20。JSON 的 `edges[i]` 是边 i 的两端，`rotations` 按分支顶点给出逆时针边号，`parts` 为二分组，第一组含顶点 0。`cycles` 记录原图的圈长，`wedge` 记录倍增目标圈长，`w22` 只标记文献的长度条件。两张 20-T06、20-T07 的后续计划标记来自图册，未从清单中减去它们。
+每片使用[记录](../certificates/thetas20.json)中的种子生成文本 LRAT。程序不沿用历史搜索的冲突次数限制。求解器返回 20 且产生证明文件后，才交给独立的编译检查器。检查器要逐字节确认规范 DIMACS 并报告唯一的 `LRAT ACCEPTED`。回放前后均核对公式摘要。只有通过回放的证明才写入压缩缓存。
 
-## 4. 可选的形式化检查与回归测试
+**完整成功条件**为程序退出码 0，且最后一行以下列文字开头。
+
+~~~text
+THETAS 20 PASS  20-T06 + 20-T07  29/29 proofs
+~~~
+
+随后是本次实际回放的动作总数。新证明的动作数、文件大小和摘要允许与历史值不同。输入摘要必须一致。历史记录中的 118,558,852 个动作不充当通过条件。读者还应审阅[从真实画法到某片必有解的推导](../proofs/thetas20.zh-CN.md)。
+
+## 4. 按图、按片和断点续做
+
+~~~sh
+python -B -S reproduce.py --thetas20 --only 20-T06
+python -B -S reproduce.py --thetas20 --only 20-T07
+python -B -S reproduce.py --thetas20 --only 20-T06-g10_a
+~~~
+
+前两条分别核对 18、11 片，最后一条仅核对一片。末行分别以 `GRAPH 20 PASS` 或 `SHARD 20 PASS` 开始。有效编号见[最终分片表](../certificates/THETAS20.md)。被替换的父组不能作为分片。图册的命令下拉框采用同一套编号。
+
+默认目录是仓库根部的 `proof-cache/`。也可指定同一外部目录，缓存按图名和完整输入 SHA-256 命名。以下先做一张图，再补齐并统一核验，最后只回放缓存。
+
+~~~sh
+python -B -S reproduce.py --thetas20 --only 20-T07 --cache runs/cache20
+python -B -S reproduce.py --thetas20 --cache runs/cache20
+python -B -S reproduce.py --thetas20 --cache runs/cache20 --cache-only
+~~~
+
+`--cache-only` 要求指定已有目录，缺一份即失败，不可同时指定求解器。若使用默认缓存，最后一步改为 `--cache proof-cache --cache-only`。每次都会重建输入并重新回放命中的缓存。混用来源不明的缓存有风险，请只用自己生成的证明。v0.8 的两图入口不接受 `--archive`。
+
+## 5. 资源和异常
+
+- 这 29 份历史证明压缩后合计 19,473,233,060 字节。单片 `20-T06-g04_c27` 压缩后约 2.33 GB。回放计时合计 3,325,836 毫秒，约 55.4 分钟。历史计时不含求解和压缩，不能用作完整重算预估。准备数十 GB 可用空间，同时容纳缓存、当前片未压缩证明、公式、日志和构建文件。缓存压缩级别及新证明大小可能不同。
+- 程序按片串行处理，使用 CPU。完整求解的峰值内存、墙钟时间和最低硬件配置尚未测定。可先做一片评估环境。仅核对输入的观测见[记录](../RESULTS.zh-CN.md)。
+- 临时目录 `.check20-*/` 通常在退出时清理。请另存终端输出。暂停可在两片之间中止，或在根目录放置 `STOP` 文件，程序在下次检查时停止。该文件不会立即终止已启动的求解器或回放器。继续前移开 `STOP`，沿用同一缓存重跑。没有已验缓存的片从头开始。
+- 缓存损坏时保留异常文件，移至缓存目录之外，再用普通求解命令补做。摘要不匹配时检查版本混用、文件换行或不完整解压。求解超时、内存不足、无证明、检查失败或只完成部分分片都不能报告完整通过。即使求解给出满足赋值，也不能仅据此断定存在画法。
+
+## 6. 分类与代码回归
 
 ~~~sh
 python -B -S reproduce.py --classify20 --lean
@@ -60,13 +102,4 @@ python -B -S -m verification
 python -B -S -m unittest discover -v
 ~~~
 
-第一条另需预先安装 [Lean 4.36.0 和 Lake](../lean/README.md)，首次获取工具链可能需要网络。它构建数学库，输出四项新定理及公理依赖。成功末行以 `LEAN CLASSIFICATION 20 PASS` 开头。第二条核对全仓库的 13 个 JSON 摘要及历史清单。第三条运行回归测试，求解和回放流程使用模拟调用。三条命令都不会重新求解研究实例。
-
-本机 Windows、Python 3.12.9、CPU 共享上限 25%、提交内存上限 8 GiB 下，带导出的分类约 0.08 秒，峰值提交内存约 17 MiB。含 Lean 的一次检查约 5 秒，峰值约 2.4 GiB。时间不含安装，数字仅为单次观测。普通电脑无需独立显卡或大内存即可运行纯 Python 分类。
-
-## 5. 结论边界与故障处理
-
-- 生成或比对失败时先检查解压结构、Python 版本和是否混用了旧版文件。如存在仓库根目录的 `STOP` 文件，程序会按约定停止。请在新的解压目录核对，保留异常现场。
-- 只有 Lean 步骤失败时，核对 `lake` 是否在 PATH 上以及 [lean-toolchain](../lean/lean-toolchain) 指定的版本是否已安装。Python 分类可单独运行。
-- 19 是完整候选数。6 是文献归约能覆盖的数量。13 是超出该归约范围的数量。几何倍增和 W22 的证明需参阅[文献](../REFERENCES.zh-CN.md)。这套命令不判定 13 种候选的可画性。
-- 如要复现低阶前提或 22 点边数上界，分别参阅 [v0.5 及更早版本](order19.zh-CN.md)和 [v0.6](bound22.zh-CN.md)。这些单独的求解路线资源需求更高。
+这三条分别编译离散定理、核对索引、运行回归测试。测试使用模拟调用检查求解及缓存流程。详见[独立导出及逐字节比较](census20.zh-CN.md)、[19 点与更早版本](order19.zh-CN.md)、[22 点上界](bound22.zh-CN.md)。

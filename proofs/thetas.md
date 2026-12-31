@@ -1,6 +1,6 @@
 # Bipartite thrackles on at most 19 vertices
 
-[Home](../README.md) · [简体中文](thetas.zh-CN.md) · [Shard index](../certificates/THETAS19.md) · [Reproduction](../verification/README.md)
+[Home](../README.md) · [简体中文](thetas.zh-CN.md) · [Shard index](../certificates/THETAS19.md) · [Reproduction](../verification/order19.md)
 
 ## 1. Claim and premises
 

@@ -22,6 +22,8 @@ jobs:
         run: python -B -S reproduce.py --classify20 --out runs/census20
       - name: Compare the blind order-20 export byte for byte
         run: python -B -S -m verification.twenty runs/blind20 --compare runs/census20
+      - name: Audit both order-20 theta formulas, orbit covers and 29 shard inputs
+        run: python -B -S reproduce.py --audit20
       - name: Rebuild order 19 and compare diagrams
         run: python -B -S reproduce.py --classify19 --out runs/census19
       - name: Verify both order-22 subgraphs and four diagrams

@@ -1,6 +1,6 @@
 # Why there are exactly 19 candidate bipartite cores at order 20
 
-[Home](../README.md) · [简体中文](twenty.zh-CN.md) · [Case table](../certificates/CASES20.md) · [Reproduction](../verification/README.md)
+[Home](../README.md) · [简体中文](twenty.zh-CN.md) · [Case table](../certificates/CASES20.md) · [Reproduction](../verification/census20.md)
 
 ## 1. Scope
 
@@ -74,7 +74,7 @@ The classification is complete at this point. Now invoke [Filković's doubling l
 
 The resulting pairs in construction order are $(6,16),(8,14),(10,12)$ and $(8,14),(10,12),(12,10)$. Distinct inputs can have the same unordered target. The doubling lemmas supply the geometric implication from a hypothetical drawing to a drawing of the target. Arithmetic checks alone cannot establish that implication.
 
-This leaves **seven thetas and six dumbbells** outside the reduction. Separate checks for 20-T06 and 20-T07 are planned for v0.8. Both remain among the 13 in this release. Editorial labels have no role in the proof.
+This leaves **seven thetas and six dumbbells** outside the reduction. The [direct proofs for 20-T06 and 20-T07](thetas20.md) cover two of those thirteen. Combining both routes leaves **five thetas and six dumbbells** in v0.8. Neither direct result enters the enumeration.
 
 ## 6. Independent checks
 

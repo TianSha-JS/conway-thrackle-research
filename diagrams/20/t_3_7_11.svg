@@ -77,5 +77,6 @@
 <text x="40" y="573" font-size="20" font-weight="600" fill="#133b41" text-anchor="start">CCW · 逆时针边号     0  (0, 3, 10)     /     1  (2, 9, 20)</text>
 <text x="1040" y="573" font-size="20" font-weight="700" fill="#46646a" text-anchor="end">10 + 14 = 24 &gt; 22</text>
 <text x="40" y="610" font-size="19" font-weight="500" fill="#46646a" text-anchor="start">Connectivity only · 仅示连接关系</text>
+<text x="540" y="610" font-size="19" font-weight="700" fill="#784318" text-anchor="middle">LRAT · 直接排除</text>
 <text x="1040" y="610" font-size="18" font-weight="500" fill="#46646a" text-anchor="end">A  ·  10       B  ·  10       ◎  degree 3 / 三度点</text>
 </svg>

@@ -87,9 +87,9 @@ def bit_action(keys, perm, mirror):
     return tuple(image[k] for k in keys)
 
 
-def coverage(case, meta, rows):
-    """Reconstruct all assignments first. The published strings are comparison data only."""
-    assert __debug__ and case.name == meta["case"] in THETAS[:3]
+def reconstruct_blocks(case, meta, group_order):
+    """Shared by orders 19 and 20. The published strings are comparison data only."""
+    assert __debug__ and case.name == meta["case"]
     graph, turns = case.make()
     ids = [e for path in paths(case) for e in (path[0], path[-1])]
     local = [graph[i] for i in ids]
@@ -110,7 +110,7 @@ def coverage(case, meta, rows):
         states.add(state)
     assert len(states) == 978
     transforms = [bit_action(keys, p, m) for p, m in actions(case)]
-    assert len(set(transforms)) == len(transforms) == (2 if case.name == THETAS[1] else 4)
+    assert len(set(transforms)) == len(transforms) == group_order
     covered = set()
     blocks = {}
     for state in sorted(states):
@@ -124,8 +124,15 @@ def coverage(case, meta, rows):
             blocks[rep] = orbit
             covered.update(orbit)
     assert covered == states and sorted(blocks) == meta["states"]
+    return states, blocks
+
+
+def coverage(case, meta, rows):
+    assert case.name in THETAS[:3]
+    order = 2 if case.name == THETAS[1] else 4
+    states, blocks = reconstruct_blocks(case, meta, order)
     distribution = Counter(map(len, blocks.values()))
-    assert distribution == ({1: 26, 2: 476} if len(transforms) == 2 else {2: 13, 4: 238})
+    assert distribution == ({1: 26, 2: 476} if order == 2 else {2: 13, 4: 238})
     assert len(rows) == len(meta["slices"]) == dict(zip(THETAS, (6, 10, 4)))[case.name]
     # Every original (unquotiented) state must occur in exactly one actual shard.
     owners = Counter()

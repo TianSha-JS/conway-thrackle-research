@@ -1,5 +1,13 @@
 # Graph classification and formula generation · 图的分类与公式生成
 
+## Odd thetas on 20 vertices · 20 点奇长三路图
+
+[poles20.py](poles20.py) constructs the 18 + 11 final intervals and verifies unique ownership after expanding the symmetry orbits. The path and bit actions in [theta19.py](theta19.py) and [poles19.py](poles19.py) work on both orders. [order20.py](../verification/order20.py) binds the audit and replay to each physical input. It uses the strengthened four-edge formulas with no splice or lower-order dependency.
+
+[两极分片](poles20.py)生成 18 加 11 个最终区间，把轨道展开到每个原始状态，核对唯一归属。两种点数共用[路径对称](theta19.py)及[位变换](poles19.py)。[复现入口](../verification/order20.py)将子句审计和证明回放绑定到同一份实际输入。两图均用加强四边条件，无剪接或低阶前提。
+
+## Census · 候选分类
+
 [bipartite20.py](bipartite20.py) compares odd path or connector partitions with the general order-20 census, chain reconstruction and breadth-first coloring. [atlas20.py](atlas20.py) generates SVG panels and embeds them in the [offline template](gallery20.html.in). [twenty.py](../verification/twenty.py) checks coordinates, labeled edges, IDs, the Lean roster and all outputs. The [proof](../proofs/twenty.md) explains why the census is exhaustive.
 
 [20 点分类程序](bipartite20.py)用奇长路或奇长连接路分拆，与一般核心枚举、极大链还原和广度优先二着色交叉核对。[绘图程序](atlas20.py)生成 SVG，再把图和数据写入[离线模板](gallery20.html.in)。[核验程序](../verification/twenty.py)检查坐标、边、编号、Lean 清单及全部生成物。完整性见[分类证明](../proofs/twenty.zh-CN.md)。

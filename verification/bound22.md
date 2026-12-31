@@ -57,7 +57,7 @@ To regenerate the drawings without reading the existing order-22 SVGs, use `pyth
 python -B reproduce.py --audit22
 ~~~
 
-Require exit status 0 and the final line `AUDIT 22 PASS  296 inputs  no solving or proof replay`. This checks the 13 JSON ledgers and their digests, then reconstructs and audits physical DIMACS clauses in increasing order. It checks D05 splice dependencies, T06 states, shard coverage and the suffix of each input. Temporary formulas are discarded after use. You can proceed directly to section 4 since solving also includes the audits.
+Require exit status 0 and the final line `AUDIT 22 PASS  296 inputs  no solving or proof replay`. This checks the 15 JSON ledgers and their digests, then reconstructs and audits physical DIMACS clauses in increasing order. It checks D05 splice dependencies, T06 states, shard coverage and the suffix of each input. Temporary formulas are discarded after use. You can proceed directly to section 4 since solving also includes the audits.
 
 ## 4. Independent recomputation and acceptance
 

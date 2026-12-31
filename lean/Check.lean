@@ -71,3 +71,9 @@ set_option pp.proofs false
 #print axioms ThrackleTwenty.member20
 #print axioms ThrackleTwenty.split20
 #print axioms ThrackleTwenty.afterW22
+#print ThrackleOddThetas.partition20
+#print axioms ThrackleOddThetas.partition20
+#print ThrackleOddThetas.intervals20
+#print axioms ThrackleOddThetas.intervals20
+#print ThrackleOddThetas.afterDirect
+#print axioms ThrackleOddThetas.afterDirect

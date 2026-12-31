@@ -1,13 +1,48 @@
+# v0.8 · Evidence for 20-T06 and 20-T07
+
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/thetas20.md) · [Reproduction](verification/README.md) · [29 final intervals](certificates/THETAS20.md)
+
+## Historical proof runs · 27 December 2026
+
+The two closed ledgers report an accepted LRAT proof for each final input. Each row below refers to one complete graph. Superseded parents contribute no proofs.
+
+| Graph | States | Orbits | Proofs | Accepted actions | Compressed bytes | Replay ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Θ(3,7,11) | 978 | 489 | 18 | 76,183,619 | 12,188,747,420 | 2,087,625 |
+| Θ(3,9,9) | 978 | 251 | 11 | 42,375,233 | 7,284,485,640 | 1,238,211 |
+| Total across graphs | 1,956 | 740 | 29 | 118,558,852 | 19,473,233,060 | 3,325,836 |
+
+[Public input data](certificates/poles20.json) include SHA-256 identifiers for the original private ledgers and canonical state ownership maps. [Per-shard records](certificates/thetas20.json) give the input and historical LRAT hashes, seeds and counts. The original ledger identifiers document provenance. No original ledger or proof volume is needed to regenerate the inputs and check fresh proofs.
+
+## Local source checks · 31 December 2026
+
+Independent ZIP extractions on Windows used 64-bit Python 3.12.9 and Lean 4.36.0, with shared limits of 25% CPU and 8 GiB committed memory.
+
+| Check | Observation |
+|---|---|
+| Coverage | 15 four-edge projections of 27 bits per graph. All 978 states per graph had one owner. The maps matched both historical digests |
+| Physical formulas | Two strengthened bases with 5,985 groups each. The regenerated base and wire digests matched. Every one of the 29 selector suffixes passed substitution and the final input SHA-256 matched |
+| Selected runs | `--audit20 --only 20-T07` checked 11 inputs. Selecting `20-T06-g04_c27` checked one input |
+| Census and atlas | 19 entries, six W22 targets, two direct proofs and eleven remaining. All 23 blind exports matched byte for byte. Offline Chrome checked both languages, a narrow viewport, six-edge highlighting and all shard commands |
+| Lean | Built `MathProof` and `replay`. `intervals20` has no axiom dependencies. `partition20` and `afterDirect` report `propext`, `Classical.choice` and `Quot.sound` |
+| Regression | 15 JSON digests matched. 114 tests passed, including 11 new checks. Solver, replay and cache orchestration used mocks |
+
+One complete input audit took 10.28 seconds and peaked near 175 MiB of committed memory. A separate build took 4.5 seconds and peaked near 2.37 GiB. These observations exclude solving, proof replay and installation.
+
+**No fresh solve or replay of the 29 proofs was performed during source validation.** Reproducing the full computation from this distribution requires `--thetas20`. The [written argument](proofs/thetas20.md) explains what remains outside Lean. Earlier sections below describe the scope of their own versions.
+
+---
+
 # v0.7 · Evidence for the order-20 census
 
-[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/twenty.md) · [Reproduction](verification/README.md) · [Cases](certificates/CASES20.md)
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/twenty.md) · [Reproduction](verification/census20.md) · [Cases](certificates/CASES20.md)
 
 Local checks on 31 December 2026 used separate source extractions on Windows with 64-bit Python 3.12.9 and Lean 4.36.0. Shared limits were 25% CPU and 8 GiB committed memory.
 
 | Check | Observation |
 |---|---|
 | Two enumerations | Direct partitions matched every key left after construction, chain reconstruction and coloring of 71 general candidates. Ten thetas, nine dumbbells, zero wedges |
-| Literature reduction | Six numerical targets. Seven thetas and six dumbbells remain outside the test, including both planned follow-ups |
+| Literature reduction | Six numerical targets. Seven thetas and six dumbbells remain outside the test, including 20-T06 and 20-T07 in v0.7 |
 | Blind generation | A separate copy with 13 Python modules and one HTML template, without reference tables, diagrams, Lean files or proofs, regenerated all 23 outputs byte for byte |
 | Atlas | Checked 20 vertices, 21 edges, parts, branch vertices and numbering per panel. Offline Chrome tests covered both languages, desktop and narrow layouts, all 19 selections, filters, search, chain highlighting and vertex adjacency |
 | Lean | [Four new theorems](lean/MathProof/Thrackle/Twenty.lean) checked. The inventory and split have no axiom dependencies. Membership and the conditional implication report `propext` and `Quot.sound`. Geometry and the W22 result remain in the written argument and explicit hypotheses |

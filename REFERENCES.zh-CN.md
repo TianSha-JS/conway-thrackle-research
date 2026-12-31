@@ -1,10 +1,14 @@
 # 至多 22 点的文献与依赖
 
-## v0.7 的前提
+## v0.8 的两项直接证明
+
+[两种奇长三路图](proofs/thetas20.zh-CN.md)用到本仓库中的球面奇偶性和四边论证。[29 个输入](certificates/THETAS20.md)不依赖低阶上界或 W22。外部编译和求解工具见[复现指南](verification/README.zh-CN.md)。排除每张图均要求该图全部最终区间的 LRAT 证明通过回放。
+
+## 分类与前序结论
 
 [固定点数的分类](proofs/twenty.zh-CN.md)用到度数计数、极大链、二分性和[旋转奇偶论证](proofs/README.zh-CN.md)。生成 19 项清单无需低阶计算结论。把至多 20 点的假想反例归入本层时才用到 [19 点二分结论](proofs/thetas.zh-CN.md)，并用 [22 点上界](proofs/bound22.zh-CN.md)限制原图边数。
 
-**六项条件排除**引用 Ivan Filković 的 [arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1) 定理 1.1(b) 和引理 4.2、4.3。[逐项表](certificates/CASES20.md)给出两个目标圈长。程序复核数值条件，未回放外部证明库。本版不使用 20-T06 和 20-T07 的单独排除证明。
+**六项条件排除**引用 Ivan Filković 的 [arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1) 定理 1.1(b) 和引理 4.2、4.3。[逐项表](certificates/CASES20.md)给出两个目标圈长。程序复核数值条件，未回放外部证明库。这六项与两项直接排除互不重叠。
 
 [首页](README.zh-CN.md) · [English](REFERENCES.md) · [19 点论证](proofs/nineteen.zh-CN.md) · [18 点论证](proofs/eighteen.zh-CN.md) · [17 点论证](proofs/README.zh-CN.md)
 

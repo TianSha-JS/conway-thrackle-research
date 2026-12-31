@@ -40,7 +40,7 @@ python -B reproduce.py --classify19 --lean
 python -B -m unittest discover -v
 ~~~
 
-`--out` 要求目标目录不存在。未指定时在内存重建，并与仓库中的 JSON、逐案表、SVG、HTML 和 Lean 清单逐一比较。`--audit19` 还会核对 13 个 JSON 文件，重建 T04–T06 的 27 位状态、轨道和分片归属，审计每张实际公式。成功末行应为 `AUDIT 19 PASS  31 inputs  no solving or proof replay`。该输出不代表理论结论成立。最后两条分别用于编译核对和回归测试。
+`--out` 要求目标目录不存在。未指定时在内存重建，并与仓库中的 JSON、逐案表、SVG、HTML 和 Lean 清单逐一比较。`--audit19` 还会核对 15 个 JSON 文件，重建 T04–T06 的 27 位状态、轨道和分片归属，审计每张实际公式。成功末行应为 `AUDIT 19 PASS  31 inputs  no solving or proof replay`。该输出不代表理论结论成立。最后两条分别用于编译核对和回归测试。
 
 要额外检查独立路线的全部输入，运行以下命令。请保留 `--audit19`，单独使用 `--independent19` 会开始求解。
 

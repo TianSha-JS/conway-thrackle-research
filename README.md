@@ -1,47 +1,45 @@
-# Conway’s thrackle conjecture · Candidate bipartite cores on 20 vertices
+# Conway’s thrackle conjecture · Two direct exclusions on 20 vertices
 
-**English** · [简体中文](README.zh-CN.md)　|　[Classification proof](proofs/twenty.md) · [19 cases](certificates/CASES20.md) · [Reproduction](verification/README.md) · [Evidence](RESULTS.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Proof](proofs/thetas20.md) · [Reproduction](verification/README.md) · [29 shards](certificates/THETAS20.md) · [Evidence](RESULTS.md)
 
-**TianSha**　·　**v0.7**　·　[Source available · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.8**　·　[Source available · MITNC-1.0](LICENSE)
 
-**There are exactly 19 candidate bipartite cores on 20 vertices with 21 edges.** Ten are thetas and nine are dumbbells. The published even-cycle result W22 and the doubling lemmas exclude six. **Thirteen lie outside this reduction. The bipartite case at order 20 remains open in this work.**
+**Neither Θ(3,7,11) nor Θ(3,9,9) admits a plane thrackle drawing.** A theta consists of three internally disjoint paths between the same two vertices. The parameters count edges. Both computer-assisted proofs work directly on the graph, independently of smaller-order bounds and W22.
 
-[![Overview of 10 thetas and 9 dumbbells. W22 marks the six cases covered by the literature reduction.](diagrams/20/index.svg)](diagrams/20/index.svg)
+| ID | Graph | Necessary states | Symmetry orbits | Final shards | Historical LRAT actions |
+|---|---|---:|---:|---:|---:|
+| [20-T06](diagrams/20/t_3_7_11.svg) | Θ(3,7,11) | 978 | 489 | 18 | 76,183,619 |
+| [20-T07](diagrams/20/t_3_9_9.svg) | Θ(3,9,9) | 978 | 251 | 11 | 42,375,233 |
 
-[Full overview](diagrams/20/index.svg) · [Offline interactive atlas](diagrams/20/index.html) · [Machine-readable census](certificates/L20b.json)
+## Reproduce from this source archive
 
-## Reproduce the classification from this repository
-
-Extract the source archive. From the directory containing `reproduce.py`, run the following with **Python 3.12**. Only the standard library is required. This works offline without previous releases, private research files, a SAT solver or proof volumes.
+Extract the full repository into a writable directory. Start in the folder containing `reproduce.py`. No previous release, private directory or archived proof volumes are required. Start with **64-bit Python 3.12** and the standard library.
 
 ~~~sh
-python -B -S reproduce.py --classify20
+python -B -S reproduce.py --audit20
 ~~~
 
-The tool reconstructs the census by two methods and compares the edge lists, bipartitions, rotation bits, Lean source roster and all diagrams. Look for the final line
+This rebuilds two base formulas and 29 physical inputs, checking pole states, symmetries, coverage, clauses and SHA-256 digests. `AUDIT 20 PASS` confirms the input audit only.
 
-~~~text
-CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19
+**To reproduce both complete computations**, also install Lean 4.36.0, Lake, native build tools and a text-LRAT capable CaDiCaL, preferably 2.1.2. In a clean extraction run the following command. It includes the input checks.
+
+~~~sh
+python -B -S reproduce.py --thetas20
 ~~~
 
-Append `--out runs/census20` to export 23 files into a new directory. With Lean 4.36.0 and Lake installed, add `--lean` to compile the discrete proofs. The [guide](verification/README.md) also gives a command for generation without reading the published answers.
+Each solver proof is replayed by the compiled Lean checker in this repository. Require exit code zero and a final line containing `THETAS 20 PASS` and `29/29 proofs`. New proofs are cached in `proof-cache/` and replayed again on every reuse. See [installation, single graphs, shards, caching and recovery](verification/README.md).
 
-**View the atlas without Python.** Open `diagrams/20/index.html` locally after extraction. This single HTML file contains all the data. GitHub’s file viewer may display the source. Switch languages, filter by family and W22 status, search by ID or lengths, select vertices or paths, inspect counterclockwise edge IDs and save a diagram as SVG. Colors mark the bipartition and rings mark degree-three vertices. The diagrams show connectivity only.
+**Resources and validation.** The 29 historical proofs occupied about 19.47 GB compressed. Reported replay times sum to about 55 minutes, excluding solving and compression. Allow tens of GB of free space including temporary files. Fresh end-to-end time and peak memory are unmeasured. Source validation rebuilt all inputs and compiled the checker. It did not rerun the 29 solves or proof replays. The geometric implications require the [written argument](proofs/thetas20.md).
 
-## Scope of the classification
+## Where the 19 candidates stand
 
-Consider finite simple graphs. In a plane thrackle, adjacent edges meet only at their shared endpoint and independent edges cross exactly once. The [bipartite result through order 19](BIPARTITE19.md) and the [edge bound through order 22](BOUND22.md), with their stated premises, place a hypothetical bipartite counterexample on at most 20 vertices in this census.
+[![19 bipartite cores, six W22 targets, two direct LRAT exclusions and eleven remaining cases](diagrams/20/index.svg)](diagrams/20/index.svg)
 
-We classify connected bipartite graphs on 20 vertices with 21 edges, minimum degree at least two and no 4-cycle, up to isomorphism. Each carries a representative of the branch rotations permitted by parity. At fixed parameters the enumeration is independent of earlier computations and W22.
+[Offline atlas](diagrams/20/index.html) · [19 cases](certificates/CASES20.md) · [Classification proof](proofs/twenty.md) · [Census guide](verification/census20.md) · [JSON](certificates/L20b.json)
 
-| Family | Candidates | W22 targets | Outside W22 |
-|---|---:|---:|---:|
-| Θ · theta | 10 | 3 | 7 |
-| D · dumbbell | 9 | 3 | 6 |
-| W · two cycles meeting at one vertex | 0 | 0 | 0 |
-| **Total** | **19** | **6** | **13** |
+Open `diagrams/20/index.html` locally after extraction. The atlas works without a server. Filter by “Direct exclusions”, highlight “Six pole edges” and choose either graph, both graphs or a final shard to see the corresponding command. Run the command in a terminal. The diagrams show connectivity only. Use the table for required rotations.
 
-The 22 in W22 bounds the sum of two even cycle lengths. The code checks the six target pairs. The geometric doubling lemmas and exclusion theorem are [external](REFERENCES.md). Separate verification of 20-T06 and 20-T07 is planned for v0.8. Both count among the 13 in this release. Candidate status makes no assertion of realizability.
+Run `python -B -S reproduce.py --classify20` separately to regenerate the v0.7 census and updated atlas. Connected bipartite graphs on 20 vertices with 21 edges, minimum degree at least two and no 4-cycle give exactly ten thetas and nine dumbbells up to isomorphism. [Doubling and W22](REFERENCES.md) exclude six. The two direct proofs cover two of the other thirteen. **Eleven remain in this release, five thetas and six dumbbells.** The full bipartite case at order 20 remains open here.
 
 ## Earlier results and citation
 

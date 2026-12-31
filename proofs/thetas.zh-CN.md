@@ -1,6 +1,6 @@
 # 至多 19 点二分缠绕图的排除论证
 
-[首页](../README.zh-CN.md) · [English](thetas.md) · [分片表](../certificates/THETAS19.md) · [复现](../verification/README.zh-CN.md)
+[首页](../README.zh-CN.md) · [English](thetas.md) · [分片表](../certificates/THETAS19.md) · [复现](../verification/order19.zh-CN.md)
 
 ## 1. 命题与前提
 
