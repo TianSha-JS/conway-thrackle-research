@@ -1,6 +1,6 @@
 # v0.6 · Dependencies and vertex maps / 依赖和顶点对应
 
-[Proof](../proofs/bound22.md) · [数学证明](../proofs/bound22.zh-CN.md) · [Reproduction](../verification/README.md) · [复现](../verification/README.zh-CN.md)
+[Proof](../proofs/bound22.md) · [数学证明](../proofs/bound22.zh-CN.md) · [Reproduction](../verification/bound22.md) · [复现](../verification/bound22.zh-CN.md)
 
 ## From the illustrations to the formula inputs / 从示意图到求解输入
 

@@ -7,7 +7,8 @@ from .ledgers import ROOT, STRENGTHENED, require
 CERT = ROOT / "certificates"
 JSON_FILES = ("L17.json", "receipts.json", "L18.json", "receipts18.json",
               "additional18.json", "through16.json", "L19b.json", "receipts19.json",
-              "dumbbells19.json", "windows19.json", "thetas19.json", "poles19.json")
+              "dumbbells19.json", "windows19.json", "thetas19.json", "poles19.json",
+              "L20b.json")
 
 
 def check_receipts(table):
@@ -40,5 +41,5 @@ def check_manifest(table18=None):
 
 def check_package(table, table18):
     check_receipts(table)
-    require(check_manifest(table18) == 12, "incomplete source snapshot")
-    print("INDEX PASS  12 JSON ledgers. No proof replay.")
+    require(check_manifest(table18) == 13, "incomplete source snapshot")
+    print("INDEX PASS  13 JSON ledgers. No proof replay.")

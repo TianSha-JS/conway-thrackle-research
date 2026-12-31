@@ -2,7 +2,7 @@
 
 [English](BIPARTITE19.md) · **简体中文**　|　[16 项清单](certificates/CASES19.md) · [数学论证](proofs/thetas.zh-CN.md) · [复现指南](verification/order19.zh-CN.md) · [核验记录](RESULTS.zh-CN.md)
 
-[v0.6](README.zh-CN.md) · **TianSha**　·　**v0.5**　·　[源码可用 · MITNC-1.0](LICENSE)
+[v0.6](BOUND22.zh-CN.md) · **TianSha**　·　**v0.5**　·　[源码可用 · MITNC-1.0](LICENSE)
 
 在平面缠绕画法中，相邻边只在公共端点相遇，独立边恰好横穿一次。项目的计算机辅助论证在下述前提下得到 **任何至多 19 个顶点的有限简单二分缠绕图，都满足边数不超过顶点数**。结论不涵盖所有 19 点非二分图。一般猜想仍未解决。
 

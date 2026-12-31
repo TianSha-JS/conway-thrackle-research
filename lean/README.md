@@ -1,5 +1,20 @@
 # Lean 4 · 清单与 LRAT 检查器
 
+## Order 20 · 20 点二分候选分类
+
+[Twenty.lean](MathProof/Thrackle/Twenty.lean) builds on the general roster, the even-cycle predicate and the doubling test. Run `python -B -S reproduce.py --classify20 --lean` from the repository root. [Check.lean](Check.lean) prints each statement and its dependencies.
+
+[Twenty.lean](MathProof/Thrackle/Twenty.lean)复用一般核心枚举、偶圈判据和倍增条件。在仓库根目录执行 `python -B -S reproduce.py --classify20 --lean` 即可编译。以下定理均在 `ThrackleTwenty` 命名空间。
+
+| Theorem / 定理 | Scope / 范围 |
+|---|---|
+| `inventory20` | 71 general candidates, exact nonrepeating roster of 19, all rotation bits zero · 一般候选 71 项，二分清单恰有 19 项，无重复且旋转号均为零 |
+| `member20` | Membership iff permitted parameters, total 21 and even cycles · 成员条件恰为合法参数、总长 21 和各圈为偶圈 |
+| `split20` | Six ordered lobe pairs, seven other thetas and six other dumbbells · 6 项倍增目标，另有 7 种三路图和 6 种哑铃图 |
+| `afterW22` | Conditional implication taking doubling and W22 separately as hypotheses · 条件推论，倍增及 W22 均为显式前提 |
+
+The geometric reduction, planar parity, drawings and SVGs are outside these Lean statements. 从画法到核心的归约、平面奇偶论证和图示需要另行审阅。
+
 [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
 
 The [toolchain](lean-toolchain) is Lean 4.36.0. This [Lake package](lakefile.toml) uses the Lean standard library only. Run from the repository root in an independent environment with that toolchain available.

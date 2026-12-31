@@ -63,3 +63,11 @@ set_option pp.proofs false
 #print axioms ThrackleBound.targets22
 #print ThrackleBound.exclude22
 #print axioms ThrackleBound.exclude22
+#print ThrackleTwenty.inventory20
+#print ThrackleTwenty.member20
+#print ThrackleTwenty.split20
+#print ThrackleTwenty.afterW22
+#print axioms ThrackleTwenty.inventory20
+#print axioms ThrackleTwenty.member20
+#print axioms ThrackleTwenty.split20
+#print axioms ThrackleTwenty.afterW22

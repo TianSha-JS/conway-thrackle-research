@@ -128,6 +128,8 @@ def main():
     levels[19].update(dependencies(census, levels[17]))
     check_package(levels[17], levels[18])
     if args.action == "census":
+        from .twenty import verify as classify20
+        classify20()
         print("INDEX PASS  no solving or LRAT replay")
         return
     selected = choose(parser, args, levels)

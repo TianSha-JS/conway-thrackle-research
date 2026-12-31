@@ -1,5 +1,11 @@
 # Sources and dependencies through order 22
 
+## v0.7 · Which claims use prior results?
+
+The [fixed-order classification](proofs/twenty.md) uses degree counting, chain lengths, bipartiteness and the [parity argument](proofs/README.md). Its 19 entries can be regenerated without any earlier computational bound. The application to hypothetical counterexamples on at most 20 vertices uses the [order-19 bipartite result](proofs/thetas.md) and, for the original graph’s edge count, the [bound through order 22](proofs/bound22.md).
+
+For the **six conditional exclusions**, the argument uses Ivan Filković, [arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1), Theorem 1.1(b) and Lemmas 4.2–4.3. The [table](certificates/CASES20.md) records the lobe lengths. The command checks the numerical hypotheses and does not replay the external proof library. No separate proof for 20-T06 or 20-T07 is used here.
+
 [Home](README.md) · [简体中文](REFERENCES.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Order 18](proofs/eighteen.md) · [Order 17](proofs/README.md)
 
 ## v0.6 · General edge bound

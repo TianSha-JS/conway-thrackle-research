@@ -1,6 +1,25 @@
+# v0.7 · Evidence for the order-20 census
+
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/twenty.md) · [Reproduction](verification/README.md) · [Cases](certificates/CASES20.md)
+
+Local checks on 31 December 2026 used separate source extractions on Windows with 64-bit Python 3.12.9 and Lean 4.36.0. Shared limits were 25% CPU and 8 GiB committed memory.
+
+| Check | Observation |
+|---|---|
+| Two enumerations | Direct partitions matched every key left after construction, chain reconstruction and coloring of 71 general candidates. Ten thetas, nine dumbbells, zero wedges |
+| Literature reduction | Six numerical targets. Seven thetas and six dumbbells remain outside the test, including both planned follow-ups |
+| Blind generation | A separate copy with 13 Python modules and one HTML template, without reference tables, diagrams, Lean files or proofs, regenerated all 23 outputs byte for byte |
+| Atlas | Checked 20 vertices, 21 edges, parts, branch vertices and numbering per panel. Offline Chrome tests covered both languages, desktop and narrow layouts, all 19 selections, filters, search, chain highlighting and vertex adjacency |
+| Lean | [Four new theorems](lean/MathProof/Thrackle/Twenty.lean) checked. The inventory and split have no axiom dependencies. Membership and the conditional implication report `propext` and `Quot.sound`. Geometry and the W22 result remain in the written argument and explicit hypotheses |
+| Regressions | 103 tests passed, including 15 new ones. All 13 JSON digests matched. The earlier order-19 and order-22 classifications and diagrams were regenerated |
+
+No new SAT solve, historical proof replay or external certificate verification was performed. Completeness concerns the candidate roster under the stated conditions. Earlier checks retain their original dates and scopes below.
+
+---
+
 # The edge bound through order 22 · v0.6 evidence
 
-[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/bound22.md) · [Reproduction](verification/README.md) · [Inputs](certificates/BOUND22.md)
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Proof](proofs/bound22.md) · [Reproduction](verification/bound22.md) · [Inputs](certificates/BOUND22.md)
 
 ## Source checks for this version
 
@@ -24,7 +43,7 @@ The sections below retain the evidence for previous versions. The bipartite H18 
 
 # Bipartite cores of order 19 · v0.5 evidence
 
-[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/thetas.md) · [Shards](certificates/THETAS19.md) · [Fresh runs](verification/README.md)
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/thetas.md) · [Shards](certificates/THETAS19.md) · [Fresh runs](verification/bound22.md)
 
 ## Archived research evidence
 
@@ -57,7 +76,7 @@ The remaining sections preserve earlier records. Their commands, proof volumes a
 
 ## Verification of four 19-vertex dumbbells · v0.4
 
-[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/dumbbells.md) · [Reproduction guide](verification/README.md) · [Eight proofs](certificates/DUMBBELLS19.md)
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/dumbbells.md) · [Reproduction guide](verification/bound22.md) · [Eight proofs](certificates/DUMBBELLS19.md)
 
 ## Full replay on 29 December 2026
 
@@ -105,7 +124,7 @@ Earlier records follow. Counts of exports, tests and bundled archives refer to t
 
 ## Classification and checks at order 19 · v0.3
 
-[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Reproduction guide](verification/README.md)
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Order 19](proofs/nineteen.md) · [Reproduction guide](verification/bound22.md)
 
 ### Checks on 28 December 2026
 
@@ -131,7 +150,7 @@ This run regenerated the inputs and replayed existing proofs. It did not repeat 
 
 ## Appendix · Checks through order 18 recorded for v0.2
 
-[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/eighteen.md) · [Reproduction guide](verification/README.md)
+[Home](README.md) · [简体中文](RESULTS.zh-CN.md) · [Argument](proofs/eighteen.md) · [Reproduction guide](verification/bound22.md)
 
 The statement under study is that **a finite simple plane thrackle with at most 18 vertices has at most as many edges as vertices**. The historical computer-assisted argument invokes two external results. Version 0.2 also supplies a computation that can check the premises directly. That second route has not been run to completion here.
 

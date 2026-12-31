@@ -1,6 +1,6 @@
 # 至多 22 点的一般边数上界
 
-[首页](../README.zh-CN.md) · [English](bound22.md) · [从源码复现](../verification/README.zh-CN.md) · [依赖清单](../certificates/BOUND22.md)
+[首页](../README.zh-CN.md) · [English](bound22.md) · [从源码复现](../verification/bound22.zh-CN.md) · [依赖清单](../certificates/BOUND22.md)
 
 **定理。** 设有限简单图有平面缠绕画法，顶点数为 $n$，边数为 $m$。若 $n\le 22$，则 $m\le n+1$。图可以不连通，也可以含奇圈。等式 $m=n+1$ 在这个论证中没有被排除。
 
@@ -83,4 +83,4 @@ $$
 2. [D05 的 14 个剪接](../certificates/DUMBBELLS19.md)只会用到两个短图。其中 12 次得到 $D(6,8,4)$，2 次得到 $D(8,8,2)$。二者已经在上述 49 项中直接处理，另需 D05 自身的一份输入。
 3. [T06 的端点投影](thetas.zh-CN.md)将 978 个必要状态归为 251 个代表。四个分片合起来覆盖所有原状态，缺一不可。对每个输入，真实画法都必须满足相应的必要条件，分片情形只需经过允许的重标号落在其中一片。独立检查器逐份接受空子句推导后才能据此排除。
 4. [分类代码](../algorithms/extremes22.py)遍历六个点对的 $4^6$ 种重数赋值（含待剔除的三重边），检查度数、连通性，尝试所有 24 种重标号。随后展开六条链，核对[顶点双射](../certificates/BOUND22.md)下全部 20 条原边与已有候选完全相同。示意图不规定端点轮换，使用的是 19 点证明中对所有允许画法的排除。
-5. [Lean 模块](../lean/MathProof/Thrackle/Bound22.lean)检查数值界、重数分类、清单成员及条件推论。取核心、原图与子图对应、几何必要性仍需结合本文和下层论证审阅。[复现指南](../verification/README.zh-CN.md)区分输入审计、原论证及独立重算。
+5. [Lean 模块](../lean/MathProof/Thrackle/Bound22.lean)检查数值界、重数分类、清单成员及条件推论。取核心、原图与子图对应、几何必要性仍需结合本文和下层论证审阅。[复现指南](../verification/bound22.zh-CN.md)区分输入审计、原论证及独立重算。

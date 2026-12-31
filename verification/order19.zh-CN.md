@@ -17,7 +17,7 @@
 
 ## 1. 准备工具
 
-1. 下载 v0.6 源码 ZIP 或历史 v0.5 源码 ZIP，解压至独立可写目录。旧标签可能含大型证明。所有命令在含 `reproduce.py` 的根目录运行。
+1. 下载 当前版本源码 ZIP，解压至独立可写目录。旧标签可能含大型证明。所有命令在含 `reproduce.py` 的根目录运行。
 2. 安装 64 位 Python 3.12。只用标准库。保留断言，禁用 `-O`、`-OO` 和 `PYTHONOPTIMIZE`。若命令名为 `python3`，相应替换。
 3. 安装 [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)，包括 Lake 和本机编译工具。若使用 elan，预先安装 `lean/lean-toolchain` 指定的工具链。第一次安装可能联网。
 4. 安装支持 `--lrat --no-binary` 的 [CaDiCaL](https://github.com/arminbiere/cadical)。研究使用 2.1.2。驱动程序按 `--solver`、系统 PATH、Lean 工具目录的顺序查找。可将 `--solver "路径"` 加到求解命令。程序打印版本。准备完成后可以断网运行。
@@ -40,7 +40,7 @@ python -B reproduce.py --classify19 --lean
 python -B -m unittest discover -v
 ~~~
 
-`--out` 要求目标目录不存在。未指定时在内存重建，并与仓库中的 JSON、逐案表、SVG、HTML 和 Lean 清单逐一比较。`--audit19` 还会核对 12 个 JSON 文件，重建 T04–T06 的 27 位状态、轨道和分片归属，审计每张实际公式。成功末行应为 `AUDIT 19 PASS  31 inputs  no solving or proof replay`。该输出不代表理论结论成立。最后两条分别用于编译核对和回归测试。
+`--out` 要求目标目录不存在。未指定时在内存重建，并与仓库中的 JSON、逐案表、SVG、HTML 和 Lean 清单逐一比较。`--audit19` 还会核对 13 个 JSON 文件，重建 T04–T06 的 27 位状态、轨道和分片归属，审计每张实际公式。成功末行应为 `AUDIT 19 PASS  31 inputs  no solving or proof replay`。该输出不代表理论结论成立。最后两条分别用于编译核对和回归测试。
 
 要额外检查独立路线的全部输入，运行以下命令。请保留 `--audit19`，单独使用 `--independent19` 会开始求解。
 

@@ -1,104 +1,72 @@
-# v0.6 · Reproduce the edge bound through order 22
+# v0.7 · Reproduce the complete candidate census at order 20
 
-[Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/bound22.md) · [Dependencies](../certificates/BOUND22.md) · [v0.5 and older commands](order19.md)
+[Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/twenty.md) · [19 cases](../certificates/CASES20.md) · [Measurements](../RESULTS.md)
 
-## Choose a check
+## 1. Setup
 
-| Goal | Options | Tools and scope |
-|---|---|---|
-| Inspect the new implication | `--classify22` | Python reconstructs both shapes and deletions, checks four SVGs and the order-19 gallery |
-| Compile discrete theorems | `--classify22 --lean` | Add Lean and Lake to print statements and dependencies |
-| Check every input | `--audit22` | Python generates, parses and audits 296 inputs without solving or proof replay |
-| Recompute every finite premise | `--independent22` | Solve and check 296 proofs in order, without citing the finite results H16 and W22 |
-| Follow the historical argument | `--original22` | Solve and check 105 proofs, assuming H16, W22 and the doubling lemmas |
-| Recheck your own cache | Add `--cache DIR --cache-only` to either solve mode | Audit and replay again, stop if anything is missing, never start a solver |
+Extract the complete source ZIP into a separate directory. Open a terminal at the root containing `reproduce.py`. Use 64-bit Python 3.12 with the standard library. Substitute `python3` where necessary. Preserve the directory structure and keep assertions enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`.
 
-The claim is $n\le22\Rightarrow m\le n+1$. For an independent check, use the full recomputation and review the [written proof](../proofs/bound22.md) and the geometry it cites. Checksums, classifications, input audits and a successful Lean build alone cannot establish unsatisfiability.
+Classification, rendering and comparison work offline. They require no Python packages, CaDiCaL, Lean, Git history, previous release, external certificate or private directory. For viewing alone, open [diagrams/20/index.html](../diagrams/20/index.html) locally in a browser. No server is required. With JavaScript disabled, use the [static overview](../diagrams/20/index.svg) and [individual figures](../certificates/CASES20.md).
 
-## 1. Start with a clean directory
-
-1. Extract this source ZIP to a writable directory. Run from the root containing `reproduce.py`. Preserve the directory structure, hidden files and line endings. No Git history, earlier release, proof volume, private manifest or external certificate is needed. For Git, a shallow clone avoids large historical files.
-2. Install 64-bit Python 3.12. Only the standard library is needed. Keep assertions enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`. Substitute `python3` where necessary.
-3. Compilation and replay require [Lean 4.36.0 and Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and local compilation tools. With elan, install the version pinned in [lean-toolchain](../lean/lean-toolchain) in advance. The [Lake manifest](../lean/lake-manifest.json) is included. There is no Mathlib dependency.
-4. For solving, install [CaDiCaL](https://github.com/arminbiere/cadical) with text LRAT support. The research used 2.1.2. Put the executable on PATH or append `--solver "FULL_PATH"` to a solve command. Without that option the driver tries PATH and then the Lean toolchain. Tool installation may require internet access. Subsequent runs can be offline.
+## 2. One-command verification
 
 ~~~sh
-python --version
-cd lean
-lake env lean --version
-lake --version
-cd ..
-cadical --version
+python -B -S reproduce.py --classify20
 ~~~
 
-Use the last line when CaDiCaL is on PATH. None of these tools is bundled as a binary.
-
-## 2. Quick checks
-
-~~~sh
-python -B reproduce.py --classify22 --out runs/census22
-python -B reproduce.py --classify22 --lean
-python -B -m unittest discover -v
-~~~
-
-The first line needs only Python. Omit `--out` or give a new directory. After rebuilding the order-19 classification, the program checks the order-22 bounds and the two isomorphism classes. It expands every edge into a four-edge path, verifies all 20 surviving original edges and checks the vertices, endpoints, line styles and bytes of the diagrams. Look for these lines.
+`-B` prevents bytecode writes and `-S` skips site initialization. This mode reads the package without writing results. Specify `--classify20` explicitly. For compatibility the no-argument command still selects order 19. Require exit code zero and the following final lines.
 
 ~~~text
-k4  labelled=1  delete A-01-02-03-B  ->  T06 t_4_8_8
-double  labelled=6  delete B-16-17-18-D  ->  D05 d_8_8_4
-CLASSIFICATION 22 PASS  m=24 L=4 k=6  2 classes  4 diagrams  T06 + D05
+PARTITIONS + BFS PASS  71 general candidates, 19 bipartite
+ATLAS PASS  19 numbered SVGs, 1 overview, offline HTML, Markdown and JSON
+W22 TEST  6 targets, 13 outside. External reduction assumed. No proof replay.
+CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19
 ~~~
 
-To regenerate the drawings without reading the existing order-22 SVGs, use `python -B -m verification.extremes runs/redraw`. This export leaves the published diagrams untouched. The second quick check inspects Lean declarations. The third runs regression tests with simulated solving and replay.
+One route enumerates lengths directly. The other builds the general candidates, reconstructs maximal chains and tests bipartiteness by breadth-first search. The verifier compares every key, rotation, part and doubling target. It checks rendered segments, colors, labels and branch markers, compares all 23 rebuilt files and reads the Lean source roster. This step does not compile Lean, solve formulas or replay proofs.
 
-## 3. Audit all inputs
+## 3. Export and blind reconstruction
+
+The two commands below can be used independently. Use a new output name for each run. Existing directories will be refused.
 
 ~~~sh
-python -B reproduce.py --audit22
+python -B -S reproduce.py --classify20 --out runs/census20
+python -B -S -m verification.twenty runs/blind20
 ~~~
 
-Require exit status 0 and the final line `AUDIT 22 PASS  296 inputs  no solving or proof replay`. This checks the 12 JSON ledgers and their digests, then reconstructs and audits physical DIMACS clauses in increasing order. It checks D05 splice dependencies, T06 states, shard coverage and the suffix of each input. Temporary formulas are discarded after use. You can proceed directly to section 4 since solving also includes the audits.
+The first command compares against the package before exporting. The second builds the results from the generators and HTML template without reading published tables, figures, Lean files, checksums or proofs. This allows a separate reconstruction even if the reference outputs are missing. Expect `EXPORTED  23 files` from the second command. Both use the same output layout.
 
-## 4. Independent recomputation and acceptance
+| Output | Contents |
+|---|---|
+| `certificates/L20b.json` | 19 records and totals |
+| `certificates/CASES20.md` | Bilingual table with diagram links |
+| `diagrams/20/t_*.svg`, `d_*.svg` | Ten thetas and nine dumbbells |
+| `diagrams/20/index.svg` | Static overview |
+| `diagrams/20/index.html` | Self-contained offline atlas |
 
-Start with an empty cache. Reuse the directory when resuming.
+For an automatic comparison, first create uns/census20 as above. The next command performs a fresh blind export and only then compares the two directories. Expect MATCH  23 files byte for byte.
 
 ~~~sh
-python -B reproduce.py --independent22 --cache proof-cache
+python -B -S -m verification.twenty runs/compare20 --compare runs/census20
 ~~~
 
-1. The [188 inputs through order 16](../certificates/through16.json) establish the lower-order premises.
-2. The [49 inputs at order 17](../certificates/CASES.md) include five shortening cases using the bound through order 15. The [54 inputs at order 18](../certificates/CASES18.md) include eight using the bound through order 16. These stages total 291 inputs, including non-bipartite graphs.
-3. The one [D05](../certificates/DUMBBELLS19.md) input uses S02 and S04 from the 49. Finish with [T06](../certificates/THETAS19.md) f00 through f03 for a total of 296. The four shards cover 248, 250, 238 and 242 original states.
-4. The program regenerates each formula. Fresh solving requires CaDiCaL exit code 20 and a text proof. The separately compiled [LRAT checker](../lean/README.md) round-trips the DIMACS bytes and checks the derivation of the empty clause. Cached proofs also require replay. Any failure prevents the final success message.
+Vertices run from 0 to 19 and edges from 0 to 20. In the JSON, `edges[i]` gives the endpoints of edge i. The `rotations` field gives counterclockwise edge IDs by branch vertex. The first of the two `parts` contains vertex 0. The `cycles` field lists original cycle lengths, `wedge` lists doubled target lengths and `w22` records the numerical test. The atlas marks 20-T06 and 20-T07 as planned follow-ups. Both remain in the census.
 
-Require exit code 0 and this final line. Review the written geometry separately.
-
-~~~text
-INDEPENDENT 22 PASS  296 proofs  general H18 + D05 + T06  review geometry
-~~~
-
-**Alternative using the historical premises**
+## 4. Optional formal checks and regression tests
 
 ~~~sh
-python -B reproduce.py --original22 --cache proof-cache
+python -B -S reproduce.py --classify20 --lean
+python -B -S -m verification
+python -B -S -m unittest discover -v
 ~~~
 
-This uses [H16 and the W22 reductions](../REFERENCES.md) and recomputes 49 + 51 + 1 + 4 inputs. Expect `ORIGINAL 22 PASS  105 proofs  H16 and W22 remain external  review geometry`. These 105 inputs form a subset of the independent route. The 22 in W22 bounds a sum of cycle lengths. The older command `--independent19` covers only the bipartite subset at lower orders and cannot replace the general order-18 bound.
+The first command needs [Lean 4.36.0 and Lake](../lean/README.md) installed in advance. Acquiring the toolchain may require internet access. It builds the mathematical library and prints the four new statements and their axiom dependencies. The last line starts with `LEAN CLASSIFICATION 20 PASS`. The second command checks all 13 JSON digests and the historical ledgers. The third runs the regression tests, using mocks for solver and replay orchestration. None of these commands solves research instances.
 
-## 5. Cache, interruptions and failures
+On Windows with Python 3.12.9 and shared limits of 25% CPU and 8 GiB committed memory, a classification with export took about 0.08 seconds and peaked near 17 MiB of committed memory. A check including Lean took about 5 seconds and peaked near 2.4 GiB. These are individual observations excluding installation. The Python census needs no dedicated GPU or large-memory machine.
 
-~~~sh
-python -B reproduce.py --independent22 --cache proof-cache --cache-only
-~~~
+## 5. Scope and troubleshooting
 
-- Both solve modes default to `proof-cache` at the repository root. Accepted proofs are keyed by graph name and formula SHA-256. Specify `--cache` explicitly for read-only cache replay. To check the historical route replace `--independent22` with `--original22`. Missing files stop the run without starting a solver.
-- Use a single writer per cache. Create `STOP` at the repository root to request cancellation at a checkpoint. External programs already running may finish their current call first. Remove `STOP` and repeat the same command to resume. An unfinished individual solve must start again.
-- On a digest mismatch check the download, line endings and Python version. Keep the expected hashes unchanged. Preserve a damaged cache for diagnosis and try a new directory. If `--lrat --no-binary` is unsupported, check the solver version and path.
-- Timeouts, memory or disk exhaustion, unexpected exit codes and checker rejection leave the corresponding input unverified. A satisfying assignment for necessary conditions alone does not demonstrate a counterexample. Retain console output, the failing input ID and tool versions.
-
-## 6. Hardware and limits of the measurements
-
-The reference machine used Windows 11, a Ryzen 9 9950X3D, 32 GB of RAM and an NVMe SSD. Solving can take much more time and space than an input audit. For recomputation, plan for a modern 64-bit CPU, 32 GB of RAM and ample SSD capacity. No dedicated GPU is needed. A starting allowance of 150 GB free is a planning suggestion. Monitor the cache and the current uncompressed proof, with room to expand. Minimum hardware, total runtime and peak disk usage for a complete rerun are unmeasured.
-
-The [evidence log](../RESULTS.md) separates the input audit from historical LRAT receipts. A successful end-to-end solve and replay of all 296 proofs remains unconfirmed.
+- On a mismatch, check the extracted directory structure, Python version and possible mixing of releases. A root-level `STOP` file interrupts verification. Preserve any failed run and use a clean extraction for comparison.
+- If only the Lean step fails, check that `lake` is on PATH and that the version pinned by [lean-toolchain](../lean/lean-toolchain) is installed. The Python census can run separately.
+- The full census has 19 candidates. Six qualify for the literature reduction. Thirteen lie outside it. The geometric doubling lemmas and W22 require the [cited sources](../REFERENCES.md). These commands do not decide realizability for the 13.
+- For the earlier computations see [v0.5 and older versions](order19.md) and [v0.6](bound22.md). Their separate solver routes have higher resource requirements.

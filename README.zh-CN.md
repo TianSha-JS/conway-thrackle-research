@@ -1,58 +1,48 @@
-# 康威缠绕图猜想 · 至多 22 点的边数上界
+# 康威缠绕图猜想 · 20 点二分候选核心的完整分类
 
-[English](README.md) · **简体中文**　|　[完整证明](proofs/bound22.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [依赖清单](certificates/BOUND22.md) · [核验记录](RESULTS.zh-CN.md)
+[English](README.md) · **简体中文**　|　[分类证明](proofs/twenty.zh-CN.md) · [19 项清单](certificates/CASES20.md) · [复现指南](verification/README.zh-CN.md) · [核验记录](RESULTS.zh-CN.md)
 
-**TianSha**　·　**v0.6**　·　[源码可用 · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.7**　·　[源码可用 · MITNC-1.0](LICENSE)
 
-**定理**　若一个有限简单图有平面缠绕画法，且顶点数 $n$ 不超过 22，则边数 $m$ 至多比顶点数多一条。
+**20 个顶点、21 条边的二分候选核心恰有 19 种。** 其中 10 种是三路图，9 种是哑铃图。把已有文献中的共点双偶圈结论 W22 和倍增引理用于这份清单，可以排除 6 种。**本版还有 13 种未由这一步排除，20 点二分情形尚未全部解决。**
 
-$$
-n\le 22\quad\Longrightarrow\quad m\le n+1.
-$$
+[![20 点二分候选核心总览。上方为 10 种三路图，下方为 9 种哑铃图。标有 W22 的 6 种可由文献归约排除](diagrams/20/index.svg)](diagrams/20/index.svg)
 
-在缠绕画法中，相邻边只在公共端点相遇，独立边正好横穿一次。这个上界对非二分图和不连通图也适用。康威猜想要求 $m\le n$，本版仍允许 $m=n+1$。一般猜想仍未解决。
+[打开总览大图](diagrams/20/index.svg) · [离线交互式图册](diagrams/20/index.html) · [机器可读数据](certificates/L20b.json)
 
-## 为什么只需看两种形状
+## 只下载本仓库，怎样复现？
 
-如果边数至少多两条，可以取一个无叶的连通核心，把内部只经过二度点的路径逐条计数。删去最长的一条链后，余图仍多一条边。依据[至多 18 点的一般图结论](proofs/eighteen.zh-CN.md)，余图至少有 20 条边。核心至多有 24 条边，分成至多六条链，因此只能是六条链各长四。四个分支点之间只有以下两种连法。
-
-| 22 个顶点，24 条边 | 删除虚线链和三个内点后，19 个顶点，20 条边 |
-|:---:|:---:|
-| ![完全图的六条边各换成一条四边路](diagrams/22/k4.svg) | ![删去 AB 链得到三路图 T06](diagrams/22/k4-t06.svg) |
-| **第一型 · 完全图细分** | 删去 AB，留下 [T06 · Θ(4,8,8)](proofs/thetas.zh-CN.md) |
-| ![两对平行边和两条匹配边全部细分](diagrams/22/double.svg) | ![删去 BD 链得到哑铃图 D05](diagrams/22/double-d05.svg) |
-| **第二型 · 双平行对** | 删去 BD，留下 [D05 · D(8,8,4)](proofs/dumbbells.zh-CN.md) |
-
-图中只表示连接关系。两次删链都保留端点。任何缠绕画法限制到子图仍然有效，而 T06、D05 已分别被排除。[逐步证明](proofs/bound22.zh-CN.md)附大图，[顶点对应表](certificates/BOUND22.md)可逐边核对。
-
-## 从源码复现
-
-下载这一版源码并解压到独立可写目录。无需旧版、私人文件或原始证明分卷。工具链需要另行安装，装好后可以离线运行。所有命令都从含 `reproduce.py` 的目录开始。
-
-**先看分类和输入。** 使用 64 位 Python 3.12，仅需标准库。第一条命令复原两种构型、两个子图和四张图示。第二条重建并审计全部 296 个公式输入。两条均不求解。
+解压源码，在含 `reproduce.py` 的目录使用 **Python 3.12** 运行下列命令。只用标准库，可以离线执行，无须旧版本、私人研究文件、SAT 求解器或原始证明分卷。
 
 ~~~sh
-python -B reproduce.py --classify22
-python -B reproduce.py --audit22
+python -B -S reproduce.py --classify20
 ~~~
 
-**独立重算全部计算前提。** 另需 [Lean 4.36.0 与 Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) 及 [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical)。以下命令编译检查器、重建公式、求解并逐份检查文本 LRAT 证明。
+程序先用两种方法得到候选清单，再逐项比较边表、二分组、旋转号、Lean 源码清单和所有图示。成功时最后一行应为
 
-~~~sh
-python -B reproduce.py --independent22 --cache proof-cache
+~~~text
+CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19
 ~~~
 
-| 验证层次 | 输入数 | 作用 |
-|---|---:|---|
-| 至多 16 点、17 点、18 点 | 188 + 49 + 54 | 取得一般图的 18 点结论 |
-| D05 | 1 | 另用的两个短图已包括在 49 项中 |
-| T06 | 4 | 共同覆盖 978 个必要状态 |
-| **合计** | **296** | 全部须有检查器接受的证明 |
+要在新目录导出 23 个文件，可追加 `--out runs/census20`。要独立编译离散证明，可在装有 Lean 4.36.0 与 Lake 的环境追加 `--lean`。[复现指南](verification/README.zh-CN.md)另给出了完全不读取参考答案的生成命令。
 
-[复现指南](verification/README.zh-CN.md)还提供沿用 H16、W22 文献前提的 105 项重算路线、缓存复查、配置与故障处理。旧版的 `--independent19` 只覆盖二分图，无法单独支撑本页的一般图上界。
+**看图无需安装 Python。** 在解压后的文件夹中双击 `diagrams/20/index.html`。网页内置全部数据，可单独复制使用。在 GitHub 上直接浏览 HTML 可能只看到源码。图册支持中英文切换、按类型和归约状态筛选、搜索编号或参数、点选顶点和路径、查看逆时针边号、保存单张 SVG。图中颜色表示两个顶点组，双圈标出三度点。所有图只表示连接关系。
 
-**证据范围**　源码验收与历史证明记录分列在[核验记录](RESULTS.zh-CN.md)。输入审计不证明公式不可满足。尚无整套 296 份证明从头重算并全部通过的实测记录。[Lean](lean/README.md)核对离散推论和检查器核心，图形归约和公式的几何必要性需要结合文稿审阅。
+## 分类涵盖什么？
 
-## 早期版本与引用
+讨论有限简单图。缠绕画法要求相邻边只在公共端点相遇，独立边恰好横穿一次。若至多 20 点存在二分反例，沿用 [19 点二分结论](BIPARTITE19.zh-CN.md)和 [22 点边数上界](BOUND22.zh-CN.md)及其前提，就能把它归入本层。
 
-[17 点](proofs/README.zh-CN.md) · [18 点](proofs/eighteen.zh-CN.md) · [19 点二分图与 16 种构型](BIPARTITE19.zh-CN.md) · [离线图册](diagrams/19/index.html) · [文献及依赖](REFERENCES.zh-CN.md) · [引用信息](CITATION.cff)
+本层只取连通、最小度至少为二、不含四圈的 20 点 21 边二分图。按同构去重，每种图保留符合必要奇偶条件的分支点旋转代表。固定这些条件后，清单的生成不依赖低阶计算或 W22。
+
+| 类型 | 候选 | 满足 W22 归约条件 | 本版余下 |
+|---|---:|---:|---:|
+| Θ 三路图 | 10 | 3 | 7 |
+| D 哑铃图 | 9 | 3 | 6 |
+| W 共点双圈图 | 0 | 0 | 0 |
+| **总计** | **19** | **6** | **13** |
+
+W22 的 22 指两个偶圈长度之和。程序核对六组目标长度，几何倍增及禁用定理来自[外部文献](REFERENCES.zh-CN.md)。20-T06、20-T07 的单独排除验证计划在 v0.8 公开，两者仍在本版的 13 项内。候选资格不保证存在缠绕画法。
+
+## 此前成果与引用
+
+[17 点](proofs/README.zh-CN.md) · [18 点](proofs/eighteen.zh-CN.md) · [19 点二分图](BIPARTITE19.zh-CN.md) · [19 点图册](diagrams/19/index.html) · [22 点边数上界](BOUND22.zh-CN.md) · [Lean](lean/README.md) · [引用信息](CITATION.cff)

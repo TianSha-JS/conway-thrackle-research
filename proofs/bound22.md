@@ -1,6 +1,6 @@
 # An edge bound for thrackles on at most 22 vertices
 
-[Home](../README.md) · [简体中文](bound22.zh-CN.md) · [Reproduction](../verification/README.md) · [Dependencies](../certificates/BOUND22.md)
+[Home](../README.md) · [简体中文](bound22.zh-CN.md) · [Reproduction](../verification/bound22.md) · [Dependencies](../certificates/BOUND22.md)
 
 **Theorem.** Let a finite simple graph with $n$ vertices and $m$ edges admit a plane thrackle drawing. If $n\le 22$, then $m\le n+1$. The graph may be disconnected and may contain odd cycles. The argument leaves the case $m=n+1$ open.
 
@@ -83,4 +83,4 @@ Both operations delete parts of the original graph without creating any new edge
 2. The [14 splice positions of D05](../certificates/DUMBBELLS19.md) lead to $D(6,8,4)$ twelve times and $D(8,8,2)$ twice. The 49 inputs already include both direct checks. D05 requires one further input.
 3. The [T06 projection](thetas.md) groups 978 necessary states into 251 representatives. All four shards are needed to cover the raw states. Any real drawing must satisfy the necessary conditions of the corresponding input, after an allowed relabelling into one of the shards where applicable. Each exclusion requires an independently accepted empty-clause derivation for every relevant input.
 4. The [classifier](../algorithms/extremes22.py) tests $4^6$ multiplicity assignments on six pairs, including triple edges before filtering. It checks degrees and connectivity and considers all 24 relabellings. It expands the six chains and checks all 20 remaining edges against the previous cases under the [vertex bijections](../certificates/BOUND22.md). The illustrations impose no rotations. The order-19 results exclude all allowed drawings of each graph.
-5. The [Lean module](../lean/MathProof/Thrackle/Bound22.lean) checks the arithmetic, the multiplicity split, roster membership and the conditional conclusion. Read this argument and the linked proofs for the core reduction, the subgraphs and the geometric necessity of the formulas. The [guide](../verification/README.md) separates input audits, the original argument and independent recomputation.
+5. The [Lean module](../lean/MathProof/Thrackle/Bound22.lean) checks the arithmetic, the multiplicity split, roster membership and the conditional conclusion. Read this argument and the linked proofs for the core reduction, the subgraphs and the geometric necessity of the formulas. The [guide](../verification/bound22.md) separates input audits, the original argument and independent recomputation.

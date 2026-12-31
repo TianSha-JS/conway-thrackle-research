@@ -1,58 +1,48 @@
-# Conway’s thrackle conjecture · An edge bound through 22 vertices
+# Conway’s thrackle conjecture · Candidate bipartite cores on 20 vertices
 
-**English** · [简体中文](README.zh-CN.md)　|　[Proof](proofs/bound22.md) · [Reproduction](verification/README.md) · [Dependencies](certificates/BOUND22.md) · [Evidence](RESULTS.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Classification proof](proofs/twenty.md) · [19 cases](certificates/CASES20.md) · [Reproduction](verification/README.md) · [Evidence](RESULTS.md)
 
-**TianSha**　·　**v0.6**　·　[Source available · MITNC-1.0](LICENSE)
+**TianSha**　·　**v0.7**　·　[Source available · MITNC-1.0](LICENSE)
 
-**Theorem**　In a finite simple plane thrackle on at most 22 vertices, the number of edges exceeds the number of vertices by at most one.
+**There are exactly 19 candidate bipartite cores on 20 vertices with 21 edges.** Ten are thetas and nine are dumbbells. The published even-cycle result W22 and the doubling lemmas exclude six. **Thirteen lie outside this reduction. The bipartite case at order 20 remains open in this work.**
 
-$$
-n\le 22\quad\Longrightarrow\quad m\le n+1.
-$$
+[![Overview of 10 thetas and 9 dumbbells. W22 marks the six cases covered by the literature reduction.](diagrams/20/index.svg)](diagrams/20/index.svg)
 
-Here $n$ counts vertices and $m$ counts edges. In a thrackle, adjacent edges meet only at their common endpoint and independent edges cross exactly once. The bound includes non-bipartite and disconnected graphs. Conway’s conjecture asks for $m\le n$. This result leaves $m=n+1$ open. The general conjecture remains unresolved.
+[Full overview](diagrams/20/index.svg) · [Offline interactive atlas](diagrams/20/index.html) · [Machine-readable census](certificates/L20b.json)
 
-## Why only two shapes remain
+## Reproduce the classification from this repository
 
-With at least two extra edges, take a connected leafless core and count the maximal chains through degree-two vertices. Deleting a longest chain leaves one extra edge. By [the general bound through order 18](proofs/eighteen.md) at least 20 edges survive. The core has at most 24 edges and at most six chains. This forces exactly six chains, each four edges long. Only two patterns connect the four branch vertices.
-
-| 22 vertices, 24 edges | Delete the dashed chain and its three internal vertices · 19 vertices, 20 edges |
-|:---:|:---:|
-| ![Each edge of K4 becomes a path of four edges](diagrams/22/k4.svg) | ![Deleting AB exposes the theta graph T06](diagrams/22/k4-t06.svg) |
-| **First shape · Subdivision of K₄** | Delete AB to get [T06 · Θ(4,8,8)](proofs/thetas.md) |
-| ![Two doubled pairs and a matching, each edge subdivided](diagrams/22/double.svg) | ![Deleting BD exposes the dumbbell D05](diagrams/22/double-d05.svg) |
-| **Second shape · Two doubled pairs** | Delete BD to get [D05 · D(8,8,4)](proofs/dumbbells.md) |
-
-The diagrams show adjacency only. Both endpoints of the deleted chain remain. A thrackle drawing would restrict to a drawing of the indicated subgraph, contradicting the respective exclusions. The [proof](proofs/bound22.md) includes larger figures and the [vertex maps](certificates/BOUND22.md) identify every surviving edge.
-
-## Reproduce from source
-
-Extract this source tree in a writable directory. No older download, private file or original proof volume is needed. Install the tools separately. Once installed they can run offline. Start in the directory containing `reproduce.py`.
-
-**Inspect the classification and inputs.** Use 64-bit Python 3.12 with the standard library. The first command recovers both shapes, both subgraphs and the four diagrams. The second rebuilds and audits all 296 formulas. Neither starts a solver.
+Extract the source archive. From the directory containing `reproduce.py`, run the following with **Python 3.12**. Only the standard library is required. This works offline without previous releases, private research files, a SAT solver or proof volumes.
 
 ~~~sh
-python -B reproduce.py --classify22
-python -B reproduce.py --audit22
+python -B -S reproduce.py --classify20
 ~~~
 
-**Recompute every finite premise.** Add [Lean 4.36.0 with Lake](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [CaDiCaL 2.1.2](https://github.com/arminbiere/cadical). This command builds the checker, regenerates the inputs, solves them and checks each text LRAT proof.
+The tool reconstructs the census by two methods and compares the edge lists, bipartitions, rotation bits, Lean source roster and all diagrams. Look for the final line
 
-~~~sh
-python -B reproduce.py --independent22 --cache proof-cache
+~~~text
+CLASSIFICATION 20 PASS  n=20 m=21 Theta=10 D=9 W=0 total=19
 ~~~
 
-| Stage | Inputs | Purpose |
-|---|---:|---|
-| Through 16, then 17 and 18 | 188 + 49 + 54 | General order-18 bound |
-| D05 | 1 | Both smaller supports already occur among the 49 |
-| T06 | 4 | Together cover 978 necessary states |
-| **Total** | **296** | Each requires an accepted proof |
+Append `--out runs/census20` to export 23 files into a new directory. With Lean 4.36.0 and Lake installed, add `--lean` to compile the discrete proofs. The [guide](verification/README.md) also gives a command for generation without reading the published answers.
 
-The [guide](verification/README.md) also explains the 105-input route using H16 and W22 from the literature, cache replay, hardware and troubleshooting. The older `--independent19` command covers bipartite graphs only and cannot supply the general bound through order 18.
+**View the atlas without Python.** Open `diagrams/20/index.html` locally after extraction. This single HTML file contains all the data. GitHub’s file viewer may display the source. Switch languages, filter by family and W22 status, search by ID or lengths, select vertices or paths, inspect counterclockwise edge IDs and save a diagram as SVG. Colors mark the bipartition and rings mark degree-three vertices. The diagrams show connectivity only.
 
-**Evidence.** The [records](RESULTS.md) distinguish source checks from historical proofs. Input audits cannot establish unsatisfiability. A successful end-to-end recomputation of all 296 proofs is still unconfirmed. [Lean](lean/README.md) checks discrete implications and the checker core. Review the graph reductions and the geometric necessity of the clauses in the written argument.
+## Scope of the classification
+
+Consider finite simple graphs. In a plane thrackle, adjacent edges meet only at their shared endpoint and independent edges cross exactly once. The [bipartite result through order 19](BIPARTITE19.md) and the [edge bound through order 22](BOUND22.md), with their stated premises, place a hypothetical bipartite counterexample on at most 20 vertices in this census.
+
+We classify connected bipartite graphs on 20 vertices with 21 edges, minimum degree at least two and no 4-cycle, up to isomorphism. Each carries a representative of the branch rotations permitted by parity. At fixed parameters the enumeration is independent of earlier computations and W22.
+
+| Family | Candidates | W22 targets | Outside W22 |
+|---|---:|---:|---:|
+| Θ · theta | 10 | 3 | 7 |
+| D · dumbbell | 9 | 3 | 6 |
+| W · two cycles meeting at one vertex | 0 | 0 | 0 |
+| **Total** | **19** | **6** | **13** |
+
+The 22 in W22 bounds the sum of two even cycle lengths. The code checks the six target pairs. The geometric doubling lemmas and exclusion theorem are [external](REFERENCES.md). Separate verification of 20-T06 and 20-T07 is planned for v0.8. Both count among the 13 in this release. Candidate status makes no assertion of realizability.
 
 ## Earlier results and citation
 
-[Order 17](proofs/README.md) · [Order 18](proofs/eighteen.md) · [Bipartite order 19 and the 16 cases](BIPARTITE19.md) · [Offline gallery](diagrams/19/index.html) · [References](REFERENCES.md) · [Citation](CITATION.cff)
+[Order 17](proofs/README.md) · [Order 18](proofs/eighteen.md) · [Bipartite order 19](BIPARTITE19.md) · [Order-19 atlas](diagrams/19/index.html) · [Edge bound through order 22](BOUND22.md) · [Lean](lean/README.md) · [Citation](CITATION.cff)

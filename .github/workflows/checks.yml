@@ -18,7 +18,11 @@ jobs:
       - name: Reject tracked solver output and proof volumes
         run: |
           if git ls-files | grep -Ei '\.(lrat|cnf|exe|zip)(\.|$)|(^|/)(assets|proof-cache)/'; then exit 1; fi
-      - name: Rebuild classifications and compare diagrams
+      - name: Rebuild order 20, the 19 diagrams, overview and offline atlas
+        run: python -B -S reproduce.py --classify20 --out runs/census20
+      - name: Compare the blind order-20 export byte for byte
+        run: python -B -S -m verification.twenty runs/blind20 --compare runs/census20
+      - name: Rebuild order 19 and compare diagrams
         run: python -B -S reproduce.py --classify19 --out runs/census19
       - name: Verify both order-22 subgraphs and four diagrams
         run: python -B -S reproduce.py --classify22 --out runs/census22

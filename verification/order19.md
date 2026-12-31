@@ -17,7 +17,7 @@ This distribution provides source and historical records. No private archive is 
 
 ## 1. Tools
 
-1. Download the v0.6 source ZIP or the historical v0.5 source ZIP. Use a separate writable directory. Older tags can include large proofs. Start in the root containing `reproduce.py`.
+1. Download the current source ZIP. Use a separate writable directory. Older tags can include large proofs. Start in the root containing `reproduce.py`.
 2. Use 64-bit Python 3.12. The standard library is sufficient. Keep assertions enabled, without `-O`, `-OO` or `PYTHONOPTIMIZE`. Substitute `python3` if necessary.
 3. Install [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) with Lake and native build tools. With elan, preinstall the toolchain specified by `lean/lean-toolchain`. Initial installation may require network access.
 4. Install [CaDiCaL](https://github.com/arminbiere/cadical) supporting `--lrat --no-binary`. The research runs used 2.1.2. The driver searches the explicit `--solver PATH`, PATH and the Lean toolchain in that order. It prints the version. Once provisioned, the project can run offline.
@@ -40,7 +40,7 @@ python -B reproduce.py --classify19 --lean
 python -B -m unittest discover -v
 ~~~
 
-The export destination must be new. Without `--out` the driver rebuilds the census in memory and compares the JSON, tables, SVGs, HTML and Lean roster. `--audit19` additionally checks 12 JSON files, reconstructs the T04–T06 27-bit states, orbits and shard ownership, then audits the physical formulas. The expected last line is `AUDIT 19 PASS  31 inputs  no solving or proof replay`. This alone does not establish any UNSAT result. The final two commands compile the discrete checks and run regression tests.
+The export destination must be new. Without `--out` the driver rebuilds the census in memory and compares the JSON, tables, SVGs, HTML and Lean roster. `--audit19` additionally checks 13 JSON files, reconstructs the T04–T06 27-bit states, orbits and shard ownership, then audits the physical formulas. The expected last line is `AUDIT 19 PASS  31 inputs  no solving or proof replay`. This alone does not establish any UNSAT result. The final two commands compile the discrete checks and run regression tests.
 
 To check every input of the independent route, run the following command. Keep `--audit19` in place. Using `--independent19` alone starts a solver.
 

@@ -1,5 +1,11 @@
 # Evidence files · 证据文件
 
+[20-vertex table / 20 点逐项表](CASES20.md) · [JSON](L20b.json) · [Atlas / 图册](../diagrams/20/index.html)
+
+The 19 records store labeled edges, rotations, parts, cycle lengths and W22 targets. They contain no order-20 proof claims beyond the scope in the [classification proof](../proofs/twenty.md). The generator rebuilds them without using these records.
+
+19 项记录包含边表、旋转、二分组、圈长和 W22 目标。其适用范围见[分类证明](../proofs/twenty.zh-CN.md)。生成程序无需预先读取这些记录。
+
 [22-vertex dependencies, vertex bijections and input counts / 22 点依赖、顶点双射及输入数](BOUND22.md)
 
 The general bound uses the existing twelve JSON ledgers. The two order-22 shapes are regenerated in memory. No precomputed order-22 census is read.
@@ -65,6 +71,6 @@ The 37 `full` rows include four strengthened variants marked `full-alt` in the r
 | `gzip`, `wires`, `verified` | Hashes of gzip proof, input definitions and original acceptance record · 压缩证明、变量表和原核验记录摘要 |
 | `seed`, `solver_seconds`, `replay_ms` | Historical seed (0 for default), solver seconds and checker milliseconds · 历史种子（0 代表默认）、求解秒数与回放毫秒数 |
 
-[SHA256SUMS](../SHA256SUMS) checks twelve JSON files. It provides integrity checking relative to this package. It carries no external signature.
+[SHA256SUMS](../SHA256SUMS) checks thirteen JSON files. It provides integrity checking relative to this package. It carries no external signature.
 
-[SHA256SUMS](../SHA256SUMS) 覆盖十二个 JSON 文件，用于核对本版内部一致性，不含外部签名。
+[SHA256SUMS](../SHA256SUMS) 覆盖十三个 JSON 文件，用于核对本版内部一致性，不含外部签名。

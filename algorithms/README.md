@@ -1,5 +1,9 @@
 # Graph classification and formula generation · 图的分类与公式生成
 
+[bipartite20.py](bipartite20.py) compares odd path or connector partitions with the general order-20 census, chain reconstruction and breadth-first coloring. [atlas20.py](atlas20.py) generates SVG panels and embeds them in the [offline template](gallery20.html.in). [twenty.py](../verification/twenty.py) checks coordinates, labeled edges, IDs, the Lean roster and all outputs. The [proof](../proofs/twenty.md) explains why the census is exhaustive.
+
+[20 点分类程序](bipartite20.py)用奇长路或奇长连接路分拆，与一般核心枚举、极大链还原和广度优先二着色交叉核对。[绘图程序](atlas20.py)生成 SVG，再把图和数据写入[离线模板](gallery20.html.in)。[核验程序](../verification/twenty.py)检查坐标、边、编号、Lean 清单及全部生成物。完整性见[分类证明](../proofs/twenty.zh-CN.md)。
+
 [extremes22.py](extremes22.py) checks the order-22 parameters, connected cubic multigraphs and explicit subgraph maps. [atlas22.py](atlas22.py) renders the six original chains for each shape. [extremes.py](../verification/extremes.py) checks endpoints, surviving edges and SVG content. [bound22.py](../verification/bound22.py) orders the proof dependencies.
 
 [22 点分类](extremes22.py)核对数值、连通三正则多重图和子图的具体顶点映射。[绘图程序](atlas22.py)按每型六条原链作图。[图示验证](../verification/extremes.py)核对端点、保留边及 SVG 内容。[上界驱动程序](../verification/bound22.py)按证明依赖安排各项检查。

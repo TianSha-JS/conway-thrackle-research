@@ -2,7 +2,7 @@
 
 **English** · [简体中文](BIPARTITE19.zh-CN.md)　|　[16 cases](certificates/CASES19.md) · [Argument](proofs/thetas.md) · [Reproduction](verification/order19.md) · [Evidence](RESULTS.md)
 
-[v0.6](README.md) · **TianSha**　·　**v0.5**　·　[Source available · MITNC-1.0](LICENSE)
+[v0.6](BOUND22.md) · **TianSha**　·　**v0.5**　·　[Source available · MITNC-1.0](LICENSE)
 
 In a plane thrackle, adjacent edges meet only at their common endpoint and independent edges cross exactly once. Under the premises below, the computer-assisted argument gives **at most as many edges as vertices in every finite simple bipartite thrackle on at most 19 vertices**. Non-bipartite graphs of order 19 lie outside this conclusion. The general conjecture remains open.
 

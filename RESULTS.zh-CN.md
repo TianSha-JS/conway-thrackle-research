@@ -1,6 +1,25 @@
+# v0.7 · 20 点候选分类核验记录
+
+[首页](README.zh-CN.md) · [English](RESULTS.md) · [证明](proofs/twenty.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [逐项清单](certificates/CASES20.md)
+
+2026 年 12 月 31 日，在独立解压的源码副本进行本地检查。环境为 Windows、64 位 Python 3.12.9 和 Lean 4.36.0，共享 CPU 上限 25%，提交内存上限 8 GiB。以下记录针对源码复现。
+
+| 检查 | 结果 |
+|---|---|
+| 两套枚举 | 直接长度枚举与 71 个一般候选经建图、极大链还原和二着色后留下的 19 项逐一匹配。10 种三路图、9 种哑铃图、0 种共点双圈 |
+| 文献归约 | 6 项满足长度条件，余下 7 种三路图和 6 种哑铃图。后续计划的两项仍在这 13 项内 |
+| 从零生成 | 另取 13 个 Python 模块和一份 HTML 模板，无参考清单、图示、Lean 文件或证明，重新生成的 23 个文件全部按字节一致 |
+| 图册 | 逐图核对 20 个顶点、21 条边、二分组、分支点及编号。离线 Chrome 检查覆盖两种语言、桌面与窄屏、19 项切换、筛选、搜索、路径高亮及顶点邻接 |
+| Lean | [四项新定理](lean/MathProof/Thrackle/Twenty.lean)通过。清单和数值划分无公理依赖。成员资格与条件推论报告 `propext`、`Quot.sound`。几何与 W22 作为书面论证和显式前提保留 |
+| 回归 | 103 项测试通过，其中 15 项为本版新增。13 个 JSON 摘要通过。19 点和 22 点分类及原有图示重新生成一致 |
+
+本次没有重新求解、回放历史证明或重验外部证书。这里的完整性指固定条件下的候选清单。下面按版本保留早期检查的日期和范围。
+
+---
+
 # 至多 22 点的边数上界 · v0.6 核验记录
 
-[首页](README.zh-CN.md) · [English](RESULTS.md) · [证明](proofs/bound22.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [输入清单](certificates/BOUND22.md)
+[首页](README.zh-CN.md) · [English](RESULTS.md) · [证明](proofs/bound22.zh-CN.md) · [复现指南](verification/bound22.zh-CN.md) · [输入清单](certificates/BOUND22.md)
 
 ## 本版源码检查
 
@@ -24,7 +43,7 @@
 
 # 19 点二分图 · v0.5 核验记录
 
-[首页](README.zh-CN.md) · [English](RESULTS.md) · [论证](proofs/thetas.zh-CN.md) · [分片表](certificates/THETAS19.md) · [重算指南](verification/README.zh-CN.md)
+[首页](README.zh-CN.md) · [English](RESULTS.md) · [论证](proofs/thetas.zh-CN.md) · [分片表](certificates/THETAS19.md) · [重算指南](verification/bound22.zh-CN.md)
 
 ## 研究阶段留存的证据
 
@@ -57,7 +76,7 @@
 
 ## 四种 19 点哑铃图的核验记录 · v0.4
 
-[首页](README.zh-CN.md) · [English](RESULTS.md) · [数学论证](proofs/dumbbells.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [八份证明清单](certificates/DUMBBELLS19.md)
+[首页](README.zh-CN.md) · [English](RESULTS.md) · [数学论证](proofs/dumbbells.zh-CN.md) · [复现指南](verification/bound22.zh-CN.md) · [八份证明清单](certificates/DUMBBELLS19.md)
 
 ## 2026 年 12 月 29 日整套回放
 
@@ -105,7 +124,7 @@ DUMBBELLS 19 PASS  4 support + 4 target proofs  19582879 checked actions
 
 ## 19 点二分核心的分类与核验 · v0.3
 
-[首页](README.zh-CN.md) · [English](RESULTS.md) · [19 点论证](proofs/nineteen.zh-CN.md) · [复现指南](verification/README.zh-CN.md)
+[首页](README.zh-CN.md) · [English](RESULTS.md) · [19 点论证](proofs/nineteen.zh-CN.md) · [复现指南](verification/bound22.zh-CN.md)
 
 ### 2026 年 12 月 28 日核对了什么
 
@@ -131,7 +150,7 @@ DUMBBELLS 19 PASS  4 support + 4 target proofs  19582879 checked actions
 
 ## 附录 · v0.2 至多 18 点的原核验记录
 
-[首页](README.zh-CN.md) · [English](RESULTS.md) · [数学论证](proofs/eighteen.zh-CN.md) · [复现指南](verification/README.zh-CN.md)
+[首页](README.zh-CN.md) · [English](RESULTS.md) · [数学论证](proofs/eighteen.zh-CN.md) · [复现指南](verification/bound22.zh-CN.md)
 
 v0.2 整理的命题是，**对至多 18 个顶点的有限简单平面缠绕图，边数不超过顶点数**。原研究给出了使用两项外部结果的计算机辅助论证。v0.2 另提供了不调用这两项外部结果的逐层计算程序。后者尚未整套跑完。
 

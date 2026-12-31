@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Order 20 · 二分核心图册</title>
+<style>
+:root{--ink:#133b41;--muted:#52696c;--teal:#006e67;--pale:#dff1eb;--edge:#d5e1dd;--paper:#f4f6f2;--gold:#ffcf73;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);font:15px/1.55 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,input[type=search]{border:1px solid var(--edge);background:#fff;border-radius:8px;padding:7px 12px;min-height:38px}
+button{font-weight:600;transition:background-color .12s}
+button:hover,select:hover{background:#f2faf7;border-color:#88b9ad}
+:focus-visible{outline:3px solid #a2570c;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.45;cursor:default}
+svg{display:block}
+[hidden]{display:none!important}
+header,main,footer{max-width:1392px;margin:auto;padding-inline:32px}
+header,.flex,footer,.controls,.legend,.head,.bar,.seg,.tools{display:flex;align-items:center;gap:12px}
+header,footer,.head,.bar{justify-content:space-between}
+header{padding-block:23px}
+.brand{display:flex;gap:16px;align-items:center}
+.eyebrow,#count,#serial,.id,.position{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{color:var(--teal);font-size:12px;font-weight:bold;letter-spacing:1.4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,2.4vw,31px);line-height:1.28;letter-spacing:-.6px}
+main{display:grid;grid-template-columns:318px minmax(0,1fr);gap:22px}
+aside,article{border-radius:16px;border:1px solid var(--edge);background:white;min-width:0}
+aside{display:flex;flex-direction:column;overflow:hidden}
+.filters{padding:18px 16px 10px;border-bottom:1px solid var(--edge)}
+.seg{padding:4px;background:var(--paper);border-radius:10px;gap:3px}
+.seg button{flex:1;white-space:nowrap;border:0;padding:5px 7px;background:none;min-height:34px;font-size:14px}
+.seg button[aria-pressed=true]{color:white;background:var(--ink)}
+.filters select,.filters input{display:block;width:100%;margin-top:10px;font-size:14px}
+.filters .bar{font-size:13px;color:var(--muted);padding:10px 2px 0}
+#reset{border:none;min-height:24px;font-size:13px;color:var(--teal);padding:1px 5px}
+#list{overflow-y:auto;flex:1 1 0;min-height:300px;scrollbar-width:thin;scrollbar-color:#bdcec8 white;padding:5px 9px}
+.row{display:flex;align-items:center;gap:12px;border:1px solid transparent;width:100%;padding:12px 8px;text-align:left;font-size:15px;line-height:1.4;margin:2px 0}
+.row .id{font-size:13px;color:var(--muted);letter-spacing:-.3px}
+.row[aria-current=true]{background:var(--pale);color:var(--teal);border-color:#b0d8ce}
+.row[aria-current=true] .id{color:var(--teal)}
+.tag{margin-left:auto;border-radius:5px;font:600 11px var(--mono);color:var(--teal);padding:3px 5px;background:#e7f5f0}
+.tag.next{color:#704709;background:#fff1d4}
+.row[aria-current=true] .tag{background:white}
+article{padding:23px 29px 22px;align-self:start}
+.head,.tools,.legend,.bar{flex-wrap:wrap}
+#serial{display:inline-block;font-weight:700;color:var(--teal);font-size:14px;letter-spacing:.5px}
+#family{font-weight:600;margin-left:13px;font-size:14px;color:var(--muted)}
+h2{font-size:34px;line-height:1.23;letter-spacing:-.4px}
+.controls{gap:7px}
+.controls button{font-size:20px;line-height:1;padding:6px 12px}
+.position{font-size:14px;color:var(--muted);margin:0 3px}
+#save{background:var(--teal);color:#fff;border-color:var(--teal);font-size:14px;margin-left:8px}
+#save:hover{background:#104f4d}
+.legend{color:var(--muted);font-size:13px;gap:16px}
+.legend span,.legend label{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:100%;display:inline-block;background:#00746d}
+.legend .b{background:var(--gold);border:1px solid #925200}
+.legend .ring{border:2px solid var(--ink);background:white;outline:1px solid var(--ink);outline-offset:1px}
+input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
+#plot{width:100%;height:clamp(260px,39vh,420px);margin:5px auto 3px}
+#plot [data-label]{pointer-events:none}
+#plot [data-vertex],#plot [data-branch],#plot line{cursor:pointer}
+#canvas{overflow:auto;max-width:100%}
+#canvas.zoom #plot{width:max(100%,920px);height:auto;max-height:none;margin-inline:0}
+#zoom{display:none;padding:4px 9px;font-size:13px;min-height:32px}
+#plot [data-vertex]:hover,#plot .selected{stroke:#a83a1a;stroke-width:5}
+#plot .lit{stroke:#b1451e;stroke-width:9}
+#plot .dim{opacity:.19}
+#plot .soft{opacity:.34}
+#plot.hide-labels text{visibility:hidden}
+.tools{gap:7px;margin:16px 0 10px}
+.tools button{font-size:14px;padding:6px 12px;min-height:34px}
+#hint{font-size:13px;color:var(--muted)}
+#verdict{margin-top:16px;border-radius:10px;border-left:4px solid var(--teal);background:#edf7f3;padding:13px 17px}
+#verdict[data-route=outside]{background:#f6f6f0;border-color:#b7a475}
+#status{font-weight:700;font-size:15px}
+#sum{font:600 15px var(--mono)}
+#note{font-size:14px;margin-top:4px;line-height:1.5}
+details{border-top:1px solid var(--edge);margin-top:18px;padding-top:12px}
+summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px}
+dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px}
+dt{color:var(--muted)}
+dd{font-family:var(--mono);margin:0;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:13px;gap:18px;padding-block:16px 24px}
+footer span:last-child{white-space:nowrap}
+#mobile{display:none}
+#empty{padding:40px 0}
+@media(max-width:1050px){
+ header,main,footer{padding-inline:18px}
+ main{grid-template-columns:284px minmax(0,1fr);gap:14px}
+ .row{gap:8px;font-size:14px}
+ article{padding:21px}
+ .controls{gap:4px}
+ .controls button{padding:6px 10px}
+ h2{font-size:28px}
+ #plot{height:auto;aspect-ratio:1000/455}
+}
+@media(max-width:805px){
+ main{grid-template-columns:minmax(0,1fr)}
+ #zoom{display:inline-block}
+ header{padding-block:16px}
+ .brand>svg,#list,.filters .bar>span{display:none}
+ .filters{padding:12px;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .filters .seg{grid-column:1/-1}
+ .filters input,.filters select{margin:0;min-width:0;padding:7px}
+ .filters .bar{padding:0;grid-column:1/-1}
+ #mobile{display:block;flex:1;width:0;font-weight:600}
+ article{padding:16px}
+ .legend{gap:12px}
+ #plot{max-height:360px}
+ footer{display:block}
+}
+@media(max-width:520px){
+ header,main,footer{padding-inline:10px}
+ .eyebrow{font-size:10px}
+ .brand{gap:0}
+ h1{font-size:19px;letter-spacing:0}
+ h2{font-size:26px}
+ .controls{width:100%}
+ #save{margin-left:auto}
+ .tools button{font-size:13px;padding:5px 8px}
+ .tools{gap:5px}
+ #canvas{margin-inline:-10px;max-width:calc(100% + 20px)}
+ #plot{margin-block:8px}
+ #hint{min-height:40px}
+ .legend{gap:9px;font-size:12px}
+ .legend i{height:10px;width:10px}
+ dl{grid-template-columns:1fr;gap:4px}
+ #language{padding-inline:9px;font-size:13px}
+}
+@media print{
+ aside,.controls,#language,.tools,#hint{display:none}
+ main{display:block}
+ #plot{height:auto}
+ body{background:white}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+   <rect width="54" height="54" rx="14" fill="#133b41"/>
+   <path d="M10 27Q27 -6 44 27Q27 60 10 27H44" stroke="#e0f1eb" stroke-width="2.5" fill="none"/>
+   <circle cx="10" cy="27" r="4.8" fill="#ffcf73"/><circle cx="44" cy="27" r="4.8" fill="#89d5c8"/>
+  </svg>
+  <div><div class="eyebrow">THRACKLE  /  20 V  ·  21 E</div><h1 data-t="title">Bipartite core atlas</h1></div>
+ </div>
+ <button id="language">简体中文</button>
+</header>
+<main>
+ <aside>
+  <div class="filters">
+   <div class="seg" id="types">
+    <button data-type="all" data-t="all"></button><button data-type="t" data-t="theta"></button><button data-type="d" data-t="dumb"></button>
+   </div>
+   <select id="route"><option value="all" data-t="every"></option><option value="w22" data-t="w22"></option><option value="outside" data-t="outside"></option><option value="next" data-t="follow"></option><option value="other" data-t="rest"></option></select>
+   <input id="query" type="search" autocomplete="off" spellcheck="false">
+   <div class="bar"><span id="count" aria-live="polite"></span><select id="mobile"></select><button id="reset" data-t="reset"></button></div>
+  </div>
+  <nav id="list"></nav>
+ </aside>
+ <article>
+  <div id="empty" hidden data-t="empty"></div>
+  <section id="plate">
+   <div class="head">
+    <div><span id="serial"></span><span id="family"></span><h2 id="name" aria-live="polite"></h2></div>
+    <div class="controls"><button id="prev">←</button><span class="position" id="position"></span><button id="next">→</button><button id="save" data-t="save"></button></div>
+   </div>
+   <div id="canvas"><svg id="plot" viewBox="0 0 1000 440" role="img"></svg></div>
+   <div class="legend"><span><i></i>A · 10</span><span><i class="b"></i>B · 10</span><span><i class="ring"></i><span data-t="degree"></span></span><label><input type="checkbox" checked id="labels"><span data-t="labels"></span></label><button id="zoom" aria-pressed="false" data-t="zoom"></button></div>
+   <div class="tools" id="chains"></div>
+   <div id="hint" aria-live="polite"></div>
+   <div id="verdict">
+    <div class="bar"><span id="status"></span><span id="sum"></span></div>
+    <p id="note"></p>
+   </div>
+   <details><summary data-t="detail"></summary><dl id="data"></dl></details>
+  </section>
+ </article>
+</main>
+<footer><span data-t="scope"></span><span>TianSha · MITNC-1.0 · v0.7</span></footer>
+<noscript>Enable JavaScript or open index.svg. 请开启 JavaScript 或打开 index.svg。</noscript>
+<script>
+"use strict";
+const rows = /*__CORES__*/[];
+const $ = id => document.getElementById(id);
+const strings = {
+ title:["Bipartite cores on 20 vertices","20 点二分候选核心图册"],
+ all:["All 19","全部 19"], theta:["Θ · 10","三路 10"], dumb:["D · 9","哑铃 9"],
+ every:["All candidates · 19","全部归约状态 · 19"], w22:["Covered by W22 · 6","W22 可排除 · 6"],
+ zoom:["Zoom","放大"],
+ outside:["Outside W22 · 13","超出 W22 范围 · 13"], follow:["Planned for v0.8 · 2","拟在 v0.8 发布 · 2"],
+ rest:["Other cases outside W22 · 11","其余未覆盖 · 11"], reset:["Reset","重置"],
+ matches:["matches","项匹配"], placeholder:["ID or lengths, e.g. 3,7,11","编号或参数，如 3,7,11"],
+ list:["Candidates","候选构型"], prev:["Previous candidate","上一项"], next:["Next candidate","下一项"],
+ save:["↓ Save SVG","↓ 保存 SVG"], degree:["Degree 3","三度点"], labels:["Vertex IDs","顶点编号"],
+ full:["All edges","全图"], empty:["No matching cores. Reset the filters to see all 19.","无匹配构型。重置筛选可查看全部 19 种。"],
+ t:["Theta","三路图"], d:["Dumbbell","哑铃图"], paths:[["Middle","Upper","Lower"],["中路","上路","下路"]],
+ loops:[["Left cycle","Right cycle","Bridge"],["左圈","右圈","连接路"]],
+ hint:["Choose a chain or a vertex to inspect its edges. Use ← → to browse.","点击路径或顶点查看对应边。可用 ← → 键翻页。"],
+ vertex:["Vertex","顶点"], neighbors:["Neighbors","相邻顶点"], edges:["Edge IDs","边号"],
+ statusYes:["W22 applies","满足 W22 条件"], statusNo:["Beyond W22","超出 W22 范围"],
+ yes:["Doubling gives two even cycles meeting at one vertex. Their lengths sum to 22. Exclusion uses the external theorem.","倍增后得到只共一点的两个偶圈，圈长之和为 22。排除依赖外部文献定理。"],
+ later:["This case belongs to the 13 outside W22. Its separate exclusion is planned for v0.8. No such proof is included here.","属于 W22 未覆盖的 13 种。其单独排除验证拟在 v0.8 发布，本版未附该证明。"],
+ no:["The doubled lengths exceed 22 in total. This classification makes no claim about a thrackle drawing for this case.","倍增后的圈长和超过 22。本版分类不判断该构型是否存在缠绕画法。"],
+ detail:["Cycles, parts, rotations and edges","查看圈长、二分组、旋转次序与边表"],
+ cycles:["Cycle lengths","圈长"], ccw:["CCW edge IDs at ","逆时针边号 · 顶点 "],
+ scope:["Connectivity only. The two colors show the bipartition. Read the required rotations in the table. The 13 cases outside W22 remain in this release’s list.","图只表示连接关系。两色表示二分组，必要的旋转次序见表。本版保留 W22 未覆盖的 13 种。"]
+};
+let lang = navigator.language.toLowerCase().startsWith("zh") ? 1 : 0;
+let type = "all", shown = rows, active = null, focusChain = -1, vertex = -1;
+const t = key => strings[key][lang];
+const norm = value => value.toLowerCase().replace(/theta|θ|三路图?/g,"t").replace(/dumbbell|哑铃图?/g,"d").replace(/[\s_()（）,，-]/g,"");
+function node(tag, text, css) {
+ const el = document.createElement(tag);
+ el.textContent = text;
+ if(css) el.className = css;
+ return el;
+}
+function translate(){
+ document.documentElement.lang = lang ? "zh-CN" : "en";
+ document.title = t("title") + " · v0.7";
+ $("language").textContent = lang ? "English" : "简体中文";
+ document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+ $("query").placeholder = t("placeholder");
+ for (const [id,key] of Object.entries({prev:"prev",next:"next",list:"list",query:"placeholder",mobile:"list",route:"every"}))
+   $(id).setAttribute("aria-label", t(key));
+ refresh(active?.id || location.hash.slice(1));
+}
+function refresh(id){
+ const route = $("route").value, q = norm($("query").value);
+ shown = rows.filter(r =>
+   (type === "all" || type === r.case[0]) &&
+   (route === "all" || route === r.group || (route === "outside" && !r.w22)) &&
+   (!q || [r.id,r.case,r.label].some(s => norm(s).includes(q))));
+ for(const b of $("types").children) b.setAttribute("aria-pressed", b.dataset.type === type);
+ $("count").textContent = shown.length+" / 19 · "+t("matches");
+ $("list").replaceChildren();
+ $("mobile").replaceChildren();
+ for(const r of shown){
+   const b = node("button","","row");
+   b.append(node("span",r.id,"id"),node("span",r.label));
+   if(r.group !== "other") b.append(node("span",r.w22?"W22":"v0.8","tag "+r.group));
+   b.onclick = () => select(r);
+   b.dataset.id = r.id;
+   $("list").append(b);
+   $("mobile").add(new Option(r.id+"    "+r.label,r.id));
+ }
+ $("plate").hidden = !shown.length;
+ $("mobile").disabled = !shown.length;
+ $("empty").hidden = !!shown.length;
+ if(shown.length) select(shown.find(r => r.id === id) || shown[0]);
+ else active = null;
+}
+function select(r){
+ active = r;
+ vertex = focusChain = -1;
+ if(location.hash.slice(1)!==r.id) location.replace("#"+r.id);
+ $("mobile").value = r.id;
+ const idx = shown.indexOf(r);
+ $("position").textContent = (idx+1)+" / "+shown.length;
+ $("prev").disabled = $("next").disabled = shown.length < 2;
+ for(const b of $("list").children) b.setAttribute("aria-current", b.dataset.id === r.id);
+ const box = $("list"), at = box.children[idx];
+ if(box.clientHeight){
+   const d = at.getBoundingClientRect().top-box.getBoundingClientRect().top;
+   if(d < 0 || d + at.offsetHeight > box.clientHeight)
+     box.scrollTop += d - box.clientHeight/2 + at.offsetHeight/2;
+ }
+ const theta = r.case[0] === "t";
+ $("serial").textContent = r.id;
+ $("family").textContent = t(r.case[0]);
+ $("name").textContent = r.label;
+ const graph = new DOMParser().parseFromString(r.svg,"image/svg+xml").querySelector("g[data-case]");
+ graph.removeAttribute("transform");
+ $("plot").replaceChildren(document.importNode(graph,true));
+ $("plot").setAttribute("aria-label",r.label+" · "+t("scope"));
+ $("chains").replaceChildren();
+ const names = t(theta ? "paths" : "loops");
+ for(let i=-1;i<3;i++){
+   const b = node("button",i<0?t("full"):names[i]+" · "+r.lengths[i]);
+   b.onclick = () => {vertex=-1;focusChain=i===focusChain?-1:i; highlight();};
+   $("chains").append(b);
+ }
+ $("verdict").dataset.route = r.w22?"w22":"outside";
+ $("status").textContent = t(r.w22?"statusYes":"statusNo");
+ $("sum").textContent = r.wedge.join(" + ")+" = "+(r.wedge[0]+r.wedge[1]);
+ $("note").textContent = t(r.w22?"yes":r.group==="next"?"later":"no");
+ $("data").replaceChildren();
+ const pair = (k,v) => $("data").append(node("dt",k),node("dd",v));
+ pair(t("cycles"),r.cycles.join(", "));
+ r.parts.forEach((part,i)=>pair(i?"B":"A",part.join(", ")));
+ for(const [v,rot] of Object.entries(r.rotations)) pair(t("ccw")+v,rot.join(" → "));
+ pair(t("edges"),r.edges.map(([u,v],i)=>"e"+i+" ("+u+"–"+v+")").join(" · "));
+ highlight();
+}
+function highlight(){
+ const all = vertex < 0 && focusChain < 0;
+ const vertices = new Set(), edges = [];
+ Array.from($("chains").children).forEach((b,i) => b.setAttribute("aria-pressed",vertex<0 && i-1===focusChain));
+ $("plot").querySelectorAll("line").forEach((line,i)=>{
+   const ends = active.edges[i];
+   const on = vertex>=0 ? ends.includes(vertex) : Number(line.dataset.chain)===focusChain;
+   if(on) {ends.forEach(v=>vertices.add(v));edges.push("e"+i);}
+   line.classList.toggle("lit",on);
+   line.classList.toggle("dim",!all && !on);
+ });
+ $("plot").querySelectorAll("circle,text").forEach(el=>{
+   const v = Number(el.dataset.vertex ?? el.dataset.label ?? el.dataset.branch);
+   el.classList.toggle("soft",!all && !vertices.has(v));
+   el.classList.toggle("selected",vertex>=0 && el.dataset.vertex===String(vertex));
+ });
+ vertices.delete(vertex);
+ const prefix = vertex<0?"":t("vertex")+" "+vertex+" · "+t("neighbors")+" "+[...vertices].join(", ")+" · ";
+ $("hint").textContent = all ? t("hint") : prefix+t("edges")+"  "+edges.join("  ");
+}
+$("plot").onclick = ev => {
+ const v = Number(ev.target.dataset.vertex ?? ev.target.dataset.branch);
+ const c = Number(ev.target.dataset.chain);
+ vertex = Number.isInteger(v) && vertex!==v ? v : -1;
+ focusChain = Number.isInteger(c) && focusChain!==c ? c : -1;
+ highlight();
+};
+function step(d) { if(shown.length) select(shown[(shown.indexOf(active)+d+shown.length)%shown.length]); }
+$("language").onclick = () => { lang=1-lang;translate(); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("mobile").onchange = () => select(shown[$("mobile").selectedIndex]);
+$("labels").onchange = () => $("plot").classList.toggle("hide-labels",!$("labels").checked);
+$("zoom").onclick = () => $("zoom").setAttribute("aria-pressed",$("canvas").classList.toggle("zoom"));
+matchMedia("(max-width:805px)").addEventListener("change",()=>{
+ $("canvas").classList.remove("zoom");$("zoom").setAttribute("aria-pressed",false);
+});
+$("reset").onclick = () => {type="all";$("route").value="all";$("query").value="";refresh();};
+for(const b of $("types").children) b.onclick = () => {type=b.dataset.type;refresh(active?.id);};
+$("route").onchange = $("query").oninput = () => refresh(active?.id);
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowLeft"?-1:1);}
+});
+$("save").onclick = () => {
+ const a=document.createElement("a");
+ a.download=active.id+".svg";
+ a.href=URL.createObjectURL(new Blob([active.svg],{type:"image/svg+xml;charset=utf-8"}));
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+if(rows.length) translate();
+</script>
+</body>
+</html>

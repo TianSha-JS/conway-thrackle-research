@@ -1,4 +1,4 @@
-"""Reproduce finite thrackle results, including the n <= 22 edge bound (Python 3.12)."""
+"""Reproduce the order-20 bipartite census and earlier finite results (Python 3.12)."""
 import argparse
 from pathlib import Path
 import shutil
@@ -40,6 +40,8 @@ def find_solver(requested):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--classify20", action="store_true",
+                       help="classify 19 bipartite cores on 20 vertices and check the offline atlas")
     scope.add_argument("--classify22", action="store_true",
                        help="recover the two extrema, four diagrams and order-19 subgraphs")
     scope.add_argument("--audit22", action="store_true",
@@ -77,6 +79,9 @@ def main():
     parser.add_argument("--solver", help="explicit path to CaDiCaL")
     parser.add_argument("--cache", type=Path, help="save proofs after replay, recheck them on restart")
     args = parser.parse_args()
+    if args.classify20 and (args.audit19 or args.only is not None or args.archive is not None
+                            or args.cache is not None or args.cache_only or args.solver is not None):
+        parser.error("--classify20 accepts only --out DIR and --lean")
     bound = args.independent22 or args.original22
     if bound or args.classify22 or args.audit22:
         if args.audit19 or args.only is not None or args.archive is not None:
@@ -116,7 +121,10 @@ def main():
             parser.error("Choose --fresh-dumbbells19, --cross19, --original or --through N for solving")
         if args.out is not None and args.out.exists():
             parser.error("--out requires a new directory")
-        if args.classify22:
+        if args.classify20:
+            from verification.twenty import verify as classify
+            classify(args.out)
+        elif args.classify22:
             from verification.extremes import verify as classify
             classify(args.out)
         else:
@@ -136,7 +144,9 @@ def main():
     if classifying:
         run("lake", "build", "MathProof")
         run("lake", "env", "lean", "Check.lean")
-        if args.classify22:
+        if args.classify20:
+            print("LEAN CLASSIFICATION 20 PASS  inventory20  member20  split20  afterW22")
+        elif args.classify22:
             print("LEAN CLASSIFICATION 22 PASS  tight22  cubic22  exclude22")
         else:
             print("LEAN CLASSIFICATION 19 PASS  inventory19  member19  split19  afterW22")
