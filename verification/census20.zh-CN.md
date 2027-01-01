@@ -51,7 +51,7 @@ python -B -S -m verification.twenty runs/blind20
 python -B -S -m verification.twenty runs/compare20 --compare runs/census20
 ~~~
 
-顶点号为 0 至 19，边号为 0 至 20。JSON 的 `edges[i]` 是边 i 的两端，`rotations` 按分支顶点给出逆时针边号，`parts` 为二分组，第一组含顶点 0。`cycles` 记录原图的圈长，`wedge` 记录倍增目标圈长，`w22` 只标记文献的长度条件。图册标记了 20-T06 和 20-T07 的直接排除，菜单由公开分片规则生成。两者均保留在清单内。完整验证见[单独的复现步骤](README.zh-CN.md)。
+顶点号为 0 至 19，边号为 0 至 20。JSON 的 `edges[i]` 是边 i 的两端，`rotations` 按分支顶点给出逆时针边号，`parts` 为二分组，第一组含顶点 0。`cycles` 记录原图的圈长，`wedge` 记录倍增目标圈长，`w22` 只标记文献的长度条件。图册标记了 20-T06 和 20-T07 的直接排除，菜单由公开分片规则生成。两者均保留在清单内。完整验证见[单独的复现步骤](order20.zh-CN.md)。
 
 ## 4. 可选的形式化检查与回归测试
 
@@ -61,7 +61,7 @@ python -B -S -m verification
 python -B -S -m unittest discover -v
 ~~~
 
-第一条另需预先安装 [Lean 4.36.0 和 Lake](../lean/README.md)，首次获取工具链可能需要网络。它构建数学库，输出分类与分片定理及公理依赖。成功末行以 `LEAN CLASSIFICATION 20 PASS` 开头。第二条核对全仓库的 15 个 JSON 摘要及历史清单。第三条运行回归测试，求解和回放流程使用模拟调用。三条命令都不会重新求解研究实例。
+第一条另需预先安装 [Lean 4.36.0 和 Lake](../lean/README.md)，首次获取工具链可能需要网络。它构建数学库，输出分类与分片定理及公理依赖。成功末行以 `LEAN CLASSIFICATION 20 PASS` 开头。第二条核对全仓库的 16 个 JSON 摘要及历史清单。第三条运行回归测试，求解和回放流程使用模拟调用。三条命令都不会重新求解研究实例。
 
 v0.7 的测量环境为 Windows、Python 3.12.9、CPU 共享上限 25%、提交内存上限 8 GiB。带导出的分类约 0.08 秒，峰值提交内存约 17 MiB。含 Lean 的一次检查约 5 秒，峰值约 2.4 GiB。时间不含安装，数字仅为单次观测。普通电脑无需独立显卡或大内存即可运行纯 Python 分类。
 

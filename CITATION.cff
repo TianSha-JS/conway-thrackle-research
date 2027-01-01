@@ -1,22 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite v0.8 and state the scope of the check. 引用时请注明 v0.8 及核验范围。"
-title: "Conway Thrackle Research — Direct Exclusions of Two Odd Thetas on 20 Vertices"
+message: "Please cite v0.9 and specify the reproduction route. 引用时请注明 v0.9 和使用的复现路线。"
+title: "Conway Thrackle Research — Excluding the 21-Vertex Theta Graph Θ(2,10,10)"
 type: software
 authors:
   - name: "TianSha"
-version: "0.8.0"
+version: "0.9.0"
 repository-code: "https://github.com/TianSha-JS/conway-thrackle-research"
 license-url: "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE"
 keywords:
   - thrackles
   - bipartite graphs
   - topological graph theory
-  - enumeration
+  - computer-assisted proof
   - Lean
 abstract: >-
-  Direct exclusions of the 20-vertex theta graphs with path lengths
-  (3,7,11) and (3,9,9). Source for reconstructing two formulas, checking
-  29 shard inputs and generating and replaying fresh LRAT proofs. Includes
-  the bilingual offline atlas of 19 bipartite cores. Six other exclusions
-  rely on doubling and an external theorem. Eleven cases remain outside
-  these two routes. Source available under MITNC-1.0.
+  Sources for the exclusion of the 21-vertex theta with paths of lengths
+  2, 10 and 10. Includes the 52-state cover, 16 proof inputs, a bilingual
+  offline atlas and a text LRAT checker. The historical route uses doubling
+  and W22. An alternative generates a direct supporting input on 19 vertices,
+  whose complete solve and replay remains unconfirmed. Source available
+  under MITNC-1.0.

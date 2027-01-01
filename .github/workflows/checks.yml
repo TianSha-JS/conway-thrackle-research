@@ -18,6 +18,10 @@ jobs:
       - name: Reject tracked solver output and proof volumes
         run: |
           if git ls-files | grep -Ei '\.(lrat|cnf|exe|zip)(\.|$)|(^|/)(assets|proof-cache)/'; then exit 1; fi
+      - name: Rebuild and compare the 21-vertex diagram, bilingual atlas and proof index
+        run: python -B -S -m verification.order21 runs/atlas21
+      - name: Audit T03 and all 16 theta leaves without solving or replay
+        run: python -B -S reproduce.py --audit21
       - name: Rebuild order 20, the 19 diagrams, overview and offline atlas
         run: python -B -S reproduce.py --classify20 --out runs/census20
       - name: Compare the blind order-20 export byte for byte

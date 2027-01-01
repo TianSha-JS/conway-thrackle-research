@@ -1,8 +1,16 @@
 # Evidence files · 证据文件
 
+## Θ(2,10,10) · Order 21 / 21 点
+
+[Proof index / 分片与位序](THETA21.md) · [Ledger / 摘要](theta21.json) · [Guide](../verification/README.md) · [指南](../verification/README.zh-CN.md)
+
+The ledger stores graph labels, local columns, 14 representative assignments and 16 historical receipts. The direct T03 entry has only an input recipe and digest. `ledger_sha256` and `roster_sha256` identify the original records for provenance. Neither record is needed at runtime. `lrat` is the historical uncompressed SHA-256. A null `gzip_bytes` means there is no recorded compressed size.
+
+表内列号使用局部六边顺序，逐片表已换成原图边号。T03 仅有直接输入，没有历史证明回执。总账与原代表表的摘要仅作来源标识，复现不依赖这两份原件。历史证明摘要对应未压缩内容。压缩字节数为空表示没有压缩大小记录。
+
 ## Direct order-20 proofs · 20 点直接证明
 
-[Final intervals / 有效区间](THETAS20.md) · [Inputs / 输入](poles20.json) · [Receipts / 历史回执](thetas20.json) · [Guide](../verification/README.md) · [指南](../verification/README.zh-CN.md)
+[Final intervals / 有效区间](THETAS20.md) · [Inputs / 输入](poles20.json) · [Receipts / 历史回执](thetas20.json) · [Guide](../verification/order20.md) · [指南](../verification/order20.zh-CN.md)
 
 `poles20.json` stores the two bases, rotations, physical column keys and indices, sorted representatives, orbit sizes, initial groups and historical comparison hashes. The checker derives the states from scratch. `thetas20.json` has one entry per accepted final shard. The `slice` field holds the parent number, inclusive start and exclusive end. The `states` field counts unquotiented states. `cnf` and `lrat` are SHA-256 digests of the physical input and uncompressed historical proof. Historical sizes, times and action counts are descriptive. The actual proof files are omitted.
 
@@ -22,7 +30,7 @@ The general bound uses the existing twelve JSON ledgers. The two order-22 shapes
 
 一般边数上界复用现有的 12 份 JSON。两种 22 点构型均在内存中重新生成，无须读取预存的 22 点分类表。
 
-[19](CASES19.md) · [17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/README.md) · [复现指南](../verification/README.zh-CN.md)
+[19](CASES19.md) · [17](CASES.md) · [18](CASES18.md) · [Reproduction](../verification/order20.md) · [复现指南](../verification/order20.zh-CN.md)
 
 ## Four theta graphs · 四个三路图
 

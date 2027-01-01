@@ -1,8 +1,14 @@
 # Sources and dependencies through order 22
 
+## v0.9 · One 21-vertex theta, two routes
+
+The standard route for [Θ(2,10,10)](proofs/theta21.md) needs only the [T03](certificates/CASES19.md) instance of the earlier bipartite result. The reduction of Θ(2,8,10) uses the theta doubling lemma and the even-wedge exclusion W22 in [Ivan Filković, arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1), Theorem 1.1(b) and the reductions in Lemmas 4.2–4.3. The resulting lengths are 10 and 12. Only the numerical applicability is checked here. This route accepts the external result as cited.
+
+The [independent route](verification/README.md) requires an accepted direct T03 proof for the four-edge formula, then all [16 leaves](certificates/THETA21.md). It never substitutes the external result for a failed direct computation. Both routes rely on the written geometry, Python code, compiler and replay runtime. The original 16 receipts cover the first route.
+
 ## v0.8 · Two direct proofs
 
-The [two odd thetas](proofs/thetas20.md) require the sphere parity and four-edge argument given in this repository. Their [29 inputs](certificates/THETAS20.md) use no lower-order bound or W22. The [reproduction guide](verification/README.md) lists the external build and SAT tools. The proof of each exclusion uses an accepted LRAT trace for every final interval.
+The [two odd thetas](proofs/thetas20.md) require the sphere parity and four-edge argument given in this repository. Their [29 inputs](certificates/THETAS20.md) use no lower-order bound or W22. The [reproduction guide](verification/order20.md) lists the external build and SAT tools. The proof of each exclusion uses an accepted LRAT trace for every final interval.
 
 ## Classification and previous results
 

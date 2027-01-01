@@ -1,5 +1,11 @@
 # Graph classification and formula generation · 图的分类与公式生成
 
+## Theta on 21 vertices · 21 点三路图
+
+[theta21.py](theta21.py) reconstructs the 22-bit domain and orbits, checks the S09 reflection and traces each shortening. [insertion21.py](insertion21.py) grows rotation systems segment by segment. [extend21.py](extend21.py) compares two constructions of the four seven-edge projections. [formula21.py](../verification/formula21.py) audits the physical inputs. [atlas21.py](atlas21.py) exports the diagram, offline interface and proof index.
+
+先重建六边的 22 位状态及轨道，再核对 S09 的反向镜像和 16 个窗口。两种方法交叉核对七边扩展。实际公式的生成与审计、图册与表格导出均可从[入口](../verification/order21.py)追踪。参见[数学论证](../proofs/theta21.zh-CN.md)。
+
 ## Odd thetas on 20 vertices · 20 点奇长三路图
 
 [poles20.py](poles20.py) constructs the 18 + 11 final intervals and verifies unique ownership after expanding the symmetry orbits. The path and bit actions in [theta19.py](theta19.py) and [poles19.py](poles19.py) work on both orders. [order20.py](../verification/order20.py) binds the audit and replay to each physical input. It uses the strengthened four-edge formulas with no splice or lower-order dependency.

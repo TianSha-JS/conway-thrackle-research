@@ -14,7 +14,7 @@ BRIDGE = THETAS[-1]
 def paths(case):
     """Trace forward from each outgoing ray. Reject unused edges or a cycle."""
     edges, turns = case.make()
-    assert ((case.name in THETAS and case.orbit == 1) or
+    assert ((case.name in (*THETAS, "t_2_10_10") and case.orbit == 1) or
             (case.name in ("t_3_7_11", "t_3_9_9") and case.orbit == 0))
     unused = set(range(len(edges)))
     result = []

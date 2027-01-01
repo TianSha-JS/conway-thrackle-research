@@ -1,4 +1,4 @@
-"""Reproduce the two order-20 theta exclusions, census and earlier finite results (Python 3.12)."""
+"""Verify Theta(2,10,10) and earlier finite results (Python 3.12)."""
 import argparse
 from pathlib import Path
 import shutil
@@ -40,6 +40,12 @@ def find_solver(requested):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--audit21", action="store_true",
+                       help="audit 16 Theta(2,10,10) inputs and direct T03 without solving")
+    scope.add_argument("--theta21", action="store_true",
+                       help="solve and replay 16 Theta(2,10,10) leaves assuming doubling + W22")
+    scope.add_argument("--independent21", action="store_true",
+                       help="solve and replay direct T03 before the 16 Theta(2,10,10) leaves")
     scope.add_argument("--audit20", action="store_true",
                        help="rebuild the two order-20 theta inputs and their 29 shards without solving")
     scope.add_argument("--thetas20", action="store_true",
@@ -61,7 +67,7 @@ def main():
     parser.add_argument("--audit19", action="store_true",
                         help="audit order-19 inputs and coverage only, no proof search")
     parser.add_argument("--only", metavar="ID",
-                        help="graph or shard with --thetas20/--audit20 or --bipartite19/--audit19 (also base at 19)")
+                        help="21-Sxx[-yy], T03, or graph/shard with --thetas20/--audit20 or --bipartite19/--audit19 (also base at 19)")
     parser.add_argument("--archive", type=Path, help="optional local historical proofs, read only")
     parser.add_argument("--cache-only", action="store_true",
                         help="replay previously generated proofs in --cache, fail if missing")
@@ -83,6 +89,22 @@ def main():
     parser.add_argument("--solver", help="explicit path to CaDiCaL")
     parser.add_argument("--cache", type=Path, help="save proofs after replay, recheck them on restart")
     args = parser.parse_args()
+    target21 = args.theta21 or args.independent21
+    if args.audit21 or target21:
+        if args.audit19 or args.out or args.lean or args.archive:
+            parser.error("order 21 rejects --audit19, --out, --lean and --archive")
+        if args.cache_only and (not args.cache or args.solver is not None):
+            parser.error("--cache-only requires --cache DIR without --solver")
+        from verification.order21 import load, plan, run21
+        try:
+            plan(load(), args)
+        except (ValueError, AssertionError, RuntimeError) as exc:
+            parser.error(str(exc))
+        if args.audit21:
+            if args.cache or args.cache_only or args.solver is not None:
+                parser.error("--audit21 accepts only --only ID")
+            run21(args)
+            return
     if args.audit20 or args.thetas20:
         if args.audit19 or args.out or args.lean or args.archive:
             parser.error("order-20 exclusions do not accept --audit19, --archive, --lean or --out")
@@ -116,9 +138,9 @@ def main():
                   args.dumbbells19, args.fresh_dumbbells19))
     if args.audit19 and (legacy or args.classify19 or args.cache or args.solver or args.archive):
         parser.error("--audit19 is for checking new inputs without solver or archives")
-    if args.only and not args.thetas20 and (not new or args.independent19):
+    if args.only and not args.thetas20 and not target21 and (not new or args.independent19):
         parser.error("use --only with --bipartite19 or --audit19")
-    if args.cache_only and not bound and not args.thetas20 and (not new or not args.cache or args.solver or args.audit19 or args.archive):
+    if args.cache_only and not bound and not args.thetas20 and not target21 and (not new or not args.cache or args.solver or args.audit19 or args.archive):
         parser.error("--cache-only requires an order-19 run with --cache DIR and no solver or archive")
     if (args.dumbbells19 or args.sample) and not args.archive:
         parser.error("This source distribution ships no proofs. Supply --archive DIR or choose a fresh solve.")
@@ -128,7 +150,7 @@ def main():
         args.archive = args.archive.resolve()
         if not args.archive.is_dir():
             parser.error("missing archive directory")
-    classifying = not new and not legacy and not bound and not args.thetas20
+    classifying = not new and not legacy and not bound and not args.thetas20 and not target21
     if not classifying and (args.out or args.lean):
         parser.error("--out and --lean apply only to the classification")
     if classifying:
@@ -173,7 +195,7 @@ def main():
     if not checker.is_file():
         raise SystemExit("No Lean checker in lean/.lake/build/bin after build")
 
-    if new or bound or args.thetas20:
+    if new or bound or args.thetas20 or target21:
         args.checker = checker
         if not args.archive and not args.cache_only:
             args.solver = find_solver(args.solver)
@@ -182,7 +204,9 @@ def main():
                 args.cache = ROOT / "proof-cache"
         if args.cache:
             args.cache = args.cache.resolve()
-        if args.thetas20:
+        if target21:
+            run21(args)
+        elif args.thetas20:
             from verification.order20 import run20
             run20(args)
         elif bound:

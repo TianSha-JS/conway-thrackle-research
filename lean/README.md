@@ -1,5 +1,15 @@
 # Lean 4 · 清单与 LRAT 检查器
 
+## Θ(2,10,10) · 21 vertices / 21 点
+
+[Theta21.lean](MathProof/Thrackle/Theta21.lean) contains three statements checked by [Check.lean](Check.lean). [Tests](../tests/test_theta21.py) compare the orbit-size list and branch codes with the computed schedule.
+
+- `parameters` checks the rotation and lengths, the failed direct W22 size test and the smaller T03 target. 计算两图的参数，确认直接对目标倍增超界，缩短后 T03 适用。
+- `coverage` checks the sum of the 14 orbit sizes, the duplicate-free 16-leaf schedule and the reduction of the two bits under exchange. 核对 14 个轨道的大小合计、16 份分片不重复及两位交换归并。
+- `combine` needs the exclusion of T03, geometric necessity and actual refutations as explicit premises. 合并定理显式要求 T03 排除、几何必要性和所有分片的不可满足性。
+
+See [the proof](../proofs/theta21.md) and [复现指南](../verification/README.zh-CN.md). Building the checker alone accepts no LRAT proof. 编译不能替代实际回放。
+
 ## Two odd thetas · 两项直接排除
 
 [OddThetas.lean](MathProof/Thrackle/OddThetas.lean) and [Check.lean](Check.lean) cover three more statements in `ThrackleOddThetas`. [The input tests](../tests/test_oddthetas.py) compare the Lean endpoints against the schedule that generates the actual shards.

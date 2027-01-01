@@ -1,6 +1,6 @@
 # Direct exclusions of two odd thetas on 20 vertices
 
-[Home](../README.md) · [简体中文](thetas20.zh-CN.md) · [Reproduction](../verification/README.md) · [Shards](../certificates/THETAS20.md) · [Offline atlas](../diagrams/20/index.html)
+[Home](../README.md) · [简体中文](thetas20.zh-CN.md) · [Reproduction](../verification/order20.md) · [Shards](../certificates/THETAS20.md) · [Offline atlas](../diagrams/20/index.html)
 
 **Claim.** Three internally disjoint paths of lengths $(3,7,11)$ or $(3,9,9)$ between two common poles cannot form a plane thrackle. We use finite simple graphs drawn with simple arcs. Adjacent edges meet only at their shared endpoint and independent edges cross exactly once. See the [general position and sphere conventions](README.md).
 

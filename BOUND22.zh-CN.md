@@ -2,7 +2,7 @@
 
 [English](BOUND22.md) · **简体中文**　|　[完整证明](proofs/bound22.zh-CN.md) · [复现指南](verification/bound22.zh-CN.md) · [依赖清单](certificates/BOUND22.md) · [核验记录](RESULTS.zh-CN.md)
 
-[v0.8](README.zh-CN.md) · **TianSha**　·　**v0.6**　·　[源码可用 · MITNC-1.0](LICENSE)
+[v0.9](README.zh-CN.md) · **TianSha**　·　**v0.6**　·　[源码可用 · MITNC-1.0](LICENSE)
 
 **定理**　若一个有限简单图有平面缠绕画法，且顶点数 $n$ 不超过 22，则边数 $m$ 至多比顶点数多一条。
 

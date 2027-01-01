@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Θ(2,10,10) · 21 点三路图 / Theta atlas</title>
+<style>
+:root{--ink:#13383d;--muted:#49676c;--rule:#d1dfdc;--sea:#006c63;--pale:#e3f3ed;--cream:#fffefa;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{background:#f1f5f2;color:var(--ink);font:15px/1.55 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;margin:0}
+main,header>div{max-width:1300px;margin:auto;padding:0 3.4%}
+header{background:#103b40;color:white}
+header>div,.row,.spread,nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.spread{justify-content:space-between}
+header>div{padding-top:16px;padding-bottom:16px}
+.brand{font-weight:700;letter-spacing:1.5px;font-size:12px;display:flex;align-items:center;gap:11px}
+.brand svg{width:40px;height:32px}
+h1,h2,h3,p{margin:0}h1{font:600 39px/1.22 Georgia,serif;letter-spacing:-1px}
+h2{font-size:20px;line-height:1.3}h3{font-size:15px}
+#heading{margin:27px 0 21px}#heading p{font-size:15px;margin-top:7px}
+p,.sub{color:var(--muted)}.count{display:flex;gap:26px}
+.count div{border-left:1px solid #c2d7d2;padding-left:18px}
+.count b{display:block;font:600 27px/1.2 var(--mono)}.count span{font-size:13px;color:var(--muted)}
+button,select{cursor:pointer;font:inherit;color:inherit;border-radius:8px;border:1px solid #bfd2cf;background:#fff;padding:7px 11px;min-height:36px}
+button{font-weight:600}button:hover,select:hover{background:#effaf5;border-color:var(--sea)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e3a646;outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+header button{color:white;background:transparent;border-color:#669293;font-size:14px}
+header button:hover{background:#235359}
+nav{gap:0;border-bottom:1px solid var(--rule);margin-bottom:16px}
+nav button,nav button[aria-pressed=true]{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 22px 11px}
+nav button[aria-pressed=true]{color:var(--sea);border-color:var(--sea)}
+nav button:hover{background:#e6f0eb}nav b{font:13px var(--mono);margin-right:8px}
+.layout{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(320px,1fr);gap:16px}
+section,aside{background:white;border:1px solid var(--rule);border-radius:15px;min-width:0;overflow:hidden}
+.art{display:flex;flex-direction:column;background:var(--cream)}
+.art>.spread,.caption{padding:16px 20px}
+.legend{display:flex;gap:15px;align-items:center;font-weight:600;font-size:14px}
+.legend span:before{display:inline-block;content:'';width:20px;border:2px solid;margin:0 6px 4px 0;border-radius:4px}
+.legend span:nth-child(1){color:#aa491a}.legend span:nth-child(2){color:#006e68}.legend span:nth-child(3){color:#4059a4}
+.art button{font-size:13px;padding:5px 9px;min-height:31px}
+#canvas{overflow:auto;display:flex;align-items:center;flex:1;padding:6px 9px;background-image:radial-gradient(#ccd9d666 .9px, transparent .9px);background-size:18px 18px}
+#theta{width:100%;display:block;flex:none}#canvas.zoom #theta{min-width:920px}
+#theta [data-e]{transition:opacity .15s}#theta .dim{opacity:.14}
+#theta .lit{stroke-width:8}#theta .ghost{opacity:.14}
+#theta .edgeNum{font:700 15px var(--mono);paint-order:stroke;stroke:var(--cream);stroke-width:5;fill:#13383d;text-anchor:middle}
+.caption{border-top:1px solid var(--rule);font-size:14px;background:white;min-height:87px}
+.caption p{margin-top:4px;font-size:13px}
+aside{padding:20px 22px;min-height:422px}
+aside p{margin:10px 0 14px;font-size:14px}
+.grid{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid button{font-size:14px;padding:8px 3px}.grid.stars{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.stars button{font:600 14px var(--mono);padding:6px 0}
+.stars button:nth-child(10):not([aria-pressed=true]){background:#fff0cf;border-color:#dfb663;color:#824417}
+.note{border-left:3px solid #6fb1a0;background:#f1f8f5;padding:12px;margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+.field{display:grid;gap:5px;font-size:14px;font-weight:600;margin:13px 0 0}
+select{display:block;width:100%;max-width:100%;min-width:0;font-weight:400}
+#word{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin-top:12px}
+#word button{padding:3px 0;min-height:29px;font:14px var(--mono);border-radius:5px}
+#word button.sign:not([aria-pressed=true]){color:var(--sea);background:#e7f3ee}
+#bitInfo{font:13px/1.6 var(--mono);margin-top:6px}
+#run{padding:20px 22px;margin:16px 0 20px}
+#cmdGrid{display:grid;grid-template-columns:1fr 1.22fr;gap:16px}
+#command{background:#103b40;color:#f4fff9;display:flex;justify-content:space-between;align-items:center;border-radius:9px;gap:8px;padding:12px 14px;margin-top:14px}
+code{font:14px/1.55 var(--mono);overflow-wrap:anywhere;user-select:all}
+#copy{background:#205358;color:white;white-space:nowrap;border-color:#679599;padding:5px 10px;font-size:13px}
+#routeNote{font-size:14px;margin-top:10px}
+#receipt{font:13px/1.6 var(--mono);margin-top:8px;overflow-wrap:anywhere}
+footer{padding:0 0 34px;font-size:13px;color:var(--muted)}
+a{color:var(--sea);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.count{gap:12px}aside{min-height:0}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.caption{min-height:0}nav button{padding:10px 15px}#theta{min-width:580px}.grid.stars{max-width:450px}#word{max-width:435px}}
+@media(max-width:620px){body{font-size:14px}header>div{padding:12px 4%}.brand{font-size:10px;letter-spacing:1px;gap:6px}.brand svg{width:30px}h1{font-size:31px}#heading{margin:18px 0 9px}.count{width:100%;justify-content:space-between;margin:5px 0}.count div{padding-left:10px}.count b{font-size:22px}.count span{font-size:12px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:9px 2px;font-size:14px}#theta{min-width:0}#canvas{padding:12px 0}aside,#run,.caption,.art>.spread{padding:14px}.grid{grid-template-columns:1fr 1fr}.legend{gap:9px;font-size:12px}.legend span:before{width:9px;margin-right:3px}#cmdGrid{grid-template-columns:1fr;gap:0}#command{align-items:flex-start;flex-direction:column}code{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M3 18Q23-12 43 18Q23 48 3 18H43" fill="none" stroke="#a6dfca" stroke-width="2.3"/><g fill="#ffd18c"><circle cx="3" cy="18" r="3"/><circle cx="43" cy="18" r="3"/><circle cx="23" cy="18" r="3"/></g></svg>THRACKLE　/　ATLAS　 09</div><button id="language">English</button></div></header>
+<main>
+<div id="heading" class="spread"><div><h1>Θ(2,10,10)</h1><p id="intro"></p></div><div class="count"><div><b>52</b><span id="a"></span></div><div><b>14</b><span id="b"></span></div><div><b>16</b><span id="c"></span></div></div></div>
+<nav id="tabs"></nav>
+<div class="layout">
+<section class="art">
+<div class="spread"><div class="legend"><span>A · 2</span><span>B · 10</span><span>C · 10</span></div><div class="row"><button id="numbers"></button><button id="zoom"></button></div></div>
+<div id="canvas"><svg id="theta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="graphTitle graphDesc">
+<title id="graphTitle">Θ(2,10,10) · 21 vertices / 21 点三路图</title>
+<desc id="graphDesc">Three paths between 0 and 1. Incidence only. 从 0 到 1 的三条路。仅示意连接关系。</desc>
+<line data-e="0" x1="62" y1="190" x2="480" y2="190" stroke="#aa491a" stroke-width="5" stroke-linecap="round"/>
+<line data-e="1" x1="480" y1="190" x2="898" y2="190" stroke="#aa491a" stroke-width="5" stroke-linecap="round"/>
+<line data-e="2" x1="62" y1="190" x2="110" y2="116" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="3" x1="110" y1="116" x2="179" y2="73" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="4" x1="179" y1="73" x2="269" y2="47" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="5" x1="269" y1="47" x2="371" y2="33" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="6" x1="371" y1="33" x2="480" y2="28" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="7" x1="480" y1="28" x2="589" y2="33" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="8" x1="589" y1="33" x2="691" y2="47" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="9" x1="691" y1="47" x2="781" y2="73" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="10" x1="781" y1="73" x2="850" y2="116" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="11" x1="850" y1="116" x2="898" y2="190" stroke="#006e68" stroke-width="5" stroke-linecap="round"/>
+<line data-e="12" x1="62" y1="190" x2="110" y2="264" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="13" x1="110" y1="264" x2="179" y2="307" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="14" x1="179" y1="307" x2="269" y2="333" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="15" x1="269" y1="333" x2="371" y2="347" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="16" x1="371" y1="347" x2="480" y2="352" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="17" x1="480" y1="352" x2="589" y2="347" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="18" x1="589" y1="347" x2="691" y2="333" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="19" x1="691" y1="333" x2="781" y2="307" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="20" x1="781" y1="307" x2="850" y2="264" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<line data-e="21" x1="850" y1="264" x2="898" y2="190" stroke="#4059a4" stroke-width="5" stroke-linecap="round"/>
+<g data-v="0" transform="translate(62 190)"><circle r="20" fill="#14393f" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">0</text></g>
+<g data-v="1" transform="translate(898 190)"><circle r="20" fill="#14393f" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">1</text></g>
+<g data-v="2" transform="translate(480 190)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">2</text></g>
+<g data-v="3" transform="translate(110 116)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">3</text></g>
+<g data-v="4" transform="translate(179 73)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">4</text></g>
+<g data-v="5" transform="translate(269 47)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">5</text></g>
+<g data-v="6" transform="translate(371 33)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">6</text></g>
+<g data-v="7" transform="translate(480 28)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">7</text></g>
+<g data-v="8" transform="translate(589 33)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">8</text></g>
+<g data-v="9" transform="translate(691 47)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">9</text></g>
+<g data-v="10" transform="translate(781 73)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">10</text></g>
+<g data-v="11" transform="translate(850 116)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">11</text></g>
+<g data-v="12" transform="translate(110 264)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">12</text></g>
+<g data-v="13" transform="translate(179 307)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">13</text></g>
+<g data-v="14" transform="translate(269 333)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">14</text></g>
+<g data-v="15" transform="translate(371 347)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">15</text></g>
+<g data-v="16" transform="translate(480 352)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">16</text></g>
+<g data-v="17" transform="translate(589 347)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">17</text></g>
+<g data-v="18" transform="translate(691 333)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">18</text></g>
+<g data-v="19" transform="translate(781 307)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">19</text></g>
+<g data-v="20" transform="translate(850 264)"><circle r="16" fill="#fffefa" stroke="#14393f" stroke-width="2.4"/><text y="5.5" text-anchor="middle" fill="#153940" font-family="Arial, sans-serif" font-size="16" font-weight="bold">20</text></g>
+</svg></div>
+<div class="caption"><strong id="focus"></strong><p id="caption"></p></div>
+</section>
+<aside id="info"></aside>
+</div>
+<section id="run">
+<div class="spread"><h2 id="runTitle"></h2><span id="local" class="sub"></span></div>
+<div id="cmdGrid">
+<label class="field"><span id="modeLabel"></span><select id="mode"></select></label>
+<label class="field"><span id="jobLabel"></span><select id="job"></select></label>
+</div>
+<div id="command"><code id="cmd"></code><button id="copy"></button></div>
+<p id="routeNote"></p><div id="receipt"></div>
+</section>
+<footer class="spread"><div>TianSha　·　v0.9　·　MITNC-1.0</div><div class="row"><a id="svgfile" href="t_2_10_10.svg">SVG</a><a id="guide"></a><a id="proof"></a><a id="table" href="../../certificates/THETA21.md"></a></div></footer>
+</main>
+<script>
+"use strict";
+const d={"edges":[[0,2],[2,1],[0,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,1],[0,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,1]],"points":[[62,190],[898,190],[480,190],[110,116],[179,73],[269,47],[371,33],[480,28],[589,33],[691,47],[781,73],[850,116],[110,264],[179,307],[269,333],[371,347],[480,352],[589,347],[691,333],[781,307],[850,264]],"arms":[[0,1],[2,3,4,5,6,7,8,9,10,11],[12,13,14,15,16,17,18,19,20,21]],"poles":[0,1,2,11,12,21],"windows":[{"triple":[2,3,4],"removed":[3,4],"joined":[0,5]},{"triple":[3,4,5],"removed":[4,5],"joined":[3,6]},{"triple":[4,5,6],"removed":[5,6],"joined":[4,7]},{"triple":[5,6,7],"removed":[6,7],"joined":[5,8]},{"triple":[6,7,8],"removed":[7,8],"joined":[6,9]},{"triple":[7,8,9],"removed":[8,9],"joined":[7,10]},{"triple":[8,9,10],"removed":[9,10],"joined":[8,11]},{"triple":[9,10,11],"removed":[10,11],"joined":[9,1]},{"triple":[12,13,14],"removed":[12,13],"joined":[0,14]},{"triple":[13,14,15],"removed":[13,14],"joined":[12,15]},{"triple":[14,15,16],"removed":[14,15],"joined":[13,16]},{"triple":[15,16,17],"removed":[15,16],"joined":[14,17]},{"triple":[16,17,18],"removed":[16,17],"joined":[15,18]},{"triple":[17,18,19],"removed":[17,18],"joined":[16,19]},{"triple":[18,19,20],"removed":[18,19],"joined":[17,20]},{"triple":[19,20,21],"removed":[19,20],"joined":[18,1]}],"blocks":[["0010010000100111110011","0010010101110001011111","1101100011101001000100","1101100110011101100001"],["0010010000110000001000","0010011111001111110111","1101100011111100111110","1101101100000011000001"],["0010010000110001011011","0010010101100111110111","1101100011111101100100","1101100110001001000001"],["0010100000110110001011","1000011101101111011111","1011100010011100100110","1100111100001001000100"],["0010100101110110001110","1000011000001111011011","1011100010001000001110","1100111100011111100100"],["0010101111011100001110","1000011000001110000000","1011101000100010001110","1100111100011110111111"],["0010110000110110001011","1001100010011100100110","1010011101101111011111","1100101100001001000100"],["0010110101110110001111","1001100010001000000110","1010011000101111011011","1100101100011101100100"],["0010111111011110001111","1001101000000010000110","1010011000101110001000","1100101100011100111110"],["0011100000111100001110","1100011100001111000111"],["1000101000001000000011","1000101101111100100110","1010111000101000001011","1010111101111110100111"],["1000101000011100100011","1000101101101000000110","1010111000111110100011","1010111101101000001111"],["1000111000001000000011","1000111101111110100111","1010101000101000001011","1010101101111100100110"],["1000111000011110100011","1010101101101000001110"]],"tags":[["s",0,11],["s",0,21],["o",0,11,21],["s",1,2],["s",1,12],["o",1,2,12],["s",2,11],["s",2,21],["o",2,1,11],["o",2,1,21],["o",2,11,21],["s",11,12],["o",11,0,2],["o",11,0,12],["o",11,2,12],["s",12,21],["o",12,1,11],["o",12,1,21],["o",12,11,21],["o",21,0,2],["o",21,0,12],["o",21,2,12]],"receipts":[{"stream":"21-S00","star":0,"branch":"","case":"t_2_10_10","seed":2412258,"variables":212075,"clauses":1096160,"cnf":"353e6327a4ef5220a2721064e2a9eb547a03b638d009db44633c4169da25813d","lrat":"9899017461200b799d1e2768229dbe28a0a213e67119344bae77cdbfa6cabdc9","steps":6663097,"replay_ms":175155,"gzip_bytes":1265457746},{"stream":"21-S01","star":1,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"ba5e387b44414baca19f9fb1f1f147ca5790255ad922be68a1c3b2e86a660e39","lrat":"144db4d58d6d741d9cd06f024fcf239d6bfd5336bd9897ce5e7d0e4f41dd50ab","steps":9458712,"replay_ms":353440,"gzip_bytes":2145732863},{"stream":"21-S02","star":2,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"3b3144e12c26f9aae7c13366157adfd62b4244c099094c5df8a38e37554bc378","lrat":"a027d195da10e7a0f6018c0643209379601e0b6b798c250ba308ee6aed4710db","steps":4387363,"replay_ms":129892,"gzip_bytes":738817145},{"stream":"21-S03","star":3,"branch":"","case":"t_2_10_10","seed":2412259,"variables":212075,"clauses":1096160,"cnf":"ae67328a131fa9d9622ea11ce04cee92f44576e5daa833070f69ff0816e6cd6e","lrat":"424524cd17c702425d8aef1984113e2cf6ee95eff3cf1373b13e654ea51d4eb5","steps":8773821,"replay_ms":243877,"gzip_bytes":1510908085},{"stream":"21-S04","star":4,"branch":"","case":"t_2_10_10","seed":2412198,"variables":212075,"clauses":1096160,"cnf":"5c5eb0d4b287e8c25c9b712edde9d50d1211df31f2521724886bf09aa669b873","lrat":"34093555c27e86e2f3e813f5b1ffaf5c45aa3c3a7107de98132313e97b9b0c2c","steps":5374504,"replay_ms":74178,"gzip_bytes":null},{"stream":"21-S05","star":5,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"f3dc110e483377a2821a918a2bfa78d54b0db5b5749523e55f06cd7087298a9c","lrat":"03aae7f30b9949491db9baa422074d2b20a26b9fbee5369e00327cb705f4ed54","steps":5218678,"replay_ms":186893,"gzip_bytes":826241794},{"stream":"21-S06","star":6,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"07b59bbc59bdc509f8565d97893708f63413ba03054380537f0ef88c236ad40b","lrat":"eba96191ce0bd94a3e1197bf09e20ee08ab35266890f57faf102c59f4433efb1","steps":9576873,"replay_ms":376906,"gzip_bytes":2114458132},{"stream":"21-S07","star":7,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"93470fc046e9c740421fee80dae69839721309052b281a1399c615ef9180c01c","lrat":"222304f8471ffed9060c0e6941c53d708014f4a7c7b16610c7f8d6f8645d7c91","steps":7864833,"replay_ms":240257,"gzip_bytes":1324844765},{"stream":"21-S08","star":8,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"0feaccdf4e852001c12ccf0a4d1c4edc54e07227032f7ee1c931dc9c42ac9017","lrat":"ca5bf1273a2d9de0d00182f56bc03cb40570a51f788693d63705a25e4cdfb35a","steps":6302161,"replay_ms":172374,"gzip_bytes":1006712338},{"stream":"21-S09-00","star":9,"branch":"00","case":"t_2_10_10","seed":270900,"variables":212625,"clauses":1104574,"cnf":"0639ae88bb7850622c0823be13fe404cc93669bfa63860425761a7f097ffc90e","lrat":"42d98a3914e9a7be18a8726826300dcb3dfd90800b7a6bf01424dfca06cc13f1","steps":10103099,"replay_ms":406433,"gzip_bytes":2224242417},{"stream":"21-S09-01","star":9,"branch":"01","case":"t_2_10_10","seed":270901,"variables":212625,"clauses":1104574,"cnf":"23d1145cca120dfee2467fb977cd6f688f29576aec475fa1ef62945caf9f961d","lrat":"72c3551f64435ba1be810dbdf30721472c0086ce096ca545640f2bae50f71e04","steps":9213080,"replay_ms":329280,"gzip_bytes":1867375194},{"stream":"21-S09-11","star":9,"branch":"11","case":"t_2_10_10","seed":270911,"variables":212625,"clauses":1104574,"cnf":"4b332f9163efd6f8f73b184c196b56cbc8f742331c149eec7e4966f080aa40d6","lrat":"3bd9639b3743674104ab0e10cbab09429f88270c226b101b53216f98b981a9a4","steps":4650841,"replay_ms":96418,"gzip_bytes":576301006},{"stream":"21-S10","star":10,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"e37f40127f7733bea8c95e5a4bfb54563c6d4f85d6a252762d537625d219afe5","lrat":"e361bee1ba01158a753aea54c01185179c2940b481e66ec7406d4775fc6fa71e","steps":3497143,"replay_ms":100374,"gzip_bytes":527583734},{"stream":"21-S11","star":11,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"d80f50102292c4e8a2b13b506f3fd5f016b07685c88b7a7bdf02c17a8e60f2a3","lrat":"88d5ea3fae9df3647a523bf68ba57a6c9e679d7bf3cf59c39c56d5643a810a9b","steps":3443579,"replay_ms":91928,"gzip_bytes":510385349},{"stream":"21-S12","star":12,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"d0d91781c77ea49520ef629ff02190f76ab54dd215fd869008bc430c9481be32","lrat":"c55dab879505d0ba34c04ac80477f1a4a752fe293923a6c7df7cd1ef0cc0fbaf","steps":3292277,"replay_ms":87621,"gzip_bytes":457721848},{"stream":"21-S13","star":13,"branch":"","case":"t_2_10_10","seed":0,"variables":212075,"clauses":1096160,"cnf":"6e53c0a25cacf6f2ecd2ea5f493c67d975400d40be9bd63c5c37a34f7e39e868","lrat":"2a6427ff2ae426fbaabfc19793d9f95ef6bada25d22c30b66a949037b77be4d9","steps":4511151,"replay_ms":128387,"gzip_bytes":696208451}],"support":{"case":"t_2_8_10","cnf":"3b4b0c6aca50bc1ecc329bcab1771a08cf5dee6406d6f479cef7b80a964538dc","clauses":717202,"variables":135505,"seed":0}};
+const $=id=>document.getElementById(id);
+let zh=!navigator.language.toLowerCase().startsWith("en"),tab=0,part=0,star=9,member=0,bit=0,combo="01",win=0,replace=false,edgenums=false;
+const t=(cn,en)=>zh?cn:en,txt=(id,s)=>$(id).textContent=s,join=ids=>ids.join(" · "),pad=n=>String(n).padStart(2,"0");
+function node(kind,parent,content,klass){
+ const a=document.createElement(kind);
+ if(content!==undefined)a.textContent=content;
+ if(klass)a.className=klass;
+ parent.append(a);return a;
+}
+function choices(box,items,current,change,klass="grid"){
+ const wrap=node("div",box,undefined,klass);
+ items.forEach((label,i)=>{
+  let b=node("button",wrap,label);
+  b.setAttribute("aria-pressed",i===current);
+  b.onclick=()=>{change(i);draw();wrap.isConnected||$(box.id).querySelectorAll("."+klass.split(" ")[0]+" button")[i]?.focus({preventScroll:true})};
+ });
+}
+function options(sel,vals,val){
+ sel.replaceChildren(...vals.map(([value,label])=>new Option(label,value)));
+ sel.value=val;
+}
+function picker(box,label,id,items,value,change){
+ const row=node("label",box,label,"field"),sel=node("select",row);
+ sel.id=id;options(sel,items,value);
+ sel.onchange=()=>{change(sel.value);draw();$(id).focus({preventScroll:true})};
+}
+const nums=()=>d.edges.map((_,i)=>i);
+function svg(kind,attr){
+ let n=document.createElementNS("http://www.w3.org/2000/svg",kind);
+ for(let [k,v] of Object.entries(attr))n.setAttribute(k,v);
+ n.classList.add("extra");$("theta").append(n);return n;
+}
+function plot(ids,title,desc){
+ txt("focus",title);txt("caption",desc);
+ const g=$("theta");
+ g.querySelectorAll(".extra").forEach(n=>n.remove());
+ g.querySelectorAll("[data-e]").forEach(el=>{
+    const i=+el.dataset.e, lit=ids.includes(i);
+    el.setAttribute("class",!lit?"dim":ids.length===22?"":"lit");
+    if(lit && edgenums){
+       const [p,q]=d.edges[i].map(n=>d.points[n]);
+       const y=(p[1]+q[1])/2;
+       svg("text",{x:(p[0]+q[0])/2,y:y+(y>190?-15:22),class:"edgeNum"}).textContent="e"+i;
+    }
+ });
+ const w=d.windows[win];
+ g.querySelectorAll("[data-v]").forEach(n=>{
+   let v=+n.dataset.v,cut=tab===3 && w.removed.includes(v);
+   n.setAttribute("class",cut&&replace?"ghost":"");
+   n.firstElementChild.setAttribute("stroke",cut?"#bf5919":"#14393f");
+   n.firstElementChild.setAttribute("stroke-width",cut?5:2.4);
+ });
+ if(tab===3 && replace){
+    const [[x,y],[u,v]]=w.joined.map(n=>d.points[n]);
+    const bend=(y+v)/2+(y+v>380?-96:96);
+    svg("path",{d:"M"+x+" "+y+" Q"+(x+u)/2+" "+bend+" "+u+" "+v,fill:"none",stroke:"#b44614","stroke-width":6,"stroke-dasharray":"10 6"});
+    for(let n of w.joined)g.append(g.querySelector('[data-v="'+n+'"]'));
+ }
+}
+function pick(job){
+ if(job==="T03"&&$("mode").value==="theta21")$("mode").value="independent21";
+ refreshJobs(job);
+}
+function draw(){
+ const box=$("info");box.replaceChildren();
+ const titles=t(["三条路径","对称分类","第 09 类","缩短演示"],["Three paths","Symmetry","Star 09","Shortening"]);
+ $("tabs").replaceChildren();
+ titles.forEach((s,i)=>{
+    const b=node("button",$("tabs"));node("b",b,"0"+(i+1));b.append(s);
+    b.setAttribute("aria-pressed",i===tab);
+    b.onclick=()=>{tab=i;draw();$("tabs").children[i].focus({preventScroll:true})};
+ });
+ const note=s=>node("div",box,s,"note"),head=s=>node("h2",box,s),text=s=>node("p",box,s);
+ const jump=(id,label)=>{let b=node("button",box,label);b.style.marginTop="12px";b.onclick=()=>{pick(id);$("job").focus()}};
+ if(tab===0){
+   head(t("两极之间的三条路","Three paths, two poles"));
+   text(t("三路只共用端点 0 和 1。选择一条路或一个圈，查看它包含的边。","Only vertices 0 and 1 are shared. Select a path or cycle to isolate its edges."));
+   const [a,b,c]=d.arms,sets=[nums(),a,b,c,a.concat(b),a.concat(c),a,d.poles];
+   const names=t(["全图","短路 A","上路 B","下路 C","十二圈 A + B","十二圈 A + C","两圈共用段","两极六边"],["All edges","Short A","Upper B","Lower C","Cycle A + B","Cycle A + C","Shared path","Six pole edges"]);
+   choices(box,names,part,i=>part=i);
+   note(t("两条十二圈共用短路 0 → 2 → 1。分类只保留每条路的首末两边。短路的两边在点 2 相接。","The two 12-cycles share 0 → 2 → 1. Keep the first and last edge of each path. On A these meet at vertex 2."));
+   plot(sets[part],names[part]+"　·　"+sets[part].length+t(" 条边"," edges"),
+     t("圆内是点号。仅示意连接关系，不能从图上读取交叉次序。","Circles show vertex IDs. The diagram encodes incidence only. It gives no crossing order."));
+ }
+ if(tab===1){
+   head(t("52 个状态，14 个轨道","52 words, 14 orbits"));
+   text(t("选择代表，再切换同一轨道的状态。点击任一位，高亮对应的边。","Pick a star and a member of its orbit. Select a bit to locate its edges."));
+   choices(box,d.blocks.map((_,i)=>pad(i)),star,i=>{star=i;member=0},"grid stars");
+   let words=d.blocks[star];
+   picker(box,"S"+pad(star)+"　·　"+words.length+t(" 个状态"," states"),"member",words.map((s,i)=>[i,(i===0?t("代表","Rep."):t("成员","Word")+" "+(i+1))+" · "+s]),member,v=>member=+v);
+   const grid=node("div",box);grid.id="word";
+   Array.from(words[member]).forEach((ch,i)=>{
+     const b=node("button",grid,ch,d.tags[i][0]==="s"?"sign":"order");
+     b.setAttribute("aria-pressed",bit===i);b.setAttribute("aria-label",t("位 ","Bit ")+(i+1)+" · "+d.tags[i].join(" ")+" = "+ch);
+     b.onclick=()=>{bit=i;draw();$("word").children[i].focus({preventScroll:true})};
+   });
+   let [op,...edges]=d.tags[bit],val=words[member][bit],yes=val==="1";
+   node("div",box,"#"+pad(bit+1)+"　"+op+"("+edges.join(",")+") = "+val).id="bitInfo";
+   let [i,j,k]=edges;
+   if(!yes)[j,k]=[k,j];
+   const label=op==="s"?t("有向交号为"+(yes?"正":"负"),yes?"Positive crossing sign":"Negative crossing sign"):
+     t("沿边 "+i+" 先遇 "+j+"，后遇 "+k,"Along edge "+i+", meet "+j+" before "+k);
+   plot(edges,label,t("交号 8 位，顺序 14 位。通过交换长路、全路反向和相应镜像归并。","8 signs and 14 comparisons. Exchange long paths or reverse all paths, mirroring as needed."));
+   if(star!==9)jump("21-S"+pad(star),t("查看本代表的命令","Show this leaf command"));
+   else note(t("S09 还要再分片，见第三页。","See tab 03 for the extra S09 split."));
+ }
+ if(tab===2){
+   head(t("四种组合，三份输入","Four pairs, three inputs"));
+   text(t("S09 保留 22 个固定位，再看 s(3,0) 和 −s(10,1) 两个交号。1 表示正。","S09 fixes 22 bits. Add the signs s(3,0) and −s(10,1). A 1 means positive."));
+   choices(box,["00","01","10","11"],parseInt(combo,2),i=>combo=i.toString(2).padStart(2,"0"));
+   const leaf=combo==="10"?"01":combo;
+   note(combo+" → 21-S09-"+leaf+" · "+t("全路反向，再镜像，会交换这两位。10 和 01 只计一次。","Reversing all paths and reflecting exchanges the bits. Count 10 and 01 once."));
+   text(t("另外四次各加一条边。边 3、10、13、20 分别有 66、66、57、57 种允许的扩展。","Extending separately by edge 3, 10, 13 or 20 gives 66, 66, 57 or 57 allowed rows."));
+   jump("21-S09-"+leaf,t("查看此子片命令","Show leaf command"));
+   plot([0,1,3,10],t("额外交号所用的边","Edges in the two extra signs")+"　·　0, 1, 3, 10",
+   t("两位的原始文字为 −2 和 28。三片都还需要缩短条件。","The two literals are −2 and 28. All three leaves also require the shortening argument."));
+ }
+ if(tab===3){
+   head(t("三条边换成一条","Replace three edges by one"));
+   text(t("在两条长路上各选连续三边，各有八种位置。试着删去两个内部点，连接两端。","Each long path has eight windows. Try deleting the two interior vertices and joining the endpoints."));
+   picker(box,t("窗口","Window"),"window",d.windows.map((w,i)=>[i,(i<8?"B":"C")+" · "+(i%8+1)+"  /  "+t("边 ","edges ")+join(w.triple)]),win,v=>win=+v);
+   let w=d.windows[win];
+   choices(box,t(["缩短前","假设可缩短"],["Before","If shortened"]),+replace,i=>replace=!!i);
+   note(t("若能保持缠绕条件，就会得到已排除的 19 点 T03。故每个窗口都必须受阻。这是反证中的假设。","A valid shortening would give T03 on 19 vertices. Its exclusion forces an obstruction in every window. This is hypothetical."));
+   jump("T03",t("查看 T03 命令","Show T03 command"));
+   plot(replace?nums().filter(e=>!w.triple.includes(e)):w.triple,replace?"Θ(2,8,10)　·　19 / 20":"Θ(2,10,10)　·　21 / 22",
+   t("移去顶点 "+w.removed.join("、")+"，连接 "+w.joined.join(" 与 ")+"。点号沿用原图。","Remove vertices "+w.removed.join(", ")+" and join "+w.joined.join(" to ")+". IDs stay as in the original."));
+ }
+}
+function refreshJobs(id){
+ const mode=$("mode").value;
+ let all=[["",t("全部","All")+" · "+(mode==="theta21"?"16":"T03 + 16")]];
+ if(mode!=="theta21")all.push(["T03","T03 · Θ(2,8,10)"]);
+ for(let r of d.receipts)all.push([r.stream,r.stream]);
+ options($("job"),all,all.some(a=>a[0]===id)?id:"");command();
+}
+function command(){
+ const mode=$("mode").value,id=$("job").value;
+ txt("cmd","python -B -S reproduce.py --"+mode+(id?" --only "+id:""));
+ const audit=mode==="audit21",ind=mode==="independent21";
+ let msg=audit?t("只重建和审计输入，不求解或回放。","Inputs only. No solving or replay."):
+ ind?t("独立路线先直接验证 T03，全图需要 17 份回放。T03 尚无成功实测记录。","The independent run proves T03 first, then checks 16 leaves. T03 has no confirmed replay on record."):
+ t("标准路线引用倍增引理与 W22 排除 T03，全图需要 16 份回放。","The standard route assumes doubling and W22 for T03 and needs all 16 replays.");
+ if(id)msg=t("单项不证明全图。","Partial scope only. ")+(ind&&!id.includes("S09")&&id!=="T03"?t("普通分片单独运行无需 T03。","An ordinary leaf runs without T03."):msg);
+ txt("routeNote",msg);
+ const r=id==="T03"?d.support:d.receipts.find(x=>x.stream===id);
+ txt("receipt",!r?"":(r.steps?t("历史动作 ","Historical actions ")+r.steps.toLocaleString("en-US")+" · ":"")+"CNF SHA-256  "+r.cnf);
+ txt("copy",t("复制命令","Copy"));
+}
+function locale(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ for(let [id,cn,en] of [
+ ["language","English","简体中文"],["intro","21 个顶点 · 22 条边 · 构型与排除证明","21 vertices · 22 edges · Anatomy of the exclusion"],
+ ["a","局部状态","States"],["b","对称代表","Orbits"],["c","目标分片","Leaves"],
+ ["numbers","显示边号","Edge IDs"],["zoom","放大","Zoom"],["runTitle","复现命令","Reproduction command"],
+ ["local","在仓库根目录运行，图册不执行命令","Run in a terminal at the repository root"],
+ ["modeLabel","路线","Route"],["jobLabel","范围","Scope"],["guide","复现指南","Guide"],["proof","数学证明","Proof"],["table","分片表","Index"]])txt(id,t(cn,en));
+ $("guide").href="../../verification/README"+t(".zh-CN","")+".md";
+ $("proof").href="../../proofs/theta21"+t(".zh-CN","")+".md";
+ options($("mode"),[["audit21",t("输入审计","Audit inputs")],["theta21",t("标准 · W22","Standard · W22")],["independent21",t("独立 · 直接验证 T03","Independent · Direct T03")]],$("mode").value||"audit21");
+ refreshJobs($("job").value);draw();
+}
+$("language").onclick=()=>{zh=!zh;locale()};
+$("mode").onchange=()=>refreshJobs($("job").value);
+$("job").onchange=command;
+$("numbers").onclick=()=>{edgenums=!edgenums;$("numbers").setAttribute("aria-pressed",edgenums);draw()};
+$("zoom").onclick=()=>{$("zoom").setAttribute("aria-pressed",$("canvas").classList.toggle("zoom"))};
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("cmd").textContent);txt("copy",t("已复制","Copied"))}
+ catch{const range=document.createRange();range.selectNodeContents($("cmd"));getSelection().removeAllRanges();getSelection().addRange(range);txt("copy",t("请手动复制","Copy selection"))}
+};
+locale();
+</script>
+</body>
+</html>

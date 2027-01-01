@@ -62,7 +62,8 @@ def audit_splice(case, prefix, final):
     edges, _ = case.make()
     assert len(edges) == case.n + 1
     from .theta19 import BRIDGE
-    assert case.n == 18 or (case.n == 19 and (case.kind == "d" or case.name == BRIDGE))
+    assert (case.n == 18 or (case.n == 19 and (case.kind == "d" or case.name == BRIDGE))
+            or case.name == "t_2_10_10")
     triples = []
     assert case.kind in ("t", "d")
     if case.kind == "t":
@@ -137,7 +138,12 @@ def audit_splice(case, prefix, final):
         if case.kind == "t" and case.n == 18:
             assert (windows, consumed) == (13, 1040)
         premise = "H16"
-        if case.name == BRIDGE:
+        if case.name == "t_2_10_10":
+            from .theta21 import windows as shorten21
+            assert triples == [w["triple"] for w in shorten21(case)]
+            assert (len(triples), consumed, total - n) == (16, 1520, 304)
+            premise = "t_2_8_10 via W22 or a separately replayed direct proof"
+        elif case.name == BRIDGE:
             from .theta19 import windows as shorten_theta
             assert triples == [w["triple"] for w in shorten_theta(case)]
             assert (windows, consumed, total - n) == (14, 1190, 238)

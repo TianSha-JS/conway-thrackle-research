@@ -77,3 +77,9 @@ set_option pp.proofs false
 #print axioms ThrackleOddThetas.intervals20
 #print ThrackleOddThetas.afterDirect
 #print axioms ThrackleOddThetas.afterDirect
+#print ThrackleTheta21.parameters
+#print ThrackleTheta21.coverage
+#print ThrackleTheta21.combine
+#print axioms ThrackleTheta21.parameters
+#print axioms ThrackleTheta21.coverage
+#print axioms ThrackleTheta21.combine

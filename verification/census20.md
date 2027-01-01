@@ -51,7 +51,7 @@ For an automatic comparison, first create `runs/census20` as above. The next com
 python -B -S -m verification.twenty runs/compare20 --compare runs/census20
 ~~~
 
-Vertices run from 0 to 19 and edges from 0 to 20. In the JSON, `edges[i]` gives the endpoints of edge i. The `rotations` field gives counterclockwise edge IDs by branch vertex. The first of the two `parts` contains vertex 0. The `cycles` field lists original cycle lengths, `wedge` lists doubled target lengths and `w22` records the numerical test. The atlas marks the direct exclusions 20-T06 and 20-T07. The generator uses the public partition recipe for the menus. Both stay in the census. See the [separate proof run](README.md).
+Vertices run from 0 to 19 and edges from 0 to 20. In the JSON, `edges[i]` gives the endpoints of edge i. The `rotations` field gives counterclockwise edge IDs by branch vertex. The first of the two `parts` contains vertex 0. The `cycles` field lists original cycle lengths, `wedge` lists doubled target lengths and `w22` records the numerical test. The atlas marks the direct exclusions 20-T06 and 20-T07. The generator uses the public partition recipe for the menus. Both stay in the census. See the [separate proof run](order20.md).
 
 ## 4. Optional formal checks and regression tests
 
@@ -61,7 +61,7 @@ python -B -S -m verification
 python -B -S -m unittest discover -v
 ~~~
 
-The first command needs [Lean 4.36.0 and Lake](../lean/README.md) installed in advance. Acquiring the toolchain may require internet access. It builds the mathematical library and prints the classification and partition statements and their axiom dependencies. The last line starts with `LEAN CLASSIFICATION 20 PASS`. The second command checks all 15 JSON digests and the historical ledgers. The third runs the regression tests, using mocks for solver and replay orchestration. None of these commands solves research instances.
+The first command needs [Lean 4.36.0 and Lake](../lean/README.md) installed in advance. Acquiring the toolchain may require internet access. It builds the mathematical library and prints the classification and partition statements and their axiom dependencies. The last line starts with `LEAN CLASSIFICATION 20 PASS`. The second command checks all 16 JSON digests and the historical ledgers. The third runs the regression tests, using mocks for solver and replay orchestration. None of these commands solves research instances.
 
 In v0.7 on Windows with Python 3.12.9 and shared limits of 25% CPU and 8 GiB committed memory, a classification with export took about 0.08 seconds and peaked near 17 MiB of committed memory. A check including Lean took about 5 seconds and peaked near 2.4 GiB. These are individual observations excluding installation. The Python census needs no dedicated GPU or large-memory machine.
 

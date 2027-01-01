@@ -57,7 +57,7 @@ CLASSIFICATION 22 PASS  m=24 L=4 k=6  2 classes  4 diagrams  T06 + D05
 python -B reproduce.py --audit22
 ~~~
 
-要求退出码为 0，末行是 `AUDIT 22 PASS  296 inputs  no solving or proof replay`。程序检查 15 份 JSON 及其摘要，从低阶到高阶逐项重建和审计实际 DIMACS 子句。还会检查 D05 的剪接支撑、T06 的所有端点状态、分片覆盖和输入后缀。临时公式按项清理。可跳过这次单独审计直接进入第 4 节，求解命令也会重做审计。
+要求退出码为 0，末行是 `AUDIT 22 PASS  296 inputs  no solving or proof replay`。程序检查 16 份 JSON 及其摘要，从低阶到高阶逐项重建和审计实际 DIMACS 子句。还会检查 D05 的剪接支撑、T06 的所有端点状态、分片覆盖和输入后缀。临时公式按项清理。可跳过这次单独审计直接进入第 4 节，求解命令也会重做审计。
 
 ## 4. 独立重算与验收
 

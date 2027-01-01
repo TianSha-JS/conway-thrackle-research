@@ -1,22 +1,15 @@
-# v0.8 · Reproduce both direct order-20 theta exclusions from source
+# v0.9 · Reproducing the exclusion of Θ(2,10,10)
 
-[Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/thetas20.md) · [29 shards](../certificates/THETAS20.md) · [Census and atlas](census20.md) · [Evidence](../RESULTS.md)
+[Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/theta21.md) · [Inputs](../certificates/THETA21.md) · [Atlas](../diagrams/21/index.html) · [Evidence](../RESULTS.md)
 
-The complete source ZIP contains all project-specific inputs and programs. Install the general tools below. No step downloads the author's proofs or requires Git history, earlier tags or the research workspace.
+Both routes check the same 16 target inputs for this particular graph. They differ in the justification for the smaller T03 graph used by S09. For an input audit, stop after Section 2. For a complete exclusion, review the written argument and run Section 3 or 4 to completion.
 
-| Goal | Option | Tools |
-|---|---|---|
-| Rebuild the 19-case census and offline atlas | `--classify20` | Python |
-| Rebuild the two bases, coverage and 29 final inputs | `--audit20` | Python |
-| Solve and replay all 29 proofs from scratch | `--thetas20` | Python, Lean, Lake, CaDiCaL |
-| Recheck a complete cache of your own proofs | `--thetas20 --cache DIR --cache-only` | Python, Lean, Lake and the cache |
+## 1. Setup
 
-## 1. Tools and working directory
-
-1. Extract to a separate writable directory with room for proof files. Keep the full tree intact. Start a terminal at the root containing `reproduce.py`. Prefer short paths on Windows. Substitute `python3` if appropriate.
-2. Use 64-bit Python 3.12 and the standard library. `-B` suppresses bytecode files and `-S` skips site initialization. Keep assertions enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`. The no-argument entry point still selects order 19 for compatibility.
-3. For replay, install [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0), Lake and native build tools. With elan, preinstall the version in [lean-toolchain](../lean/lean-toolchain). Initial installation may need network access.
-4. For new proofs, install [CaDiCaL](https://github.com/arminbiere/cadical) supporting `--lrat --no-binary`. Historical runs used 2.1.2. The driver checks an explicit `--solver PATH`, PATH and the Lean toolchain in that order. Once provisioned, the computations can run offline.
+- Extract the entire current source ZIP into a writable directory. Preserve hidden files and the directory structure. Start in the folder containing `reproduce.py`. Short paths help on Windows. No Git, previous releases, private files or research datasets are needed.
+- Use 64-bit Python 3.12 and its standard library. Substitute `python3` if needed. `-B` suppresses bytecode and `-S` skips site initialization. Assertions must remain enabled. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE`. With no arguments the legacy entry point selects order 19.
+- For solver and replay runs install [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0), Lake and native build tools. With elan, preinstall the version in [lean-toolchain](../lean/lean-toolchain). The [replay sources](../lean/README.md) are in this tree.
+- To generate proofs use a [CaDiCaL](https://github.com/arminbiere/cadical) with text LRAT support, preferably 2.1.2. The driver checks `--solver PATH`, the system PATH and the Lean toolchain in that order. Append `--solver "path to executable"` to a solving command if necessary. Initial tool setup may need network access. Checks can then run offline.
 
 ~~~sh
 python --version
@@ -27,79 +20,85 @@ cd ..
 cadical --version
 ~~~
 
-The last line checks only the solver on PATH. Append `--solver "path to executable"` to a solving command to use a separate installation.
+The last line only checks PATH. Skip it when using a toolchain binary or an explicit path.
 
-## 2. Check the inputs
+## 2. Audit the inputs and atlas without Lean or a solver
 
 ~~~sh
-python -B -S reproduce.py --audit20
+python -B -S reproduce.py --audit21
 ~~~
 
-The driver checks [15 JSON digests](../SHA256SUMS), derives the 27-bit states from the graphs, checks unique ownership of all 978 states per graph and regenerates each base. It writes each shard as temporary DIMACS, checks the physical base clauses and selector assignments for every representative and compares final digests. Look for the two coverage lines.
+The driver checks [16 JSON digests](../SHA256SUMS), reconstructs the graph and 52 states, and checks the 14 representatives and 16 windows. It generates T03, the common order-21 formula and all 16 final inputs. It checks physical clauses, wire IDs, selector sets and SHA-256 digests. Look for these lines.
 
 ~~~text
-ORBIT COVER PASS  20-T06  978 states  489 orbits  12 parents  18 leaves
-ORBIT COVER PASS  20-T07  978 states  251 orbits  8 parents  11 leaves
+ATLAS 21 PASS  SVG + offline HTML + state and proof index
+COVER 21 PASS  52 states  14 orbits  16 windows -> T03  10+12=22
+PROJECTION PASS  66 + 66 + 57 + 57 extensions  28 literals each
+AUDIT 21 PASS  17 inputs  no solving or proof replay
 ~~~
 
-The full audit ends with `AUDIT 20 PASS  29 inputs  no solving or proof replay`. This alone proves no unsatisfiability claim. For a smaller check choose either command below. Both graphs' state partitions are still checked, with physical formula generation restricted to the selection.
+The count includes T03 and 16 leaves. Neither the common base nor the S09 parent is counted again. This audit does not establish unsatisfiability. These optional commands inspect T03, inspect one leaf, or export the regenerated diagram, atlas and index into a **new** directory after byte comparison with the repository.
 
 ~~~sh
-python -B -S reproduce.py --audit20 --only 20-T07
-python -B -S reproduce.py --audit20 --only 20-T06-g04_c27
+python -B -S reproduce.py --audit21 --only T03
+python -B -S reproduce.py --audit21 --only 21-S09-01
+python -B -S -m verification.order21 runs/atlas21
 ~~~
 
-## 3. Full reproduction
+## 3. Route A · Historical assumptions
 
-Start in a clean extraction without a cache. Section 2 is optional. The following runs `lake build MathProof replay` and `lake env lean Check.lean` automatically, audits inputs and solves and replays 18 then 11 shards.
+Accept [doubling and W22](../REFERENCES.md) for the reduction of Θ(2,8,10) to a wedge of lengths 10 and 12. No full order-19 run is required.
 
 ~~~sh
-python -B -S reproduce.py --thetas20
+python -B -S reproduce.py --theta21
 ~~~
 
-Each job uses the seed in its [record](../certificates/thetas20.json) and writes text LRAT. The driver omits historical conflict limits. Solver exit 20 plus a proof file triggers the independent compiled checker. It must confirm the canonical DIMACS byte for byte and report exactly one `LRAT ACCEPTED` line. The driver checks the formula digest before and after replay. Only accepted proofs enter the compressed cache.
+This builds the Lean statements and checker, generates and audits the formulas, solves each input and checks each proof. Require exit status 0 and a final line starting with `THETA 21 PASS  16/16 leaves  conditional on doubling and W22`. This route does not replay the external W22 library.
 
-**Complete success** requires process exit zero and a final line beginning with the following text.
-
-~~~text
-THETAS 20 PASS  20-T06 + 20-T07  29/29 proofs
-~~~
-
-The actual checked action count follows. New proofs may have different counts, sizes and digests. The input digests must agree. The 118,558,852 historical actions are a reference value. Review the [drawing-to-formula implication](../proofs/thetas20.md) as well.
-
-## 4. Select a graph or shard and resume
+## 4. Route B · Direct T03 without an external finite exclusion
 
 ~~~sh
-python -B -S reproduce.py --thetas20 --only 20-T06
-python -B -S reproduce.py --thetas20 --only 20-T07
-python -B -S reproduce.py --thetas20 --only 20-T06-g10_a
+python -B -S reproduce.py --independent21
 ~~~
 
-The first two check 18 and 11 proofs respectively. The third covers one shard only. The final line begins with `GRAPH 20 PASS` or `SHARD 20 PASS`. See the [final shard IDs](../certificates/THETAS20.md). A superseded parent is invalid. The atlas menu uses the same IDs.
+The driver first solves the direct four-edge formula for T03 without shortening, lower-order bounds or W22. Only after a successful T03 replay does it proceed to the same 16 target leaves. Require exit status 0 and a final line starting with `INDEPENDENT 21 PASS  T03 + 16/16 leaves`. Review the [geometric arguments](../proofs/theta21.md) on either route.
 
-The default cache is `proof-cache/` at the repository root. A shared directory of your choice also works. Keys contain the graph name and full input SHA-256. The sequence below checks one graph, fills the remaining cache and checks both graphs, then replays the entire cache without solving.
+**The direct T03 computation remains unconfirmed.** Its input was audited. We have no record of a completed direct solve and accepted replay. To try this potentially expensive part first, use the command below. An incomplete T03 leaves the independent route unverified. There is no automatic fallback to W22.
 
 ~~~sh
-python -B -S reproduce.py --thetas20 --only 20-T07 --cache runs/cache20
-python -B -S reproduce.py --thetas20 --cache runs/cache20
-python -B -S reproduce.py --thetas20 --cache runs/cache20 --cache-only
+python -B -S reproduce.py --independent21 --only T03
 ~~~
 
-`--cache-only` requires an existing directory, fails on a missing proof and rejects `--solver`. For the default location use `--cache proof-cache --cache-only`. Every run regenerates the inputs and replays each cached proof it uses. Use only your own cache. The two order-20 modes do not accept `--archive`.
+## 5. Subsets, cache and restart
 
-## 5. Resources and recovery
-
-- Historical compressed proofs totalled 19,473,233,060 bytes. The single `20-T06-g04_c27` archive was about 2.33 GB. Reported replay times sum to 3,325,836 ms, about 55.4 minutes. This excludes solving and compression. It cannot predict total time for a fresh run. Allow tens of GB of free space for the cache, one uncompressed proof, formulas, logs and builds. Compression levels and proof sizes may vary.
-- The driver processes shards serially on the CPU. End-to-end memory, elapsed time and minimum hardware for a fresh solve are unmeasured. Try one shard to check the environment. See [input audit measurements](../RESULTS.md).
-- Temporary `.check20-*/` directories are normally removed on exit. Save terminal output separately. Stop between shards or create `STOP` at the root for the next checkpoint. This does not immediately interrupt a running solver or checker. Move `STOP` aside before resuming with the same cache. A shard without an accepted cache entry starts over.
-- If a cache entry is damaged, preserve it outside the cache and rerun in normal solve mode. For a digest mismatch check for mixed releases, altered line endings or incomplete extraction. Timeout, memory failure, missing proof, rejection or partial completion cannot support a full pass. Even a satisfying assignment alone would not establish a drawing.
-
-## 6. Classification and regression checks
+Accepted proofs are cached in `proof-cache/` by default. The following sequence runs one leaf with its dependency, attempts a complete independent run, then replays from cache alone. The last step requires all 17 cached files.
 
 ~~~sh
-python -B -S reproduce.py --classify20 --lean
+python -B -S reproduce.py --independent21 --only 21-S09-01 --cache proof-cache
+python -B -S reproduce.py --independent21 --cache proof-cache
+python -B -S reproduce.py --independent21 --cache proof-cache --cache-only
+~~~
+
+- `--only` takes an [exact leaf ID](../certificates/THETA21.md). S09 has only 00, 01 and 11. On the independent route selecting an S09 leaf also checks T03 first. A single ordinary leaf has no T03 dependency. `PARTIAL 21 PASS` covers the selected subset only. Remove `--only` for a complete check.
+- For route A replace `--independent21` with `--theta21` in the last two commands. Both routes share the cache, keyed by graph and CNF digest. Reuse always rebuilds the input and replays the proof. `--cache-only` requires an existing `--cache DIR`, fails on missing proofs and rejects `--solver`. Neither route uses `--archive`.
+- Each fresh solve must report UNSAT (exit 20) and produce text LRAT. The checker verifies the CNF byte for byte and replays the proof to contradiction. New proofs may differ from the historical ones. A satisfying assignment, interruption, resource failure, missing file, digest error or failed replay blocks a full pass. A satisfying assignment to necessary conditions alone cannot establish drawability.
+- Save terminal output. Stop between leaves or create `STOP` at the repository root. It takes effect at the next check and does not immediately interrupt a running external tool. Remove `STOP` before restarting with the same cache. Preserve corrupt files outside the cache before retrying. Unfinished leaves restart from scratch. Temporary `.check21-*/` directories are normally cleaned on exit.
+
+## 6. Resources and evidence
+
+The driver runs sequentially on a 64-bit CPU. No dedicated GPU is needed. Plan initially for 16–32 GB RAM and at least 60 GB free SSD space for uncompressed proofs, temporary inputs and caches. These are planning suggestions. Minimum requirements are unknown, and the independent route may need more.
+
+The 16 historical replays report about 53.2 minutes in total, excluding solving, building, decompression and compression. The 15 receipts with compressed sizes sum to about 17.79 GB. S04 had a separate uncompressed proof. T03 is excluded from these totals. These times do not predict a full run. See [source acceptance](../RESULTS.md).
+
+~~~sh
 python -B -S -m verification
 python -B -S -m unittest discover -v
+cd lean
+lake build MathProof replay
+lake env lean Check.lean
+cd ..
 ~~~
 
-These compile the discrete theorems, check the index and run regression tests respectively. Tests use mocks for solving and caching. See also [blind export and byte comparison](census20.md), [order 19 and earlier](order19.md) and the [bound through 22](bound22.md).
+These commands check the index, run regressions and build the Lean components. Tests simulate solver and replay dispatch. Compiling the checker by itself accepts no real proof.
+
+[Order-20 exclusions](order20.md) · [Order-20 census](census20.md) · [Order 19 and earlier](order19.md) · [Bound through order 22](bound22.md)

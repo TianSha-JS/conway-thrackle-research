@@ -1,8 +1,14 @@
 # 至多 22 点的文献与依赖
 
+## v0.9 · 一张 21 点三路图，两条路线
+
+[Θ(2,10,10)](proofs/theta21.zh-CN.md) 在标准路线中只需 19 点二分结论中的 [T03](certificates/CASES19.md)。Θ(2,8,10) 使用 [Ivan Filković，arXiv:2612.39642v1](https://arxiv.org/abs/2612.39642v1) 定理 1.1(b) 及引理 4.2、4.3 中三路图的倍增归约和 W22，得到圈长 10 和 12。此路线只核对适用参数，引用外部结论。
+
+[独立路线](verification/README.zh-CN.md)先要求 T03 的四边直接公式有通过回放的证明，再验证 [16 份目标输入](certificates/THETA21.md)。直接验证失败时不会改用文献结论。两条路线都依赖书面几何论证、Python 程序、编译和回放环境。历史 16 份回执对应第一条路线。
+
 ## v0.8 的两项直接证明
 
-[两种奇长三路图](proofs/thetas20.zh-CN.md)用到本仓库中的球面奇偶性和四边论证。[29 个输入](certificates/THETAS20.md)不依赖低阶上界或 W22。外部编译和求解工具见[复现指南](verification/README.zh-CN.md)。排除每张图均要求该图全部最终区间的 LRAT 证明通过回放。
+[两种奇长三路图](proofs/thetas20.zh-CN.md)用到本仓库中的球面奇偶性和四边论证。[29 个输入](certificates/THETAS20.md)不依赖低阶上界或 W22。外部编译和求解工具见[复现指南](verification/order20.zh-CN.md)。排除每张图均要求该图全部最终区间的 LRAT 证明通过回放。
 
 ## 分类与前序结论
 

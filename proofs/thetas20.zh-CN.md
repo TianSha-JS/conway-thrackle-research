@@ -1,6 +1,6 @@
 # 两种 20 点奇长三路图的直接排除
 
-[首页](../README.zh-CN.md) · [English](thetas20.md) · [复现指南](../verification/README.zh-CN.md) · [分片表](../certificates/THETAS20.md) · [离线图册](../diagrams/20/index.html)
+[首页](../README.zh-CN.md) · [English](thetas20.md) · [复现指南](../verification/order20.zh-CN.md) · [分片表](../certificates/THETAS20.md) · [离线图册](../diagrams/20/index.html)
 
 **命题。** 连接两极的三条内部点互不相交的路，长度若为 $(3,7,11)$ 或 $(3,9,9)$，所得三路图不能画成平面缠绕图。这里研究有限简单图，边为简单弧，相邻边只在公共端点相遇，每对独立边恰好横穿一次。采用[一般位置和球面约定](README.zh-CN.md)。
 
