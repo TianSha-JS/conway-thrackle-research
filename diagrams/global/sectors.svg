@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="ribbontitle ribbondesc">
+<title id="ribbontitle">One half-twist / 半扭转带</title><desc id="ribbondesc">The two sides exchange places between the vertex disks. Each side is used once. 两个端点盘之间的带有两个侧边，各走一次。</desc>
+<style>
+.ribbon text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.ribbon .small{font-size:14px;fill:#425d67;font-weight:500}
+.ribbon .num{font:600 20px ui-monospace,monospace}
+.ribbon .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.ribbon .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.ribbon .ink{fill:#fff}
+.ribbon .warm{fill:#a9401b}
+.ribbon .teal{fill:#00665e}
+</style>
+<g class="ribbon"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<g fill="#fff" stroke="#c2d2d2" stroke-width="2"><circle cx="128" cy="157" r="72"/><circle cx="592" cy="157" r="72"/></g>
+<path d="M48 50 128 157 48 237 M672 50 592 157 672 237 M128 157H592" class="edge" stroke-dasharray="5 7"/>
+<path d="M128 157 91 108 Q138 70 180 124Z" fill="#a9ded3"/>
+<path d="M592 157 638 205 Q580 240 539 190Z" fill="#a9ded3"/>
+<path d="M181 120C316 120 404 194 539 194L539 120C404 120 316 194 181 194Z" fill="#e1eae7"/>
+<g data-side="b"><path fill="none" stroke="#c56132" stroke-width="6" d="M83 205Q137 240 181 194C316 194 404 120 539 120Q585 73 631 105"/><path d="M250 194l15-10-17-6" fill="#c56132"/></g>
+<g data-side="a"><path fill="none" stroke="#f3f6f3" stroke-width="15" d="M269 130Q365 157 457 184"/><path fill="none" stroke="#00796c" stroke-width="6" d="M91 108Q138 70 181 120C316 120 404 194 539 194Q580 240 638 205"/><path d="M464 175l18 11-21 4" fill="#00796c"/></g>
+<circle cx="128" cy="157" r="7" class="node"/><circle cx="592" cy="157" r="7" class="node"/>
+<text x="128" y="142">u</text><text x="592" y="142">v</text>
+<text x="360" y="47">Half-twist · 半扭转</text>
+<text x="232" y="101" class="teal">L</text><text x="495" y="214" class="teal">R</text>
+<text x="232" y="218" class="warm">R</text><text x="495" y="100" class="warm">L</text>
+<text x="360" y="278" class="small">2 sides per edge · 每条边计两侧</text>
+</g></svg>

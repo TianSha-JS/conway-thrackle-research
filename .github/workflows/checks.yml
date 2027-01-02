@@ -18,6 +18,8 @@ jobs:
       - name: Reject tracked solver output and proof volumes
         run: |
           if git ls-files | grep -Ei '\.(lrat|cnf|exe|zip)(\.|$)|(^|/)(assets|proof-cache)/'; then exit 1; fi
+      - name: Audit 39911 face rows, 22 partitions and the bilingual atlas
+        run: python -B -S reproduce.py --audit-global --out runs/global
       - name: Rebuild and compare the 21-vertex diagram, bilingual atlas and proof index
         run: python -B -S -m verification.order21 runs/atlas21
       - name: Audit T03 and all 16 theta leaves without solving or replay
@@ -64,7 +66,7 @@ jobs:
           lake-package-directory: lean
           auto-config: false
           build: false
-      - name: Build the discrete theorems and the text LRAT checker
+      - name: Build global arithmetic, discrete theorems and the text LRAT checker
         working-directory: lean
         run: |
           lake build MathProof replay

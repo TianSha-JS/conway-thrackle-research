@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="dualtitle dualdesc">
+<title id="dualtitle">A dual edge / 十二边面对偶边</title><desc id="dualdesc">Two dodecagons meet along a side. An arc through the side joins their centers in the dual graph. 在公共边中点连接两个面心。</desc>
+<style>
+.dual text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.dual .small{font-size:14px;fill:#425d67;font-weight:500}
+.dual .num{font:600 20px ui-monospace,monospace}
+.dual .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.dual .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.dual .ink{fill:#fff}
+.dual .warm{fill:#a9401b}
+.dual .teal{fill:#00665e}
+</style>
+<g class="dual"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<defs><polygon id="dodec" points="-27,-100 27,-100 73,-73 100,-27 100,27 73,73 27,100 -27,100 -73,73 -100,27 -100,-27 -73,-73" stroke="#335974" stroke-width="2.5"/></defs>
+<use href="#dodec" x="260" y="144" fill="#d7efe5"/><use href="#dodec" x="460" y="144" fill="#e3eafa"/>
+<path d="M360 117v54" stroke="#ae431b" stroke-width="6"/><path d="M260 144H460" stroke="#00796c" stroke-width="4" stroke-dasharray="6 3"/>
+<g fill="#00675c"><circle cx="260" cy="144" r="7"/><circle cx="460" cy="144" r="7"/></g>
+<text x="260" y="119">F₁</text><text x="460" y="119">F₂</text>
+<text x="260" y="184" class="num">12</text><text x="460" y="184" class="num">12</text>
+<text x="360" y="281" class="teal">One dual edge per adjacent pair · 相邻两面连一条对偶边</text>
+</g></svg>

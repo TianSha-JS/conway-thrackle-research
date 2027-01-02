@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="presstitle pressdesc">
+<title id="presstitle">Suppressing a chain / 压缩二度链</title><desc id="pressdesc">Three edges become one. Both counts drop by two, preserving m minus n. 三条边换为一条，点边各少二。</desc>
+<style>
+.press text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.press .small{font-size:14px;fill:#425d67;font-weight:500}
+.press .num{font:600 20px ui-monospace,monospace}
+.press .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.press .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.press .ink{fill:#fff}
+.press .warm{fill:#a9401b}
+.press .teal{fill:#00665e}
+</style>
+<g class="press"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<g data-phase="before">
+<rect x="40" y="25" width="640" height="116" rx="14" fill="#fff"/>
+<path d="M102 49 145 85 102 121 M145 85H575 M620 49 575 85 620 121" class="edge"/>
+<path d="M145 85H575" stroke="#00796c" stroke-width="6"/>
+<circle class="node" cx="145" cy="85" r="9"/><circle class="node" cx="575" cy="85" r="9"/>
+<g fill="#f8c594" stroke="#a9401b" stroke-width="2.5"><circle cx="288" cy="85" r="9"/><circle cx="432" cy="85" r="9"/></g>
+<text x="360" y="58" class="teal">3 edges · 三条原边</text>
+<text x="360" y="121" class="small">deg = 2　　deg = 2</text></g>
+<g data-phase="after">
+<rect x="40" y="174" width="640" height="119" rx="14" fill="#e0f1eb"/>
+<path class="edge" d="M102 195 145 232 102 269 M620 195 575 232 620 269"/>
+<path d="M145 232H575" stroke="#00796c" stroke-width="7"/>
+<circle class="node" cx="145" cy="232" r="9"/><circle class="node" cx="575" cy="232" r="9"/>
+<text x="360" y="212" class="teal">1 segment · 一条压缩边</text>
+<text x="360" y="268" class="num">Δm = Δn = −2</text></g>
+<path d="M360 143v23m-9-9 9 9 9-9" stroke="#a9401b" stroke-width="3" fill="none"/>
+</g></svg>

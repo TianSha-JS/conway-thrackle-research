@@ -8,3 +8,4 @@ import MathProof.Thrackle.Dumbbells
 import MathProof.Thrackle.Thetas
 import MathProof.Thrackle.Bound22
 import MathProof.Thrackle.Stream
+import MathProof.Thrackle.Global

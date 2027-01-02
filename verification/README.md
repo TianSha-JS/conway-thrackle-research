@@ -1,4 +1,8 @@
-# v0.9 · Reproducing the exclusion of Θ(2,10,10)
+# Verification guides
+
+**v1.0** · [Global edge bound and source checks](global.md) · [中文指南](global.zh-CN.md)
+
+## v0.9 · Reproducing the exclusion of Θ(2,10,10)
 
 [Home](../README.md) · [简体中文](README.zh-CN.md) · [Proof](../proofs/theta21.md) · [Inputs](../certificates/THETA21.md) · [Atlas](../diagrams/21/index.html) · [Evidence](../RESULTS.md)
 

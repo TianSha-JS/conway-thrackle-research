@@ -1,4 +1,4 @@
-"""Verify Theta(2,10,10) and earlier finite results (Python 3.12)."""
+"""Check the global edge bounds and finite thrackle results (Python 3.12)."""
 import argparse
 from pathlib import Path
 import shutil
@@ -37,9 +37,48 @@ def find_solver(requested):
     raise SystemExit("CaDiCaL not found. Install 2.1.2 or pass --solver PATH.")
 
 
+def global_route(args, parser):
+    """Keep input audits, theorem checking and actual proof runs distinct."""
+    if args.audit19 or args.only is not None or args.archive or args.cache_only:
+        parser.error("global modes require complete stages, without archives or --only")
+    if args.audit_global and (args.solver is not None or args.cache is not None):
+        parser.error("--audit-global cannot solve or read a proof cache")
+    if args.rebuild_global and (args.inputs or args.out or args.lean):
+        parser.error("--rebuild-global already includes Lean and finite proof runs")
+    if args.out is not None and args.out.exists():
+        parser.error("--out requires a new directory")
+    from verification.global_bound import verify
+    verify(args.out)
+    if args.lean or args.rebuild_global:
+        if not shutil.which("lake"):
+            parser.error("Lake missing. Install Lean 4.36.0 and Lake.")
+        run("lake", "build", "MathProof", *(["replay"] if args.rebuild_global else []))
+        run("lake", "env", "lean", "Check.lean")
+        print("GLOBAL LEAN PASS  arithmetic with explicit census and assembly hypotheses")
+    base = [sys.executable, "-B", "-S", str(ROOT / "reproduce.py")]
+    if args.inputs:
+        for mode in ("--audit22", "--audit19", "--audit20", "--audit21"):
+            run(*base, mode, cwd=ROOT)
+        print("GLOBAL INPUTS PASS  overlapping audits  no proof replay")
+    if args.rebuild_global:
+        solver = find_solver(args.solver)
+        cache = (args.cache or (ROOT / "proof-cache")).resolve()
+        for mode in ("--original", "--bipartite19", "--thetas20", "--theta21"):
+            run(*base, mode, "--solver", str(solver), "--cache", str(cache), cwd=ROOT)
+        print("GLOBAL FINITE PASS  H16, W22 and written geometric arguments remain external")
+    else:
+        print("GLOBAL AUDIT PASS  no solving or proof replay")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--audit-global", action="store_true",
+                       help="audit row inequalities, octagons and atlas, no proof search")
+    scope.add_argument("--rebuild-global", action="store_true",
+                       help="solve and replay the local finite inputs, assuming H16 and W22")
+    parser.add_argument("--inputs", action="store_true",
+                        help="with --audit-global, also run 22/19/20/21 input audits")
     scope.add_argument("--audit21", action="store_true",
                        help="audit 16 Theta(2,10,10) inputs and direct T03 without solving")
     scope.add_argument("--theta21", action="store_true",
@@ -79,8 +118,8 @@ def main():
                        help="solve and replay the same eight cases from scratch (CaDiCaL + Lean)")
     scope.add_argument("--cross19", action="store_true",
                        help="solve and replay only the two overlapping W22 checks")
-    parser.add_argument("--out", type=Path, help="classification only: export to a new folder")
-    parser.add_argument("--lean", action="store_true", help="also compile the classification theorems")
+    parser.add_argument("--out", type=Path, help="export a classification or global tables to a new folder")
+    parser.add_argument("--lean", action="store_true", help="also compile the associated Lean theorems")
     scope.add_argument("--sample", action="store_true", help="replay w_6_13 from --archive DIR")
     scope.add_argument("--original", action="store_true",
                        help="regenerate the original 49 + 51 proofs, assuming H16 and W22")
@@ -89,6 +128,10 @@ def main():
     parser.add_argument("--solver", help="explicit path to CaDiCaL")
     parser.add_argument("--cache", type=Path, help="save proofs after replay, recheck them on restart")
     args = parser.parse_args()
+    if args.audit_global or args.rebuild_global:
+        return global_route(args, parser)
+    if args.inputs:
+        parser.error("--inputs requires --audit-global")
     target21 = args.theta21 or args.independent21
     if args.audit21 or target21:
         if args.audit19 or args.out or args.lean or args.archive:

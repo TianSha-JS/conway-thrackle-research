@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="thetatitle thetadesc">
+<title id="thetatitle">Two 12-faces / 两张十二边面</title><desc id="thetadesc">Each 12-cycle follows a ten-edge path and the two central edges. 每条外路十条边，共用中路两条边。</desc>
+<style>
+.theta text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.theta .small{font-size:14px;fill:#425d67;font-weight:500}
+.theta .num{font:600 20px ui-monospace,monospace}
+.theta .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.theta .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.theta .ink{fill:#fff}
+.theta .warm{fill:#a9401b}
+.theta .teal{fill:#00665e}
+</style>
+<g class="theta"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<path d="M86 160 128 90 190 53 252 36 306 30 360 28 414 30 468 36 530 53 592 90 634 160Z" fill="#d5eee6"/>
+<path d="M86 160 128 230 190 267 252 284 306 290 360 292 414 290 468 284 530 267 592 230 634 160Z" fill="#e2e8f5"/>
+<g data-path="top">
+<path d="M86 160 128 90 190 53 252 36 306 30 360 28 414 30 468 36 530 53 592 90 634 160" fill="none" stroke="#00796c" stroke-width="4"/>
+<g class="node"><circle cx="128" cy="90" r="5"/><circle cx="190" cy="53" r="5"/><circle cx="252" cy="36" r="5"/><circle cx="306" cy="30" r="5"/><circle cx="360" cy="28" r="5"/><circle cx="414" cy="30" r="5"/><circle cx="468" cy="36" r="5"/><circle cx="530" cy="53" r="5"/><circle cx="592" cy="90" r="5"/></g>
+<text x="360" y="97" class="num">10 + 2 = 12</text></g>
+<g data-path="bottom">
+<path d="M86 160 128 230 190 267 252 284 306 290 360 292 414 290 468 284 530 267 592 230 634 160" fill="none" stroke="#435d9c" stroke-width="4"/>
+<g class="node"><circle cx="128" cy="230" r="5"/><circle cx="190" cy="267" r="5"/><circle cx="252" cy="284" r="5"/><circle cx="306" cy="290" r="5"/><circle cx="360" cy="292" r="5"/><circle cx="414" cy="290" r="5"/><circle cx="468" cy="284" r="5"/><circle cx="530" cy="267" r="5"/><circle cx="592" cy="230" r="5"/></g>
+<text x="360" y="239" class="num">10 + 2 = 12</text></g>
+<path d="M86 160H634" stroke="#c55622" stroke-width="7"/><circle cx="360" cy="160" r="8" class="node"/>
+<circle class="node" cx="86" cy="160" r="9"/><circle class="node" cx="634" cy="160" r="9"/>
+<text x="59" y="166">u</text><text x="662" y="166">v</text>
+<text x="360" y="142" class="warm">Shared path · 共路</text><text x="360" y="191" class="warm">2</text>
+</g></svg>

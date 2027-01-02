@@ -1,4 +1,16 @@
-# 至多 22 点的文献与依赖
+# 参考文献与证明依赖
+
+[English](REFERENCES.md) · [首页](README.zh-CN.md) · [数学证明](proofs/global.zh-CN.md)
+
+## v1.0 · 几何前提与相关工作
+
+[全局上界证明](proofs/global.zh-CN.md)引用 Ivan Filković 的 [6n/5 上界预印本第 1 版](https://arxiv.org/pdf/2612.39642v1)。定理 1.1(a,b) 提供 H16、W22，引理 4.2–4.3 用于倍增，引理 4.4–4.5 给出奇偶嵌入和离圈返回距离，命题 4.6 用于不相交、间距和共边上限。H16 适用于至多 16 个顶点。W22 排除只共一点且圈长之和至多 22 的两个偶圈。标准路线保留这些几何和外部计算前提。计算器中的 $6/5$ 只作首项参考，具体常数及顶点数门槛见原文。
+
+[H18](proofs/eighteen.zh-CN.md) 用于一般图，[B19](proofs/thetas.zh-CN.md) 限于二分图。三张三路图的排除见 [20 点证明](proofs/thetas20.zh-CN.md)和 [21 点证明](proofs/theta21.zh-CN.md)。相关输入与证明可按[复现指南](verification/global.zh-CN.md)检查。持续集成只自动核对输入、程序和算术推论。
+
+**相关工作，2027 年 1 月 2 日核对。** Xidan Song 于 2026 年 12 月 29 日发布的 [568/477 上界预印本](https://hexagonmath.org/2612.11292v1)及[归档](https://doi.org/10.5281/zenodo.25752803)。其摘要也报告了 $\Theta(2,10,10)$ 和 $\Theta(3,7,11)$ 的排除，给出的渐近系数 $568/477$ 略小于本项目的 $1604/1347$。这里仅比较系数。本项目不以 Song 的结论为证明前提，未复核其计算，不主张优先权或最优性。[MathWorld 综述](https://mathworld.wolfram.com/ConwayThrackleConjecture.html)也收录了这项工作。
+
+**范围限制。** 十边面与十四边面共用两条连续边涉及 $\Theta(2,8,12)$，有别于已处理的两个十二边面。本版没有将前一种共路计数置零，也不主张一般情形有 $63/53$ 的上界。
 
 ## v0.9 · 一张 21 点三路图，两条路线
 

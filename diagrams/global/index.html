@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Thrackle atlas · Edge bounds / 全局边数上界</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3d;--muted:#49636c;--blue:#00786b;--paper:#f5f6f0;--line:#d5dfda;--warm:#a63d17}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:0 34px}
+header,footer,.flex,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:20px 0}
+.brand{font:700 13px ui-monospace,monospace;letter-spacing:.12em}
+.brand i{font:500 24px Georgia;color:var(--blue);margin-right:12px;vertical-align:middle}
+button,input,select{font:inherit;color:inherit;border-radius:9px;border:1px solid #becdca;padding:9px 15px;background:white;cursor:pointer;max-width:100%}
+input{cursor:text;min-width:0;font:600 21px ui-monospace,monospace}
+button:hover,select:hover{border-color:var(--blue)}
+button[aria-pressed=true]{color:white;background:#124d4f;border-color:#124d4f}
+:focus-visible{outline:3px solid #c26423;outline-offset:3px}
+h1{font:500 clamp(34px,4.1vw,60px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:32px 0 15px}
+html:lang(zh-CN) h1{font:650 clamp(30px,4vw,50px)/1.22 system-ui;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.24;margin:12px 0}
+p{margin:10px 0 16px;color:var(--muted)}
+.deck{font-size:17px;margin:0 0 24px;max-width:870px}
+.nav{justify-content:flex-start;gap:7px;margin:14px 0 20px}
+.nav button{font-size:14px;font-weight:600;background:transparent;border-color:transparent}
+.nav button[aria-pressed=true]{background:#123e46}
+.nav button:hover{border-color:var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(285px,1fr);gap:20px}
+figure,aside,.calc{background:white;margin:0;padding:23px;border:1px solid var(--line);border-radius:18px;min-width:0}
+figure{display:flex;flex-direction:column;justify-content:center;gap:15px}
+.figbox{display:grid;align-items:center;min-height:284px}
+svg{display:block;width:100%;height:auto}
+#choice{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+#choice button{font-size:14px}
+#detail{font-family:Georgia,"Microsoft YaHei",serif;background:#e1f0e9;color:#005b51;border-radius:12px;padding:14px 16px;font-size:18px;overflow-wrap:anywhere}
+#note,figcaption,footer,.hint,.meta{font-size:14px;color:var(--muted)}
+.meta{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.07em;color:#00665e}
+a{color:#00665e;text-decoration-thickness:1px;text-underline-offset:3px}
+.ghost{opacity:.15}
+[data-phase],[data-path],[data-side]{transition:opacity .15s}
+[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+tbody tr:first-child,tbody tr:nth-child(2){background:#edf6f1}
+td.zero{color:var(--warm);font-weight:700}
+.calc{margin:20px 0;padding:26px 28px}
+.inputs{display:grid;grid-template-columns:minmax(130px,1fr) minmax(155px,1fr);gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+#res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:21px}
+#res>div{display:flex;flex-direction:column;gap:7px;background:#f2f5f3;padding:17px;border-radius:12px;font-size:14px;min-width:0}
+#res .main{color:#fff;background:#123e46}
+#res strong{font:600 clamp(24px,2.3vw,36px)/1.2 ui-monospace,monospace;overflow-wrap:anywhere}
+#res small{font-size:12px;line-height:1.5}
+#numeric{font-family:ui-monospace,monospace;overflow-wrap:anywhere;font-size:14px}
+#numeric.bad{color:var(--warm)}
+footer{border-top:1px solid var(--line);padding:20px 0 35px}
+@media(max-width:870px){.wrap{padding:0 19px}.grid{grid-template-columns:1fr}.figbox{min-height:auto}#res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.wrap{padding:0 13px}header{padding:13px 0}.brand{letter-spacing:.02em}h1{margin:22px 0 12px}p,.deck{font-size:15px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.nav button{padding:9px 3px;font-size:13px}#choice button{padding:8px 12px}figure,aside,.calc{padding:14px}.inputs{width:100%;grid-template-columns:1fr 1.15fr}select,input{padding:9px 7px;width:100%}th,td{font-size:12px;padding:7px 3px}#res>div{padding:12px}#res{gap:8px}#detail{font-size:16px}.figbox{overflow:auto}.figbox.zoom svg{min-width:710px}.figbox.zoom .chain-plate{min-width:920px}}
+@media(min-width:551px){#zoom{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<div class="wrap">
+<header><div class="brand"><i>Θ</i>THRACKLE　/　v1.0</div><button id="lang">简体中文</button></header>
+<main>
+<h1 id="title"></h1><p id="dek" class="deck"></p>
+<nav id="tabs" class="nav" aria-label="Proof steps"></nav>
+<div class="grid">
+<figure>
+<div class="figbox" id="figbox">
+<div id="p0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" role="img" aria-labelledby="chaintitle chaindesc">
+<title id="chaintitle">From finite exclusions to an edge bound / 有限排除到全局边数上界</title><desc id="chaindesc">The finite inputs and the geometry imply a census. The last overlapping twelve-cycles disappear by v0.9. 先得带误差项的计数式，再用 21 点排除令 x 为零。</desc>
+<style>
+.chain text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.chain .small{font-size:14px;fill:#425d67;font-weight:500}
+.chain .num{font:600 20px ui-monospace,monospace}
+.chain .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.chain .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.chain .ink{fill:#fff}
+.chain .warm{fill:#a9401b}
+.chain .teal{fill:#00665e}
+</style>
+<g class="chain"><rect width="1080" height="420" fill="#f3f6f3" rx="18"/>
+<g text-anchor="middle">
+<g class="edge" style="stroke:#7c9696;stroke-width:2.25">
+<path d="M189 121V146H545V121 M365 146V170 M358 163 365 170 372 163 M365 255V295 M358 288 365 295 372 288 M891 121V335H705 M712 328 705 335 712 342"/>
+</g>
+<g fill="#fff" stroke="#cdd9d9">
+<rect x="28" y="24" width="322" height="98" rx="14"/><rect x="376" y="24" width="336" height="98" rx="14"/><rect x="738" y="24" width="314" height="98" rx="14"/>
+</g>
+<text x="189" y="61">Surface · 扇区封盘</text><text x="189" y="94" class="num">f = m − n + χ</text>
+<text x="544" y="61">Finite inputs · 有限排除</text><text x="544" y="94" class="small">H16　W22　H18　B19　Θ₂₀ × 2</text>
+<text x="895" y="61">v0.9 · 21 vertices / 点</text><text x="895" y="94" class="num">Θ(2,10,10)</text>
+<rect fill="#dceee9" x="28" y="174" width="674" height="81" rx="14"/>
+<text x="365" y="204" class="teal">Face counts · 逐面求和</text>
+<text x="365" y="235" class="num">4041m + 4920χ ≤ 4812n + 62x</text>
+<rect x="752" y="173" width="277" height="82" rx="14" fill="#f8e4d5"/>
+<text x="890" y="203" class="warm">Overlap · 禁长二共路</text>
+<text x="890" y="235" class="num warm">x = 0</text>
+<rect x="28" y="298" width="674" height="98" fill="#113d44" rx="14"/>
+<text x="365" y="331" class="ink">All components · 添叶并合并分量</text>
+<text x="365" y="368" class="num ink">1347m ≤ max(1347n, 1604n − 1640χ)</text>
+<text x="890" y="378" class="small">v1.0　/　TianSha</text>
+</g>
+</g></svg></div><div id="p1" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="ribbontitle ribbondesc">
+<title id="ribbontitle">One half-twist / 半扭转带</title><desc id="ribbondesc">The two sides exchange places between the vertex disks. Each side is used once. 两个端点盘之间的带有两个侧边，各走一次。</desc>
+<style>
+.ribbon text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.ribbon .small{font-size:14px;fill:#425d67;font-weight:500}
+.ribbon .num{font:600 20px ui-monospace,monospace}
+.ribbon .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.ribbon .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.ribbon .ink{fill:#fff}
+.ribbon .warm{fill:#a9401b}
+.ribbon .teal{fill:#00665e}
+</style>
+<g class="ribbon"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<g fill="#fff" stroke="#c2d2d2" stroke-width="2"><circle cx="128" cy="157" r="72"/><circle cx="592" cy="157" r="72"/></g>
+<path d="M48 50 128 157 48 237 M672 50 592 157 672 237 M128 157H592" class="edge" stroke-dasharray="5 7"/>
+<path d="M128 157 91 108 Q138 70 180 124Z" fill="#a9ded3"/>
+<path d="M592 157 638 205 Q580 240 539 190Z" fill="#a9ded3"/>
+<path d="M181 120C316 120 404 194 539 194L539 120C404 120 316 194 181 194Z" fill="#e1eae7"/>
+<g data-side="b"><path fill="none" stroke="#c56132" stroke-width="6" d="M83 205Q137 240 181 194C316 194 404 120 539 120Q585 73 631 105"/><path d="M250 194l15-10-17-6" fill="#c56132"/></g>
+<g data-side="a"><path fill="none" stroke="#f3f6f3" stroke-width="15" d="M269 130Q365 157 457 184"/><path fill="none" stroke="#00796c" stroke-width="6" d="M91 108Q138 70 181 120C316 120 404 194 539 194Q580 240 638 205"/><path d="M464 175l18 11-21 4" fill="#00796c"/></g>
+<circle cx="128" cy="157" r="7" class="node"/><circle cx="592" cy="157" r="7" class="node"/>
+<text x="128" y="142">u</text><text x="592" y="142">v</text>
+<text x="360" y="47">Half-twist · 半扭转</text>
+<text x="232" y="101" class="teal">L</text><text x="495" y="214" class="teal">R</text>
+<text x="232" y="218" class="warm">R</text><text x="495" y="100" class="warm">L</text>
+<text x="360" y="278" class="small">2 sides per edge · 每条边计两侧</text>
+</g></svg></div><div id="p2" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="presstitle pressdesc">
+<title id="presstitle">Suppressing a chain / 压缩二度链</title><desc id="pressdesc">Three edges become one. Both counts drop by two, preserving m minus n. 三条边换为一条，点边各少二。</desc>
+<style>
+.press text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.press .small{font-size:14px;fill:#425d67;font-weight:500}
+.press .num{font:600 20px ui-monospace,monospace}
+.press .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.press .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.press .ink{fill:#fff}
+.press .warm{fill:#a9401b}
+.press .teal{fill:#00665e}
+</style>
+<g class="press"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<g data-phase="before">
+<rect x="40" y="25" width="640" height="116" rx="14" fill="#fff"/>
+<path d="M102 49 145 85 102 121 M145 85H575 M620 49 575 85 620 121" class="edge"/>
+<path d="M145 85H575" stroke="#00796c" stroke-width="6"/>
+<circle class="node" cx="145" cy="85" r="9"/><circle class="node" cx="575" cy="85" r="9"/>
+<g fill="#f8c594" stroke="#a9401b" stroke-width="2.5"><circle cx="288" cy="85" r="9"/><circle cx="432" cy="85" r="9"/></g>
+<text x="360" y="58" class="teal">3 edges · 三条原边</text>
+<text x="360" y="121" class="small">deg = 2　　deg = 2</text></g>
+<g data-phase="after">
+<rect x="40" y="174" width="640" height="119" rx="14" fill="#e0f1eb"/>
+<path class="edge" d="M102 195 145 232 102 269 M620 195 575 232 620 269"/>
+<path d="M145 232H575" stroke="#00796c" stroke-width="7"/>
+<circle class="node" cx="145" cy="232" r="9"/><circle class="node" cx="575" cy="232" r="9"/>
+<text x="360" y="212" class="teal">1 segment · 一条压缩边</text>
+<text x="360" y="268" class="num">Δm = Δn = −2</text></g>
+<path d="M360 143v23m-9-9 9 9 9-9" stroke="#a9401b" stroke-width="3" fill="none"/>
+</g></svg></div><div id="p3" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="thetatitle thetadesc">
+<title id="thetatitle">Two 12-faces / 两张十二边面</title><desc id="thetadesc">Each 12-cycle follows a ten-edge path and the two central edges. 每条外路十条边，共用中路两条边。</desc>
+<style>
+.theta text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.theta .small{font-size:14px;fill:#425d67;font-weight:500}
+.theta .num{font:600 20px ui-monospace,monospace}
+.theta .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.theta .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.theta .ink{fill:#fff}
+.theta .warm{fill:#a9401b}
+.theta .teal{fill:#00665e}
+</style>
+<g class="theta"><rect width="720" height="320" fill="#f3f6f3" rx="18"/>
+<path d="M86 160 128 90 190 53 252 36 306 30 360 28 414 30 468 36 530 53 592 90 634 160Z" fill="#d5eee6"/>
+<path d="M86 160 128 230 190 267 252 284 306 290 360 292 414 290 468 284 530 267 592 230 634 160Z" fill="#e2e8f5"/>
+<g data-path="top">
+<path d="M86 160 128 90 190 53 252 36 306 30 360 28 414 30 468 36 530 53 592 90 634 160" fill="none" stroke="#00796c" stroke-width="4"/>
+<g class="node"><circle cx="128" cy="90" r="5"/><circle cx="190" cy="53" r="5"/><circle cx="252" cy="36" r="5"/><circle cx="306" cy="30" r="5"/><circle cx="360" cy="28" r="5"/><circle cx="414" cy="30" r="5"/><circle cx="468" cy="36" r="5"/><circle cx="530" cy="53" r="5"/><circle cx="592" cy="90" r="5"/></g>
+<text x="360" y="97" class="num">10 + 2 = 12</text></g>
+<g data-path="bottom">
+<path d="M86 160 128 230 190 267 252 284 306 290 360 292 414 290 468 284 530 267 592 230 634 160" fill="none" stroke="#435d9c" stroke-width="4"/>
+<g class="node"><circle cx="128" cy="230" r="5"/><circle cx="190" cy="267" r="5"/><circle cx="252" cy="284" r="5"/><circle cx="306" cy="290" r="5"/><circle cx="360" cy="292" r="5"/><circle cx="414" cy="290" r="5"/><circle cx="468" cy="284" r="5"/><circle cx="530" cy="267" r="5"/><circle cx="592" cy="230" r="5"/></g>
+<text x="360" y="239" class="num">10 + 2 = 12</text></g>
+<path d="M86 160H634" stroke="#c55622" stroke-width="7"/><circle cx="360" cy="160" r="8" class="node"/>
+<circle class="node" cx="86" cy="160" r="9"/><circle class="node" cx="634" cy="160" r="9"/>
+<text x="59" y="166">u</text><text x="662" y="166">v</text>
+<text x="360" y="142" class="warm">Shared path · 共路</text><text x="360" y="191" class="warm">2</text>
+</g></svg></div>
+<div id="p4" hidden><table id="table"></table></div>
+</div>
+<div id="choice"></div>
+<figcaption class="flex"><span id="caption"></span><button id="zoom"></button><a id="asset"></a></figcaption>
+</figure>
+<aside aria-live="polite"><div class="meta" id="meta"></div><h2 id="heading"></h2><p id="body"></p><div id="detail"></div><p id="note"></p><a id="related"></a></aside>
+</div>
+<section class="calc">
+<div class="flex"><div><span class="meta">n · m · χ</span><h2 id="calcTitle"></h2></div>
+<div class="inputs"><label><span id="order"></span><input id="n" inputmode="numeric" type="text" maxlength="9" value="100" autocomplete="off"></label>
+<label><span id="kind"></span><select id="chi"><option value="1"></option><option value="2"></option></select></label></div></div>
+<div id="res" aria-live="polite"></div><p id="numeric"></p><div id="caution" class="hint"></div>
+</section>
+<noscript>Enable JavaScript for this offline guide. 离线交互需启用 JavaScript。</noscript>
+</main>
+<footer><span>TianSha　·　MITNC-1.0</span><a id="guide"></a><a id="proof"></a><a id="dual" href="dual.svg">Dual graph / 对偶图 ↗</a><a id="archive" href="../21/index.html">Θ(2,10,10) ↗</a></footer>
+</div>
+<script>
+"use strict";
+const rows=[[14,86,0,0,2],[16,546,0,30,2],[18,1481,4260,225,0],[20,3207,3860,200,0],[22,5887,8460,360,0],[24,10468,16800,660,0],[26,18236,23040,870,0]];
+const $=id=>document.getElementById(id);
+let zh=navigator.language.toLowerCase().startsWith("zh"), tab=0, pick=0;
+const t=(en,cn)=>zh?cn:en;
+const entries=[
+ [["Overview","全局路线"],["How finite cases enter the bound","从有限排除到全局界"],["The finite results restrict which faces can touch. Summing the local inequalities leaves a term 62x. Excluding one graph lets us remove it.","有限构型的排除限制了哪些面能相邻。逐面相加后仍有一项 62x，排除一个特定的三路图后就能消去它。"],"1347m ≤ max(1347n, 1604n − 1640χ)",["χ is 2 for bipartite graphs and 1 otherwise. B19 denotes the bipartite result through 19 vertices.","二分图取 χ = 2，其余取 1。B19 表示至多 19 点的二分图结论。"]],
+ [["Sectors","扇区封盘"],["Trace a face boundary","沿扇区追踪一个面"],["Replace each vertex by a disk. A half-twisted band joins the ends of an edge. Trace one side at a time, then continue in the adjoining sector.","把顶点换成小圆盘，沿每条边接一条半扭转带。从带的一侧沿边走到另一端，再穿过相邻扇区继续。"],"Σ d(F) = 2m　·　f = m − n + χ",["Cap each boundary walk with a disk. The apparent crossing in this ribbon sketch is not a graph vertex. Euler's formula here is for a connected positive-excess core.","每条边界闭走用一个盘封住。示意图中的交叉不计作顶点。这里的欧拉公式用于边数多于点数的连通核心。"]],
+ [["Compression","二度链压缩"],["Count segments, then lengths","区分段数与原长"],["Replace the maximal chain between branch vertices by one segment. Keep its original length for the face charges. The difference between edge and vertex counts stays fixed.","把分支点之间的极大二度链压成一段，给面计权时仍保留原长。边数和点数的差不变。"],"e′ − v′ = m − n = f − χ",["The exterior arms indicate the rest of the graph. A segment can also return to the same branch vertex.","两端短线通向图的其余部分。一段的两端也可以是同一个分支点。"]],
+ [["Overlap","十二面共路"],["Why the error term vanishes","误差项为什么消失"],["Select a boundary. The two twelve-faces would share two edges. Their other paths would each have length ten. Together these paths give the graph excluded in v0.9.","选中一张面的边界。若两张十二边面共用两条连续边，各自剩下的路径都长十。三条路径组成 v0.9 已排除的构型。"],"Θ(2,10,10) ⊄ G　⇒　x = 0",["x counts unordered pairs with a two-edge common path. An overlap of one edge is allowed. This is an incidence diagram, not a thrackle drawing.","x 统计共路恰长二的无序面对。共用一条边仍允许。这里只画连接关系，不代表实际缠绕画法。"]],
+ [["Face rows","逐面计数"],["39,911 integer rows","39,911 行整数条件"],["The columns give length, row count, minimum slack for each inequality and the number tight in the main one. A slack of zero means equality in the arithmetic.","表中依次是面长、行数、两式各自的最小余量，以及主式取等行数。余量为零只表示该行在算术上取等。"],"d ≥ 28　⇒　W ≥ 6d − 120",["The tail follows by a uniform estimate. Lean checks all lengths symbolically. A row need not come from a real drawing.","更长的面由统一估计覆盖。Lean 对所有长度作符号检查。满足这组条件的行未必能由真实画法产生。"]]
+];
+const options=[[],[["Both","两侧"],["L → R","左 → 右"],["R → L","右 → 左"]],[["Compare","对比"],["Before","压缩前"],["After","压缩后"]],[["Both","两圈"],["Upper","上圈"],["Lower","下圈"],["Shared","共路"]],[]];
+const labels=["chain","sectors","compress","overlap"];
+function button(parent,txt,on,fn){
+ const b=document.createElement("button");b.textContent=txt;b.setAttribute("aria-pressed",String(on));b.onclick=fn;parent.append(b);
+}
+function link(id,txt,path){$(id).textContent=txt;$(id).href=path}
+function paint(){
+ const key=[null,"side","phase","path",null][tab], chosen=[[],["","a","b"],["","before","after"],["","top","bottom","none"],[]][tab][pick];
+ if(key)$("p"+tab).querySelectorAll("[data-"+key+"]").forEach(el=>el.classList.toggle("ghost",!!chosen&&el.dataset[key]!==chosen));
+ [...$("choice").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===pick)));
+}
+function show(){
+ const entry=entries[tab];
+ $("tabs").replaceChildren();
+ entries.forEach((x,i)=>{button($("tabs"),"0"+(i+1)+"  "+t(...x[0]),tab===i,()=>{tab=i;pick=0;show();$("tabs").children[i].focus()});$("p"+i).hidden=i!==tab});
+ $("p0").className="chain-plate";
+ $("heading").textContent=t(...entry[1]);$("body").textContent=t(...entry[2]);$("detail").textContent=entry[3];$("note").textContent=t(...entry[4]);
+ $("meta").textContent=t("PLATE ","图版 ")+"0"+(tab+1)+" / 05";
+ $("caption").textContent=tab===4?t("Margins are RHS minus LHS.","余量等于右侧减左侧。"):t("Schematic · incidence only","结构示意图");
+ $("choice").replaceChildren();options[tab].forEach((x,i)=>button($("choice"),t(...x),i===pick,()=>{pick=i;paint()}));$("choice").hidden=!options[tab].length;
+ link("asset",tab===4?"CSV ↗":"SVG ↗",tab===4?"../../certificates/long-faces.csv":labels[tab]+".svg");
+ const path=zh?".zh-CN.md":".md";
+ link("related",tab===3?t("Explore the 21-vertex graph →","查看 21 点构型 →"):t("Read the derivation →","阅读数学推导 →"),tab===3?"../21/index.html":"../../proofs/global"+path);
+ $("zoom").hidden=tab===4; $("figbox").classList.remove("zoom");$("figbox").scrollLeft=0;
+ $("zoom").textContent=t("Enlarge","放大");paint();
+}
+function calc(){
+ const raw=$("n").value.trim(),out=$("res"),note=$("numeric");out.replaceChildren();
+ if(!/^[1-9][0-9]{0,8}$/.test(raw)){note.textContent=t("Enter an integer from 1 to 999999999.","请输入 1 到 999999999 之间的整数。");note.className="bad";return}
+ const n=BigInt(raw),c=BigInt($("chi").value),a=(1604n*n-1640n*c)/1347n,b=25n*(n-c)/21n,main=a>n?a:n,special=b>n?b:n;
+ const data=[[t("Reference","参考系数"),6n*n/5n,"⌊6n/5⌋"],[t("Global","全局上界"),main,"1604 / 1347"],[t("No 12-cycle","不含十二圈"),special,"25 / 21"],[t("Conjecture","猜想目标"),n,t("Unproved in general","一般情形未证")]];
+ data.forEach(([label,v,caption],i)=>{const d=document.createElement("div");if(i===1)d.className="main";d.textContent=label;const val=document.createElement("strong");val.textContent=v.toLocaleString("en-US");const desc=document.createElement("small");desc.textContent=caption;d.append(val,desc);out.append(d)});
+ note.className="";note.textContent="χ = "+c+"    ·    max("+n+", ⌊("+1604n*n+" − "+1640n*c+") / 1347⌋) = "+main;
+}
+function render(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("lang").textContent=t("简体中文","English");$("title").textContent=t("Edge bounds for thrackles","任意规模缠绕图的边数上界");
+ $("dek").textContent=t("Follow the proof from a local change in a drawing to an inequality for graphs of every size.","从画法中的局部条件出发，逐步看清一条适用于任意顶点数的不等式。");
+ $("tabs").setAttribute("aria-label",t("Proof steps","证明步骤"));
+ $("table").innerHTML="<thead><tr>"+["d",t("Rows","行数"),t("Global","主式"),t("No C₁₂","无十二圈"),t("Tight","取等")].map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map((x,i)=>"<td class='"+(i===2&&x===0?"zero":"")+"'>"+x.toLocaleString("en-US")+"</td>").join("")+"</tr>").join("")+"</tbody>";
+ $("calcTitle").textContent=t("Compare the ceilings","比较边数上限");$("order").textContent=t("Vertices","顶点数");$("kind").textContent=t("Graph","图的类型");
+ $("chi").options[0].textContent=t("Non-bipartite","非二分图");$("chi").options[1].textContent=t("Bipartite","二分图");
+ $("caution").textContent=t("Integer formula values only. Attainability is unknown. The special bound requires no simple 12-cycle. When both apply, use the smaller value. The reference shows the leading term only.","只展示公式的整数上限，不代表能取到。特殊界要求不含十二边简单圈，同时适用时取较小值。参考系数一栏仅展示首项。");
+ const suffix=zh?".zh-CN.md":".md";link("guide",t("Reproduce","复现指南"),"../../verification/global"+suffix);link("proof",t("Proof","数学证明"),"../../proofs/global"+suffix);
+ show();calc();
+}
+$("n").oninput=calc;$("chi").onchange=calc;$("lang").onclick=()=>{zh=!zh;render()};
+$("zoom").onclick=()=>{$("zoom").textContent=$("figbox").classList.toggle("zoom")?t("Fit","适应宽度"):t("Enlarge","放大")};
+render();
+</script>
+</body>
+</html>

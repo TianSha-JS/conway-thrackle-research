@@ -1,3 +1,34 @@
+# v1.0 · 两条全局边数界的核验记录
+
+[English](RESULTS.md) · [首页](README.zh-CN.md) · [书面证明](proofs/global.zh-CN.md) · [前提索引](certificates/GLOBAL.md) · [复现指南](verification/global.zh-CN.md)
+
+## 源码包可以核对哪些结果
+
+| 核对项目 | 依据与范围 |
+|---|---|
+| 整数枚举 | [从 14 到 26 的七种偶数面长](certificates/long-faces.csv)共 39,911 行，余量全部非负，主式在四行取等。这些行采用放宽的数值条件，是否对应真实画法还须另外判断。 |
+| 八边面 | [八的全部 22 种整数分拆](certificates/octagons.csv)，对长度三的段计入最不利的返还量。 |
+| 任意面长 | [书面证明](proofs/global.zh-CN.md)给出面长至少 28 的统一估计。[Lean 证明](lean/README.md)用符号运算处理任意长度，两条最终定理要求已给出相应的计数与分量组合数据。 |
+| 有限图输入 | `--audit-global --inputs` 重建前序四组输入。这四组有重叠。核对输入和覆盖范围无法单独证明不可满足性。 |
+
+在新解压的副本中导出 `rows.csv`，含表头共 1,688,154 字节。按 LF 换行的文件原始字节计算 [SHA-256](certificates/rows.sha256)。重新生成的[双语图册](diagrams/global/index.html)与所附文件逐字节一致。Lean 4.36.0 对[本版上界相关的 16 条声明](lean/Check.lean)给出的公理依赖均在 `propext`、`Classical.choice`、`Quot.sound` 三者之内。
+
+## 2027 年 1 月 2 日源码验收
+
+在 Windows 上使用 CPython 3.12.9 和 Lean 4.36.0，在独立解压副本中运行。各任务共享 25% CPU 和 8 GiB 提交内存额度。下表是单次实测，含子进程，仅供估算，不代表最低配置。Lean 工具链已安装。
+
+| 在 `python -B -S reproduce.py --audit-global` 后追加的参数 | 实际耗时 | 峰值提交内存 |
+|---|---:|---:|
+| `--out runs/tables` | 0.25 秒 | 36 MiB |
+| `--lean`，项目从头构建 | 8.17 秒 | 3.16 GiB |
+| `--inputs` | 631.08 秒 | 306 MiB |
+
+四组输入依次通过，分别为 296、31、29、17 份。最后一组含 T03 的直接输入及 21 点图的 16 个最终分片。源码测试 138 项全部通过，包含用另一种方法核对行数，以及模拟高成本流程的调度测试。离线图册的两种语言、五个视图和整数计算器均已在桌面浏览器及 390 像素宽的窗口中检查。上述耗时不能用来估计实际求解或回放 LRAT 证明的成本。
+
+本版源码验收没有启动 SAT 求解器或回放历史 LRAT 证明。[重新计算路线](verification/global.zh-CN.md)保留文献中的 H16、W22 前提，目前没有全程实测耗时。从画法到计数条件的几何推导仍需阅读书面证明。下方 v0.9 记录对应此前的计算。
+
+---
+
 # v0.9 · Θ(2,10,10) 核验记录
 
 [English](RESULTS.md) · [首页](README.zh-CN.md) · [书面证明](proofs/theta21.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [历史回执摘要](certificates/theta21.json) · [v0.8 及更早记录](RESULTS20.zh-CN.md)

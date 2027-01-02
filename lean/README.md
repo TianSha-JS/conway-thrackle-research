@@ -1,4 +1,17 @@
-# Lean 4 · 清单与 LRAT 检查器
+# Lean 4 · Arithmetic, finite cases and LRAT / 算术、有限构型及 LRAT
+
+## v1.0 · Global bounds / 全局边数上界
+
+Run `python -B -S reproduce.py --audit-global --lean` from the root. 在根目录运行此命令核对表格并检查 Lean 算术证明。
+
+| Module / 模块 | Claims / 检查范围 |
+|---|---|
+| [Suppressed](MathProof/Thrackle/Suppressed.lean) | `Good` supplies the row conditions. `row` and `charged` check the local inequality and sum. `Census` supplies the identities and estimates, `bound` retains the overlap term, `noDouble` sets it to zero. 以给定的逐面条件和计数为前提，推得带共路误差项的界及该项消失时的推论。 |
+| [Global](MathProof/Thrackle/Global.lean) | `shortRow`, `shortTotal` and `noTwelve` handle the second estimate. `Assembly` covers sparse pieces, certified cores, restored leaves and disjoint unions. `orderNonneg` supplies the vertex-count sign. `globalBound` and `withoutTwelve` prove the numerical conclusions. 另核无十二圈估计，并在显式分解前提下处理点数非负、添叶和分量合并。 |
+
+[Check.lean](Check.lean) prints all 16 relevant statements and axiom dependencies. The example `witness` is a consistent numerical instance. It gives no underlying drawing. A formal derivation of a census from a drawing and LRAT replay of finite exclusions are separate from this build.
+
+检查入口列出 16 项相关声明及所用公理。示例见证只说明数值条件可满足。真实画法如何提供所需数据和有限排除证明的核验需另查[书面证明](../proofs/global.zh-CN.md)及[复现指南](../verification/global.zh-CN.md)。
 
 ## Θ(2,10,10) · 21 vertices / 21 点
 

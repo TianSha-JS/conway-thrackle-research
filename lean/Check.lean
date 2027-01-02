@@ -83,3 +83,35 @@ set_option pp.proofs false
 #print axioms ThrackleTheta21.parameters
 #print axioms ThrackleTheta21.coverage
 #print axioms ThrackleTheta21.combine
+#print ThrackleSuppressed.row
+#print axioms ThrackleSuppressed.row
+#print ThrackleSuppressed.witness
+#print axioms ThrackleSuppressed.witness
+#print ThrackleSuppressed.charged
+#print axioms ThrackleSuppressed.charged
+#print ThrackleSuppressed.octagon
+#print axioms ThrackleSuppressed.octagon
+#print ThrackleSuppressed.twelve
+#print axioms ThrackleSuppressed.twelve
+#print ThrackleSuppressed.sides
+#print axioms ThrackleSuppressed.sides
+#print ThrackleSuppressed.switches
+#print axioms ThrackleSuppressed.switches
+#print ThrackleSuppressed.combine
+#print axioms ThrackleSuppressed.combine
+#print ThrackleSuppressed.bound
+#print axioms ThrackleSuppressed.bound
+#print ThrackleSuppressed.noDouble
+#print axioms ThrackleSuppressed.noDouble
+#print ThrackleGlobal.shortRow
+#print axioms ThrackleGlobal.shortRow
+#print ThrackleGlobal.shortTotal
+#print axioms ThrackleGlobal.shortTotal
+#print ThrackleGlobal.orderNonneg
+#print axioms ThrackleGlobal.orderNonneg
+#print ThrackleGlobal.noTwelve
+#print axioms ThrackleGlobal.noTwelve
+#print ThrackleGlobal.globalBound
+#print axioms ThrackleGlobal.globalBound
+#print ThrackleGlobal.withoutTwelve
+#print axioms ThrackleGlobal.withoutTwelve

@@ -1,4 +1,16 @@
-# Sources and dependencies through order 22
+# References and dependencies
+
+[简体中文](REFERENCES.zh-CN.md) · [Home](README.md) · [Proof](proofs/global.md)
+
+## v1.0 · Geometric inputs and comparison
+
+The [global proof](proofs/global.md) uses Ivan Filković, [*Conway's thrackle conjecture: an upper bound of 6n/5*, v1](https://arxiv.org/pdf/2612.39642v1), Theorem 1.1(a,b) for H16 and W22, Lemmas 4.2–4.3 for doubling, Lemmas 4.4–4.5 for the parity embedding and excursions, and Proposition 4.6 for disjointness, spacing and shared-side bounds. H16 concerns order at most 16. W22 excludes two even cycles meeting at just one vertex when their lengths sum to at most 22. These geometric inputs and external results remain cited premises of the standard route. The coefficient $6/5$ in the calculator is only a reference slope. See the preprint for its additive terms and size thresholds.
+
+[H18](proofs/eighteen.md) is needed for general graphs. [B19](proofs/thetas.md) is restricted to bipartite ones. See the [20-vertex](proofs/thetas20.md) and [21-vertex](proofs/theta21.md) reductions for the three finite theta exclusions. [Reproduce the local calculations](verification/global.md) to check their inputs and proofs. The CI workflow checks inputs and arithmetic only.
+
+**Related work, checked 2 January 2027.** Xidan Song, [*A 568/477 upper bound for thrackles via cycle overlaps and dual cuts*](https://hexagonmath.org/2612.11292v1), 29 December 2026, [archive](https://doi.org/10.5281/zenodo.25752803). The abstract reports exclusions of $\Theta(2,10,10)$ and $\Theta(3,7,11)$ and a leading coefficient $568/477$. It is slightly smaller than $1604/1347$. This compares slopes only. We do not use Song's theorem as a premise or claim priority, optimality, or verification of that work. The [MathWorld overview](https://mathworld.wolfram.com/ConwayThrackleConjecture.html) also lists this preprint.
+
+**Scope.** The two-edge overlap of a 10-face and a 14-face involves $\Theta(2,8,12)$, distinct from the excluded pair of 12-faces. We do not set the former count to zero or claim a general $63/53$ bound.
 
 ## v0.9 · One 21-vertex theta, two routes
 

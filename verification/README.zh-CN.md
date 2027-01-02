@@ -1,4 +1,8 @@
-# v0.9 · 从一份源码复现 Θ(2,10,10) 的排除
+# 复现指南
+
+**v1.0** · [全局边数上界和源码检查](global.zh-CN.md) · [English](global.md)
+
+## v0.9 · 从一份源码复现 Θ(2,10,10) 的排除
 
 [首页](../README.zh-CN.md) · [English](README.md) · [证明](../proofs/theta21.zh-CN.md) · [输入表](../certificates/THETA21.md) · [图册](../diagrams/21/index.html) · [历史记录](../RESULTS.zh-CN.md)
 

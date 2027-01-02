@@ -1,42 +1,54 @@
-# 康威缠绕图猜想 · 排除 21 点三路图 Θ(2,10,10)
+# 任意规模缠绕图的全局边数上界
 
-[English](README.md) · **简体中文**　|　[数学证明](proofs/theta21.zh-CN.md) · [复现指南](verification/README.zh-CN.md) · [分片清单](certificates/THETA21.md) · [核验记录](RESULTS.zh-CN.md)
+[English](README.md) · **简体中文**　|　[数学证明](proofs/global.zh-CN.md) · [前提索引](certificates/GLOBAL.md) · [复现指南](verification/global.zh-CN.md) · [核验记录](RESULTS.zh-CN.md) · [参考文献](REFERENCES.zh-CN.md)
 
-**TianSha**　·　**v0.9**　·　[源码可用 · MITNC-1.0](LICENSE)
+**TianSha**　·　**v1.0**　·　[源码可用 · MITNC-1.0](LICENSE)
 
-**Θ(2,10,10) 不存在标准平面缠绕画法。** 这张二分图有 21 个顶点和 22 条边。三条路连接同一对端点，长度分别为 2、10、10。历史计算机辅助证明通过倍增引理和文献结论 W22 排除一个 19 点子问题。仓库也提供直接求解这个子问题的独立路线。
+一张可以按标准规则在平面上缠绕画出的有限简单图，最多能有多少条边？记顶点数为 $n$，边数为 $m$。二分图取 $\chi=2$，其余图取 $\chi=1$。在[列明的几何与计算前提](proofs/global.zh-CN.md)下，本项目得到
 
-[![21 点构型，标出 0 到 1 的三条路和两个十二圈的共用路径](diagrams/21/t_2_10_10.svg)](diagrams/21/index.html)
+$$
+\boxed{1347m\le\max\{1347n,\ 1604n-1640\chi\}.}
+$$
 
-**[打开离线交互式图册](diagrams/21/index.html)**　下载并解压仓库后，用浏览器打开 `diagrams/21/index.html`。可高亮路径和十二圈、逐位查看 52 个状态、切换 S09 的子片、演示 16 个缩短窗口。图中数字为点号，可另开边号。示意图仅说明连接关系。
+**如果图中没有十二边简单圈**，还有另一条上界
 
-## 只下载源码，怎样复现
+$$
+21m\le\max\{21n,\ 25(n-\chi)\}.
+$$
 
-用 64 位 Python 3.12，在解压后含 `reproduce.py` 的可写目录运行。不需要私人文件、原始证明分卷、Git 历史或其他版本。计算用到的通用工具需另装。装好后可以离线运行。
+例如，100 个顶点的非二分图按第一式最多允许 117 条边，二分图最多允许 116 条。康威猜想要求至多 100 条。这些上限未必能达到，一般猜想仍未解决。
 
-**首先检查输入**，只需 Python 标准库。
+[![有限排除如何给出全局边数上界](diagrams/global/chain.svg)](diagrams/global/index.html)
+
+**[打开双语离线图册](diagrams/global/index.html)**　解压后用浏览器打开 `diagrams/global/index.html`。可追踪扇区两侧、切换压缩前后的二度链、高亮十二边面共路、查看逐面计数表和比较整数上界。另附[对偶图示意](diagrams/global/dual.svg)，说明两个相邻面如何对应一条对偶边。
+
+## 只下载源码可以验证什么
+
+使用 64 位 Python 3.12，解压到可写目录。无需 Git 历史或下载旧版。在包含 `reproduce.py` 的目录中先运行
 
 ~~~sh
-python -B -S reproduce.py --audit21
+python -B -S reproduce.py --audit-global
 ~~~
 
-程序从图重建 52 个状态、14 个对称代表、16 份目标输入和一份 T03 支撑输入。看到 `AUDIT 21 PASS  17 inputs` 仅说明输入和覆盖通过审计。**要验证不可满足性，还要选择下面一条路线。**
+程序重建并检查 [39,911 行整数条件](certificates/long-faces.csv)和[八的 22 种整数分拆](certificates/octagons.csv)，再逐字节核对离线图册。可按需导出全部行。这里的行是算术条件，未必对应真实画法。
 
-| 路线 | 在仓库根目录运行 | 需要通过的回放 |
-|---|---|---|
-| 标准，接受[倍增与 W22](REFERENCES.zh-CN.md) | `python -B -S reproduce.py --theta21` | 16 份目标证明 |
-| 独立，不借用外部有限排除结论 | `python -B -S reproduce.py --independent21` | 先直接验证 T03，再验证 16 份目标证明 |
+| 目标 | 在仓库根目录运行 |
+|---|---|
+| 将全部行导出到新的目录 | `python -B -S reproduce.py --audit-global --out runs/global` |
+| 另用 Lean 4.36.0 检查所有长度的符号算术证明 | `python -B -S reproduce.py --audit-global --lean` |
+| 另审计既有有限图输入，不求解 | `python -B -S reproduce.py --audit-global --inputs` |
+| 接受 H16、W22，重新验证本项目有限计算 | `python -B -S reproduce.py --rebuild-global` |
 
-两条路线均需 Lean 4.36.0、Lake、原生编译工具和可输出文本 LRAT 的 CaDiCaL，建议 2.1.2。程序按片求解，用 Lean 编译的检查器回放，并自动缓存通过的证明。成功须退出码为 0，末行分别含 `THETA 21 PASS` 或 `INDEPENDENT 21 PASS`。详见[安装、分片、缓存、耗时及排错](verification/README.zh-CN.md)。
+最后一条命令需要 Lean、Lake、原生编译工具、可输出文本 LRAT 的 CaDiCaL 和充足的证明缓存空间。运行前请先阅读[复现指南](verification/global.zh-CN.md)。源码包不含大型原始证明分卷。v1.0 尚未实测整条有限计算重算流程和总耗时。
 
-**复现范围。** 历史 16 份回放共 102,331,212 个动作。v0.9 源码验收重建了全部 17 份输入，没有重新求解或回放真实证明。独立路线的 19 点 Θ(2,8,10)（T03）尚无直接求解并回放成功的记录，完整重算用时未知。读者可以先单独检查 T03。几何到布尔条件的推导见[书面证明](proofs/theta21.zh-CN.md)。
+## 如何判断验证范围
 
-## 为什么只有 16 份证明
+- [书面证明](proofs/global.zh-CN.md)解释真实画法如何给出整数条件，以及 [21 点三路图排除](THETA21.zh-CN.md)为何消去误差项。
+- [Lean](lean/README.md) 在显式前提下核验逐面不等式、求和、添回叶子和合并分量的数值推论。[有限图证明](verification/global.zh-CN.md)另行验证，几何画法尚无端到端形式化证明。
+- 本项目引用 [Filković](https://arxiv.org/abs/2612.39642v1) 的引理及有限排除。[Song](https://hexagonmath.org/2612.11292v1) 的相关预印本报告了略小的渐近系数 $568/477$。本版展示 $1604/1347$ 的推导与核验方法，不主张纪录或优先权。详见[文献比较](REFERENCES.zh-CN.md)。
 
-六条关键边给出 52 个必要状态，对称合并后得到 14 个代表。其中 13 个各有一份直接证明。第 09 类需要额外的缩短条件和七边投影，再分成 00、01、11 三片。10 由 01 代表。S09 本身不另计。参阅[全部状态及分片表](certificates/THETA21.md)和[机器可读记录](certificates/theta21.json)。
+## 前序成果和项目信息
 
-本版只排除这一张图。20 点二分候选中仍有 11 种未由已发布路线排除。全部 21 点图和一般猜想仍未解决。
+[21 点专题](THETA21.zh-CN.md) · [20 点三路图](THETAS20.zh-CN.md) · [20 点图册](diagrams/20/index.html) · [至多 22 点边数界](BOUND22.zh-CN.md) · [19 点二分图](BIPARTITE19.zh-CN.md) · [18 点](proofs/eighteen.zh-CN.md) · [17 点](proofs/README.zh-CN.md) · [版本计划](ROADMAP.md) · [引用](CITATION.cff)
 
-## 前序结果
-
-[20 点两种三路图](THETAS20.zh-CN.md) · [20 点离线图册](diagrams/20/index.html) · [20 点分类](verification/census20.zh-CN.md) · [至多 22 点边数界](BOUND22.zh-CN.md) · [19 点二分图](BIPARTITE19.zh-CN.md) · [19 点图册](diagrams/19/index.html) · [18 点](proofs/eighteen.zh-CN.md) · [17 点](proofs/README.zh-CN.md) · [Lean](lean/README.md) · [引用](CITATION.cff)
+20 点二分候选仍有 11 种未由本仓库的有限排除路线处理。本版未完成 21 点图的完整分类。

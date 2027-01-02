@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" role="img" aria-labelledby="chaintitle chaindesc">
+<title id="chaintitle">From finite exclusions to an edge bound / 有限排除到全局边数上界</title><desc id="chaindesc">The finite inputs and the geometry imply a census. The last overlapping twelve-cycles disappear by v0.9. 先得带误差项的计数式，再用 21 点排除令 x 为零。</desc>
+<style>
+.chain text{font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;fill:#132f3d;text-anchor:middle;font-weight:600;font-size:17px}
+.chain .small{font-size:14px;fill:#425d67;font-weight:500}
+.chain .num{font:600 20px ui-monospace,monospace}
+.chain .edge{fill:none;stroke:#234459;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.chain .node{fill:#fff;stroke:#183b4a;stroke-width:3}
+.chain .ink{fill:#fff}
+.chain .warm{fill:#a9401b}
+.chain .teal{fill:#00665e}
+</style>
+<g class="chain"><rect width="1080" height="420" fill="#f3f6f3" rx="18"/>
+<g text-anchor="middle">
+<g class="edge" style="stroke:#7c9696;stroke-width:2.25">
+<path d="M189 121V146H545V121 M365 146V170 M358 163 365 170 372 163 M365 255V295 M358 288 365 295 372 288 M891 121V335H705 M712 328 705 335 712 342"/>
+</g>
+<g fill="#fff" stroke="#cdd9d9">
+<rect x="28" y="24" width="322" height="98" rx="14"/><rect x="376" y="24" width="336" height="98" rx="14"/><rect x="738" y="24" width="314" height="98" rx="14"/>
+</g>
+<text x="189" y="61">Surface · 扇区封盘</text><text x="189" y="94" class="num">f = m − n + χ</text>
+<text x="544" y="61">Finite inputs · 有限排除</text><text x="544" y="94" class="small">H16　W22　H18　B19　Θ₂₀ × 2</text>
+<text x="895" y="61">v0.9 · 21 vertices / 点</text><text x="895" y="94" class="num">Θ(2,10,10)</text>
+<rect fill="#dceee9" x="28" y="174" width="674" height="81" rx="14"/>
+<text x="365" y="204" class="teal">Face counts · 逐面求和</text>
+<text x="365" y="235" class="num">4041m + 4920χ ≤ 4812n + 62x</text>
+<rect x="752" y="173" width="277" height="82" rx="14" fill="#f8e4d5"/>
+<text x="890" y="203" class="warm">Overlap · 禁长二共路</text>
+<text x="890" y="235" class="num warm">x = 0</text>
+<rect x="28" y="298" width="674" height="98" fill="#113d44" rx="14"/>
+<text x="365" y="331" class="ink">All components · 添叶并合并分量</text>
+<text x="365" y="368" class="num ink">1347m ≤ max(1347n, 1604n − 1640χ)</text>
+<text x="890" y="378" class="small">v1.0　/　TianSha</text>
+</g>
+</g></svg>
